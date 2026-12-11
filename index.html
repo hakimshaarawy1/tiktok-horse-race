@@ -1,0 +1,295 @@
+
+
+<!DOCTYPE html>
+
+<html lang="ar">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Horse Race LIVE</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{
+
+ margin:0;background:#071b0b;color:white;
+
+ font-family:Arial,sans-serif;overflow:hidden
+
+}
+
+.top{
+
+ height:75px;background:#101010;display:flex;
+
+ justify-content:space-around;align-items:center;
+
+ gap:5px;padding:5px
+
+}
+
+.score{
+
+ background:#252525;border:2px solid #b99a19;
+
+ border-radius:12px;padding:8px 10px;
+
+ font-size:19px;font-weight:bold;text-align:center;
+
+ flex:1;white-space:nowrap
+
+}
+
+.track{
+
+ height:calc(100vh - 75px);
+
+ background:repeating-linear-gradient(
+
+ to bottom,#347d32 0px,#347d32 95px,
+
+ #28662a 96px,#28662a 100px
+
+ );
+
+ position:relative;overflow:hidden
+
+}
+
+.lane{
+
+ height:7.7%;border-bottom:3px dashed #a1bd7a66;
+
+ position:relative;
+
+}
+
+.country{
+
+ position:absolute;left:12%;top:50%;
+
+ transform:translateY(-50%);
+
+ font-size:25px;z-index:2
+
+}
+
+.horse{
+
+ position:absolute;left:23%;top:50%;
+
+ transform:translateY(-50%);
+
+ font-size:43px;
+
+ filter:drop-shadow(0 0 8px #fff);
+
+ transition:left .5s ease;
+
+ white-space:nowrap
+
+}
+
+.finish{
+
+ position:absolute;right:0;top:0;width:15px;height:100%;
+
+ background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0/20px 20px;
+
+ z-index:5
+
+}
+
+.watermark{
+
+ position:absolute;top:45%;left:25%;
+
+ color:#ffffff16;font-size:35px;font-weight:bold;
+
+ transform:rotate(-8deg);pointer-events:none
+
+}
+
+.gifts{
+
+ position:absolute;left:8px;top:8px;
+
+ display:flex;flex-direction:column;gap:13px;
+
+ z-index:10;font-size:23px
+
+}
+
+.gifts span{background:#ffffff20;border-radius:50%;padding:5px}
+
+.controls{
+
+ position:absolute;bottom:12px;left:8px;right:25px;
+
+ display:flex;gap:5px;justify-content:center;z-index:15;
+
+ flex-wrap:wrap
+
+}
+
+button{
+
+ border:0;border-radius:9px;padding:10px;
+
+ background:#e91e63;color:white;font-weight:bold;
+
+ font-size:12px
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="top" id="scores"></div>
+
+<div class="track" id="track">
+
+ <div class="watermark">HORSE RACE LIVE</div>
+
+ <div class="finish"></div>
+
+</div>
+
+<div class="gifts">
+
+ <span>❤️</span><span>🌹</span><span>🎁</span>
+
+ <span>💎</span><span>👏</span><span>🦄</span>
+
+</div>
+
+<div class="controls" id="controls">
+
+ <button onclick="gift(0,10)">🇪🇬 هدية مصر</button>
+
+ <button onclick="gift(1,10)">🇸🇦 هدية السعودية</button>
+
+ <button onclick="gift(2,10)">🇦🇪 هدية الإمارات</button>
+
+ <button onclick="gift(3,10)">💬 تعليق</button>
+
+</div>
+
+<script>
+
+const countries=[
+
+ ["🇪🇬","مصر"],["🇸🇦","السعودية"],
+
+ ["🇦🇪","الإمارات"],["🇰🇼","الكويت"],
+
+ ["🇵🇸","فلسطين"],["🇯🇴","الأردن"],
+
+ ["🇮🇶","العراق"],["🇲🇦","المغرب"],
+
+ ["🇩🇿","الجزائر"],["🇹🇷","تركيا"],
+
+ ["🇶🇦","قطر"],["🇦🇫","أفغانستان"]
+
+];
+
+let points=countries.map(()=>0);
+
+let finished=false;
+
+const track=document.getElementById("track");
+
+const scores=document.getElementById("scores");
+
+countries.forEach((c,i)=>{
+
+ const lane=document.createElement("div");
+
+ lane.className="lane";
+
+ lane.innerHTML=`
+
+ <span class="country">${c[0]}</span>
+
+ <span class="horse" id="horse${i}">🐎</span>
+
+ `;
+
+ track.appendChild(lane);
+
+});
+
+function renderScores(){
+
+ const sorted=points.map((p,i)=>({p,i}))
+
+ .sort((a,b)=>b.p-a.p);
+
+ scores.innerHTML=sorted.slice(0,3).map((x,i)=>`
+
+ <div class="score">
+
+ ${["🥇","🥈","🥉"][i]} ${countries[x.i][0]} ${x.p}
+
+ </div>`).join("");
+
+}
+
+function moveHorse(i){
+
+ const horse=document.getElementById("horse"+i);
+
+ let position=Math.min(85,23+points[i]*1.5);
+
+ horse.style.left=position+"%";
+
+}
+
+function gift(i,amount){
+
+ if(finished)return;
+
+ points[i]+=amount;
+
+ moveHorse(i);
+
+ renderScores();
+
+ checkWinner();
+
+}
+
+function checkWinner(){
+
+ let winner=points.findIndex(p=>p>=40);
+
+ if(winner!==-1){
+
+ finished=true;
+
+ setTimeout(()=>{
+
+ alert("🏆 الفائز هو "+countries[winner][1]+"!");
+
+ },300);
+
+ }
+
+}
+
+renderScores();
+
+</script>
+
+</body>
+
+</html>
