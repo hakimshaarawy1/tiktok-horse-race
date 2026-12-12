@@ -2,7 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1a10" />
   <title>سباق الدول المباشر - لايف</title>
   <style>
     * {
@@ -21,7 +22,7 @@
       overflow: hidden;
       overscroll-behavior: none;
       touch-action: none;
-      background: radial-gradient(circle at top, #15331d 0%, #09130c 70%);
+      background: #0b1a10;
       color: #fff;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
@@ -31,23 +32,24 @@
       max-width: 460px;
       height: 100dvh;
       margin: 0 auto;
-      padding: 5px 7px;
+      padding: max(5px, env(safe-area-inset-top)) 7px 6px;
+      background: radial-gradient(circle at top, #15331d 0%, #09130c 75%);
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 5px;
       overflow: hidden;
     }
 
     .top-bar {
-      background: linear-gradient(135deg, rgba(22, 53, 31, 0.96), rgba(11, 26, 16, 0.96));
-      border: 1px solid rgba(250, 204, 21, 0.25);
+      background: linear-gradient(135deg, rgba(20, 48, 28, 0.98), rgba(10, 24, 15, 0.98));
+      border: 1px solid rgba(250, 204, 21, 0.28);
       border-radius: 12px;
       padding: 5px 7px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 5px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      gap: 4px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
       flex-shrink: 0;
     }
 
@@ -55,17 +57,18 @@
       background: linear-gradient(135deg, #ef4444, #b91c1c);
       color: #fff;
       font-weight: 900;
-      font-size: 14px;
-      padding: 3px 8px;
+      font-size: 13.5px;
+      padding: 4px 8px;
       border-radius: 8px;
-      letter-spacing: 1px;
-      box-shadow: 0 3px 10px rgba(220, 38, 38, 0.45);
+      letter-spacing: 0.5px;
+      box-shadow: 0 2px 8px rgba(220, 38, 38, 0.4);
       transition: transform 0.2s ease, background 0.2s ease;
       flex-shrink: 0;
     }
 
     .timer-box.waiting {
-      background: linear-gradient(135deg, #334155, #1e293b);
+      background: rgba(30, 41, 59, 0.95);
+      border: 1px solid rgba(250, 204, 21, 0.25);
       box-shadow: none;
       color: #fde047;
     }
@@ -76,30 +79,47 @@
     }
 
     @keyframes pulseTimer {
-      from { transform: scale(1); box-shadow: 0 0 0 rgba(249, 115, 22, 0.4); }
-      to { transform: scale(1.06); box-shadow: 0 0 14px rgba(250, 204, 21, 0.85); }
+      from { transform: scale(1); }
+      to { transform: scale(1.06); }
     }
 
-    .round-badge {
+    .stage-pill {
+      flex: 1;
+      min-width: 0;
+      text-align: center;
       font-size: 10px;
-      font-weight: 800;
-      color: #fde047;
-      background: rgba(250, 204, 21, 0.12);
-      border: 1px solid rgba(250, 204, 21, 0.25);
-      padding: 3px 7px;
+      font-weight: 900;
+      padding: 4px 6px;
       border-radius: 8px;
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(74, 222, 128, 0.38);
+      color: #bbf7d0;
       white-space: nowrap;
-      flex-shrink: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stage-pill.stage-2 {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: rgba(125, 211, 252, 0.55);
+      color: #e0f2fe;
+    }
+
+    .stage-pill.stage-3 {
+      background: rgba(239, 68, 68, 0.24);
+      border-color: rgba(251, 146, 60, 0.7);
+      color: #fde047;
     }
 
     .controls-group {
       display: flex;
+      align-items: center;
       gap: 4px;
       flex-shrink: 0;
     }
 
     .start-btn {
-      background: linear-gradient(135deg, #22c55e, #15803d);
+      background: linear-gradient(135deg, #22c55e, #16a34a);
       border: none;
       color: #05160b;
       padding: 4px 8px;
@@ -111,25 +131,25 @@
     }
 
     .start-btn.running {
-      background: rgba(250, 204, 21, 0.18);
+      background: rgba(250, 204, 21, 0.16);
       border: 1px solid rgba(250, 204, 21, 0.35);
       color: #fde047;
     }
 
     .icon-btn {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       color: #fff;
       padding: 4px 6px;
       border-radius: 8px;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
     }
 
     .icon-btn.viewer-active {
-      background: rgba(250, 204, 21, 0.22);
+      background: rgba(250, 204, 21, 0.2);
       border-color: rgba(250, 204, 21, 0.45);
       color: #fde047;
     }
@@ -138,52 +158,11 @@
       filter: brightness(1.12);
     }
 
-    .stage-strip {
-      background: rgba(15, 31, 20, 0.95);
-      border: 1px solid rgba(250, 204, 21, 0.22);
-      border-radius: 9px;
-      padding: 3px 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      font-size: 10.5px;
-      font-weight: 900;
-      flex-shrink: 0;
-    }
-
-    .stage-pill {
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(34, 197, 94, 0.16);
-      border: 1px solid rgba(74, 222, 128, 0.4);
-      color: #bbf7d0;
-    }
-
-    .stage-pill.stage-2 {
-      background: rgba(56, 189, 248, 0.18);
-      border-color: rgba(125, 211, 252, 0.55);
-      color: #e0f2fe;
-    }
-
-    .stage-pill.stage-3 {
-      background: rgba(239, 68, 68, 0.25);
-      border-color: rgba(251, 146, 60, 0.75);
-      color: #fde047;
-    }
-
-    .stage-round-title {
-      color: #fde047;
-      font-size: 10.5px;
-      font-weight: 900;
-      white-space: nowrap;
-    }
-
     .admin-strip {
-      background: rgba(16, 33, 21, 0.94);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(15, 31, 20, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 9px;
-      padding: 3px 6px;
+      padding: 3px 5px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -198,10 +177,10 @@
     .admin-btn {
       flex: 1;
       border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.06);
       color: #e2e8f0;
-      border-radius: 6px;
-      padding: 3px 6px;
+      border-radius: 7px;
+      padding: 4px 6px;
       font-size: 10px;
       font-weight: 800;
       cursor: pointer;
@@ -215,15 +194,15 @@
     }
 
     .podium-bar {
-      background: rgba(16, 33, 21, 0.95);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(14, 29, 19, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 11px;
-      padding: 4px 6px;
+      padding: 4px 5px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 5px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 900;
       color: #fef08a;
       flex-shrink: 0;
@@ -237,32 +216,29 @@
       text-overflow: ellipsis;
       background: rgba(255, 255, 255, 0.06);
       border-radius: 7px;
-      padding: 4px 5px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      padding: 4px 4px;
     }
 
     .podium-item.rank-1 {
       background: linear-gradient(135deg, rgba(239, 68, 68, 0.34), rgba(249, 115, 22, 0.28));
-      border: 1px solid rgba(251, 146, 60, 0.75);
+      border: 1px solid rgba(251, 146, 60, 0.72);
       color: #fde047;
-      box-shadow: 0 0 12px rgba(249, 115, 22, 0.35);
     }
 
     .podium-item.rank-2 {
-      background: linear-gradient(135deg, rgba(226, 232, 240, 0.22), rgba(148, 163, 184, 0.16));
-      border: 1px solid rgba(226, 232, 240, 0.5);
+      background: linear-gradient(135deg, rgba(226, 232, 240, 0.2), rgba(148, 163, 184, 0.14));
+      border: 1px solid rgba(226, 232, 240, 0.45);
       color: #f8fafc;
     }
 
     .podium-item.rank-3 {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(14, 165, 233, 0.18));
-      border: 1px solid rgba(125, 211, 252, 0.65);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(14, 165, 233, 0.16));
+      border: 1px solid rgba(125, 211, 252, 0.58);
       color: #e0f2fe;
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.25);
     }
 
     .podium-score {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 900;
     }
 
@@ -270,7 +246,7 @@
       position: relative;
       flex: 1;
       min-height: 260px;
-      border-radius: 15px;
+      border-radius: 14px;
       overflow: hidden;
       border: 1.5px solid rgba(250, 204, 21, 0.28);
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
@@ -317,17 +293,12 @@
   <div class="app-shell">
     <div class="top-bar">
       <div class="timer-box waiting" id="timerDisplay">05:00</div>
-      <div class="round-badge" id="roundDisplay">جولة #1</div>
+      <div class="stage-pill" id="stageBadge">جولة #1 • التسخين</div>
       <div class="controls-group">
         <button class="start-btn" id="startRoundBtn" onclick="startRoundTimer()">▶ ابدأ</button>
         <button class="icon-btn" id="soundBtn" onclick="toggleSound()">🔊</button>
-        <button class="icon-btn" id="viewerModeBtn" onclick="toggleViewerMode()">وضع العرض</button>
+        <button class="icon-btn" id="viewerModeBtn" onclick="toggleViewerMode()">العرض</button>
       </div>
-    </div>
-
-    <div class="stage-strip">
-      <span class="stage-pill" id="stageBadge">مرحلة التسخين</span>
-      <span class="stage-round-title" id="stageRoundTitle">جولة #1</span>
     </div>
 
     <div class="admin-strip" id="adminStrip">
@@ -351,10 +322,8 @@
     const canvas = document.getElementById("raceCanvas");
     const ctx = canvas.getContext("2d");
     const timerDisplay = document.getElementById("timerDisplay");
-    const roundDisplay = document.getElementById("roundDisplay");
     const startRoundBtn = document.getElementById("startRoundBtn");
     const stageBadge = document.getElementById("stageBadge");
-    const stageRoundTitle = document.getElementById("stageRoundTitle");
     const adminStrip = document.getElementById("adminStrip");
     const podiumBar = document.getElementById("podiumBar");
     const countryToast = document.getElementById("countryToast");
@@ -366,7 +335,7 @@
     const BOMB_GIFT_POINTS = 50;
     const COMBO_WINDOW_MS = 4500;
     const SOUND_COOLDOWN_MS = 65;
-    const STORAGE_WINS_KEY = "arab_horse_race_wins_v25";
+    const STORAGE_WINS_KEY = "arab_horse_race_wins_v26";
 
     let timeLeft = ROUND_SECONDS;
     let roundStarted = false;
@@ -386,7 +355,7 @@
       if (timeLeft > 180) {
         return {
           num: 1,
-          label: "مرحلة التسخين",
+          label: "التسخين",
           pillClass: "",
           speedMult: 1,
           boostMult: 1,
@@ -397,7 +366,7 @@
       if (timeLeft > 30) {
         return {
           num: 2,
-          label: "مرحلة التلج والسرعة ❄️",
+          label: "التلج والسرعة ❄️",
           pillClass: "stage-2",
           speedMult: 1.18,
           boostMult: 1.15,
@@ -407,7 +376,7 @@
       }
       return {
         num: 3,
-        label: "مرحلة النار والحسم 🔥",
+        label: "النار والحسم 🔥",
         pillClass: "stage-3",
         speedMult: 1.4,
         boostMult: 1.35,
@@ -418,13 +387,12 @@
 
     function updateStageUI() {
       const st = getCurrentStage();
-      stageBadge.textContent = st.label;
-      stageRoundTitle.textContent = `جولة #${roundNumber}`;
+      stageBadge.textContent = `جولة #${roundNumber} • ${st.label}`;
       stageBadge.className = "stage-pill" + (st.pillClass ? " " + st.pillClass : "");
 
       if (roundStarted && !roundEnded && st.num !== lastStage && st.num > 1) {
         lastStage = st.num;
-        showCountryAnimation(`📣 ${st.label}`, st.num === 3 ? "#fb923c" : "#7dd3fc");
+        showCountryAnimation(`📣 مرحلة ${st.label}`, st.num === 3 ? "#fb923c" : "#7dd3fc");
       } else if (st.num === 1) {
         lastStage = 1;
       }
@@ -663,7 +631,7 @@
     window.toggleViewerMode = function() {
       const isViewer = adminStrip.classList.toggle("hidden");
       viewerModeBtn.classList.toggle("viewer-active", isViewer);
-      viewerModeBtn.textContent = isViewer ? "تحكم" : "وضع العرض";
+      viewerModeBtn.textContent = isViewer ? "تحكم" : "العرض";
       setTimeout(resizeCanvas, 40);
     };
 
@@ -725,7 +693,6 @@
       lastStage = 0;
       timerDisplay.classList.remove("urgent");
       timerDisplay.textContent = formatTime(timeLeft);
-      roundDisplay.textContent = `جولة #${roundNumber}`;
       updateStageUI();
       updateStartButtonUI();
     }
