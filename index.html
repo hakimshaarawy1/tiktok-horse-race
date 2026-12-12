@@ -365,7 +365,7 @@
     const EQUAL_GIFT_POINTS = 1;
     const COMBO_WINDOW_MS = 4500;
     const SOUND_COOLDOWN_MS = 65;
-    const STORAGE_WINS_KEY = "arab_horse_race_wins_v21";
+    const STORAGE_WINS_KEY = "arab_horse_race_wins_v22";
 
     let timeLeft = ROUND_SECONDS;
     let roundStarted = false;
@@ -388,7 +388,9 @@
           label: "مرحلة التسخين",
           pillClass: "",
           speedMult: 1,
-          boostMult: 1
+          boostMult: 1,
+          laneEven: "#387828",
+          laneOdd: "#2f6720"
         };
       }
       if (timeLeft > 30) {
@@ -397,7 +399,9 @@
           label: "مرحلة التلج والسرعة ❄️",
           pillClass: "stage-2",
           speedMult: 1.18,
-          boostMult: 1.15
+          boostMult: 1.15,
+          laneEven: "#246b6a",
+          laneOdd: "#1d5757"
         };
       }
       return {
@@ -405,7 +409,9 @@
         label: "مرحلة النار والحسم 🔥",
         pillClass: "stage-3",
         speedMult: 1.4,
-        boostMult: 1.35
+        boostMult: 1.35,
+        laneEven: "#6e2c18",
+        laneOdd: "#572112"
       };
     }
 
@@ -843,16 +849,8 @@
         const hItem = horses[i];
         const rank = rankMap[hItem.id] || 0;
 
-        ctx.fillStyle = i % 2 === 0 ? "#387828" : "#2f6720";
+        ctx.fillStyle = i % 2 === 0 ? stage.laneEven : stage.laneOdd;
         ctx.fillRect(0, y, w, laneHeight);
-
-        if (stage.num === 3) {
-          ctx.fillStyle = "rgba(239, 68, 68, 0.09)";
-          ctx.fillRect(0, y, w, laneHeight);
-        } else if (stage.num === 2) {
-          ctx.fillStyle = "rgba(56, 189, 248, 0.06)";
-          ctx.fillRect(0, y, w, laneHeight);
-        }
 
         if (rank === 1) {
           ctx.fillStyle = "rgba(249, 115, 22, 0.14)";
