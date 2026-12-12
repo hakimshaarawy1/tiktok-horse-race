@@ -31,18 +31,17 @@
       max-width: 460px;
       height: 100dvh;
       margin: 0 auto;
-      padding: 7px 8px;
+      padding: 6px 8px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 6px;
+      gap: 5px;
       overflow: hidden;
     }
 
     .top-bar {
       background: linear-gradient(135deg, rgba(22, 53, 31, 0.96), rgba(11, 26, 16, 0.96));
       border: 1px solid rgba(250, 204, 21, 0.25);
-      border-radius: 14px;
+      border-radius: 13px;
       padding: 6px 8px;
       display: flex;
       align-items: center;
@@ -56,9 +55,9 @@
       background: linear-gradient(135deg, #ef4444, #b91c1c);
       color: #fff;
       font-weight: 900;
-      font-size: 15.5px;
+      font-size: 15px;
       padding: 4px 9px;
-      border-radius: 10px;
+      border-radius: 9px;
       letter-spacing: 1px;
       box-shadow: 0 3px 10px rgba(220, 38, 38, 0.45);
       transition: transform 0.2s ease, background 0.2s ease;
@@ -103,7 +102,7 @@
       background: linear-gradient(135deg, #22c55e, #15803d);
       border: none;
       color: #05160b;
-      padding: 5px 9px;
+      padding: 5px 8px;
       border-radius: 9px;
       font-size: 11px;
       font-weight: 900;
@@ -139,11 +138,46 @@
       filter: brightness(1.12);
     }
 
+    .admin-strip {
+      background: rgba(16, 33, 21, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 4px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .admin-strip.hidden {
+      display: none;
+    }
+
+    .admin-btn {
+      flex: 1;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.07);
+      color: #e2e8f0;
+      border-radius: 7px;
+      padding: 4px 6px;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .admin-btn.danger {
+      color: #fca5a5;
+      border-color: rgba(248, 113, 113, 0.28);
+      background: rgba(239, 68, 68, 0.12);
+    }
+
     .podium-bar {
       background: rgba(16, 33, 21, 0.92);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 12px;
-      padding: 5px 6px;
+      border-radius: 11px;
+      padding: 4px 6px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -161,7 +195,7 @@
       overflow: hidden;
       text-overflow: ellipsis;
       background: rgba(255, 255, 255, 0.06);
-      border-radius: 8px;
+      border-radius: 7px;
       padding: 4px 5px;
     }
 
@@ -171,25 +205,10 @@
       color: #fde047;
     }
 
-    .legend-bar {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 10px;
-      padding: 4px 8px;
-      font-size: 11px;
-      font-weight: 700;
-      color: #bbf7d0;
-      text-align: center;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      flex-shrink: 0;
-    }
-
     .canvas-wrap {
       position: relative;
       flex: 1;
-      min-height: 175px;
+      min-height: 220px;
       border-radius: 16px;
       overflow: hidden;
       border: 1.5px solid rgba(250, 204, 21, 0.28);
@@ -201,6 +220,7 @@
       height: 100%;
       display: block;
       background: #2f6820;
+      cursor: pointer;
     }
 
     .country-toast {
@@ -216,7 +236,7 @@
       font-size: 12px;
       font-weight: 900;
       white-space: nowrap;
-      max-width: 92%;
+      max-width: 90%;
       overflow: hidden;
       text-overflow: ellipsis;
       pointer-events: none;
@@ -242,118 +262,6 @@
         box-shadow: 0 8px 26px rgba(250, 204, 21, 0.68);
       }
     }
-
-    .panel-wrapper {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      flex-shrink: 0;
-    }
-
-    .panel-wrapper.hidden {
-      display: none;
-    }
-
-    .action-bar {
-      background: rgba(16, 33, 21, 0.94);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 11px;
-      padding: 4px 6px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 5px;
-    }
-
-    .action-btn {
-      flex: 1;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.07);
-      color: #e2e8f0;
-      border-radius: 8px;
-      padding: 4px 6px;
-      font-size: 10.5px;
-      font-weight: 800;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .action-btn:active {
-      background: rgba(255, 255, 255, 0.18);
-    }
-
-    .action-btn.danger {
-      color: #fca5a5;
-      border-color: rgba(248, 113, 113, 0.28);
-      background: rgba(239, 68, 68, 0.12);
-    }
-
-    .gift-panel {
-      background: linear-gradient(180deg, rgba(19, 38, 25, 0.96), rgba(11, 24, 16, 0.98));
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 14px;
-      padding: 6px;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 5px;
-      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.35);
-    }
-
-    .country-card {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 10px;
-      padding: 5px 7px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px;
-    }
-
-    .country-info {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 11.5px;
-      font-weight: 800;
-      min-width: 0;
-    }
-
-    .country-name {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .wins-tag {
-      font-size: 9.5px;
-      color: #fde047;
-      background: rgba(250, 204, 21, 0.16);
-      padding: 1px 4px;
-      border-radius: 5px;
-      flex-shrink: 0;
-    }
-
-    .gift-btn {
-      background: linear-gradient(135deg, #22c55e, #16a34a);
-      color: #05160b;
-      border: none;
-      border-radius: 8px;
-      padding: 5px 7px;
-      font-size: 11px;
-      font-weight: 900;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 3px;
-      flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(34, 197, 94, 0.3);
-    }
-
-    .gift-btn:active {
-      transform: scale(0.94);
-      filter: brightness(1.1);
-    }
   </style>
 </head>
 <body>
@@ -368,25 +276,20 @@
       </div>
     </div>
 
+    <div class="admin-strip" id="adminStrip">
+      <button class="admin-btn" onclick="restartCurrentRound()">🔄 إعادة الجولة</button>
+      <button class="admin-btn danger" onclick="resetAllWins()">🗑️ تصفير الكؤوس</button>
+    </div>
+
     <div class="podium-bar" id="podiumBar">
       <div class="podium-item">🥇 مصر (0)</div>
       <div class="podium-item">🥈 السعودية (0)</div>
-      <div class="podium-item">🥉 الإمارات (0)</div>
+      <div class="podium-item">🥉 الكويت (0)</div>
     </div>
-
-    <div class="legend-bar" id="legendBar"></div>
 
     <div class="canvas-wrap">
       <div class="country-toast" id="countryToast"></div>
       <canvas id="raceCanvas"></canvas>
-    </div>
-
-    <div class="panel-wrapper" id="panelWrapper">
-      <div class="action-bar">
-        <button class="action-btn" onclick="restartCurrentRound()">🔄 إعادة الجولة</button>
-        <button class="action-btn danger" onclick="resetAllWins()">🗑️ تصفير الكؤوس</button>
-      </div>
-      <div class="gift-panel" id="giftPanel"></div>
     </div>
   </div>
 
@@ -396,18 +299,16 @@
     const timerDisplay = document.getElementById("timerDisplay");
     const roundDisplay = document.getElementById("roundDisplay");
     const startRoundBtn = document.getElementById("startRoundBtn");
+    const adminStrip = document.getElementById("adminStrip");
     const podiumBar = document.getElementById("podiumBar");
-    const legendBar = document.getElementById("legendBar");
     const countryToast = document.getElementById("countryToast");
-    const panelWrapper = document.getElementById("panelWrapper");
     const viewerModeBtn = document.getElementById("viewerModeBtn");
-    const giftPanel = document.getElementById("giftPanel");
     const soundBtn = document.getElementById("soundBtn");
 
     const ROUND_SECONDS = 5 * 60;
     const EQUAL_GIFT_POINTS = 5;
     const COMBO_WINDOW_MS = 4500;
-    const STORAGE_WINS_KEY = "arab_horse_race_wins_v1";
+    const STORAGE_WINS_KEY = "arab_horse_race_wins_v3";
 
     let timeLeft = ROUND_SECONDS;
     let roundStarted = false;
@@ -492,7 +393,6 @@
       if (soundEnabled) getAudioContext();
     };
 
-    // نغمات موسيقية دافئة ومريحة للأذن بدون حدة أو إزعاج مع التتابع
     function playCountrySound(country, comboCount = 1) {
       if (!soundEnabled) return;
       const ctxAudio = getAudioContext();
@@ -505,7 +405,6 @@
       const n1 = country.note1 * semitoneRatio;
       const n2 = country.note2 * semitoneRatio;
 
-      // نغمة أولى ناعمة (Sine)
       const osc1 = ctxAudio.createOscillator();
       const gain1 = ctxAudio.createGain();
       osc1.type = "sine";
@@ -521,7 +420,6 @@
       osc1.start(now);
       osc1.stop(now + 0.18);
 
-      // نغمة ثانية مبهجة خفيفة (Triangle بمستوى هادئ جداً)
       const osc2 = ctxAudio.createOscillator();
       const gain2 = ctxAudio.createGain();
       osc2.type = "triangle";
@@ -556,45 +454,22 @@
 
     const savedWins = loadSavedWins();
 
-    // ترددات موسيقية مريحة ضمن مدى متوسط (C4 - G5) عشان مفيش صداع ولا صفير
     const countries = [
       { id: "EG", name: "مصر", flag: "🇪🇬", giftName: "Ice Cream", giftIcon: "🍦", points: EQUAL_GIFT_POINTS, wins: savedWins.EG || 0, color: "#facc15", key: "1", note1: 261.63, note2: 329.63 },
       { id: "SA", name: "السعودية", flag: "🇸🇦", giftName: "Welcome Dallah", giftIcon: "🫖", points: EQUAL_GIFT_POINTS, wins: savedWins.SA || 0, color: "#4ade80", key: "2", note1: 293.66, note2: 369.99 },
-      { id: "AE", name: "الإمارات", flag: "🇦🇪", giftName: "Heart Me", giftIcon: "❤️", points: EQUAL_GIFT_POINTS, wins: savedWins.AE || 0, color: "#f87171", key: "3", note1: 329.63, note2: 392.00 },
-      { id: "IQ", name: "العراق", flag: "🇮🇶", giftName: "Rose", giftIcon: "🌹", points: EQUAL_GIFT_POINTS, wins: savedWins.IQ || 0, color: "#38bdf8", key: "4", note1: 246.94, note2: 329.63 },
-      { id: "JO", name: "الأردن", flag: "🇯🇴", giftName: "Cake Slice", giftIcon: "🍰", points: EQUAL_GIFT_POINTS, wins: savedWins.JO || 0, color: "#e879f9", key: "5", note1: 349.23, note2: 440.00 },
-      { id: "DZ", name: "الجزائر", flag: "🇩🇿", giftName: "LIVE FEST 26", giftIcon: "🎵", points: EQUAL_GIFT_POINTS, wins: savedWins.DZ || 0, color: "#34d399", key: "6", note1: 277.18, note2: 415.30 },
-      { id: "MA", name: "المغرب", flag: "🇲🇦", giftName: "Wink wink", giftIcon: "😘", points: EQUAL_GIFT_POINTS, wins: savedWins.MA || 0, color: "#fb923c", key: "7", note1: 392.00, note2: 493.88 },
-      { id: "SY", name: "سوريا", flag: "🇸🇾", giftName: "TikTok", giftIcon: "🎶", points: EQUAL_GIFT_POINTS, wins: savedWins.SY || 0, color: "#a3e635", key: "8", note1: 440.00, note2: 523.25 }
+      { id: "KW", name: "الكويت", flag: "🇰🇼", giftName: "LIVE FEST 26", giftIcon: "🎵", points: EQUAL_GIFT_POINTS, wins: savedWins.KW || 0, color: "#34d399", key: "3", note1: 277.18, note2: 415.30 },
+      { id: "AE", name: "الإمارات", flag: "🇦🇪", giftName: "Heart Me", giftIcon: "❤️", points: EQUAL_GIFT_POINTS, wins: savedWins.AE || 0, color: "#f87171", key: "4", note1: 329.63, note2: 392.00 },
+      { id: "IQ", name: "العراق", flag: "🇮🇶", giftName: "Rose", giftIcon: "🌹", points: EQUAL_GIFT_POINTS, wins: savedWins.IQ || 0, color: "#38bdf8", key: "5", note1: 246.94, note2: 329.63 },
+      { id: "YE", name: "اليمن", flag: "🇾🇪", giftName: "TikTok", giftIcon: "🎶", points: EQUAL_GIFT_POINTS, wins: savedWins.YE || 0, color: "#a3e635", key: "6", note1: 440.00, note2: 523.25 },
+      { id: "QA", name: "قطر", flag: "🇶🇦", giftName: "Wink wink", giftIcon: "😘", points: EQUAL_GIFT_POINTS, wins: savedWins.QA || 0, color: "#fb923c", key: "7", note1: 392.00, note2: 493.88 },
+      { id: "JO", name: "الأردن", flag: "🇯🇴", giftName: "Cake Slice", giftIcon: "🍰", points: EQUAL_GIFT_POINTS, wins: savedWins.JO || 0, color: "#e879f9", key: "8", note1: 349.23, note2: 440.00 }
     ];
-
-    legendBar.textContent = countries.map(c => `${c.flag}${c.giftIcon}`).join(" • ");
 
     let horses = [];
     let floatingGifts = [];
 
-    function buildGiftButtons() {
-      giftPanel.innerHTML = "";
-      horses.forEach((hItem, idx) => {
-        const card = document.createElement("div");
-        card.className = "country-card";
-        card.innerHTML = `
-          <div class="country-info">
-            <span>${hItem.flag}</span>
-            <span class="country-name">${hItem.name}</span>
-            <span class="wins-tag">🏆${hItem.wins}</span>
-          </div>
-          <button class="gift-btn" onclick="triggerCountryGift(${idx})">
-            <span>${hItem.giftIcon}</span>
-            <span>+${EQUAL_GIFT_POINTS}</span>
-          </button>
-        `;
-        giftPanel.appendChild(card);
-      });
-    }
-
     window.toggleViewerMode = function() {
-      const isViewer = panelWrapper.classList.toggle("hidden");
+      const isViewer = adminStrip.classList.toggle("hidden");
       viewerModeBtn.classList.toggle("viewer-active", isViewer);
       viewerModeBtn.textContent = isViewer ? "تحكم" : "وضع العرض";
       setTimeout(resizeCanvas, 40);
@@ -612,7 +487,6 @@
       countries.forEach(c => { c.wins = 0; });
       horses.forEach(hItem => { hItem.wins = 0; });
       saveWins();
-      buildGiftButtons();
     };
 
     function resizeCanvas() {
@@ -630,7 +504,7 @@
     }
 
     function initRound(autoStart = false) {
-      const h = canvas.getBoundingClientRect().height || 320;
+      const h = canvas.getBoundingClientRect().height || 340;
       const laneHeight = h / countries.length;
 
       horses = countries.map((c, idx) => ({
@@ -638,11 +512,12 @@
         score: 0,
         boost: 0,
         combo: 0,
+        pulse: 0,
         lastGiftTime: 0,
         baseY: idx * laneHeight + laneHeight / 2,
         y: idx * laneHeight + laneHeight / 2,
-        x: 56,
-        targetX: 56,
+        x: 78,
+        targetX: 78,
         phase: Math.random() * Math.PI * 2,
         trail: []
       }));
@@ -657,7 +532,6 @@
       timerDisplay.textContent = formatTime(timeLeft);
       roundDisplay.textContent = `جولة #${roundNumber}`;
       updateStartButtonUI();
-      buildGiftButtons();
     }
 
     window.triggerCountryGift = function(index) {
@@ -679,6 +553,7 @@
 
       horse.score += EQUAL_GIFT_POINTS;
       horse.boost = Math.min(24, horse.boost + 10 + Math.min(6, horse.combo));
+      horse.pulse = 1;
 
       playCountrySound(horse, horse.combo);
 
@@ -694,6 +569,19 @@
 
       showCountryAnimation(`⚡ دعم لـ ${horse.flag} ${horse.name} • ${horse.giftIcon} +${EQUAL_GIFT_POINTS}${comboLabel}`, horse.color);
     };
+
+    // الضغط من الجنب الشمال على زر/حارة كل دولة
+    canvas.addEventListener("pointerdown", (e) => {
+      if (roundEnded) return;
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.height) return;
+      const relY = e.clientY - rect.top;
+      const laneHeight = rect.height / countries.length;
+      const idx = Math.floor(relY / laneHeight);
+      if (idx >= 0 && idx < horses.length) {
+        triggerCountryGift(idx);
+      }
+    });
 
     window.addEventListener("keydown", (e) => {
       const idx = countries.findIndex(c => c.key === e.key);
@@ -755,6 +643,8 @@
 
       for (let i = 0; i < countries.length; i++) {
         const y = i * laneHeight;
+        const hItem = horses[i];
+
         ctx.fillStyle = i % 2 === 0 ? "#3c7e2b" : "#316b22";
         ctx.fillRect(0, y, w, laneHeight);
 
@@ -770,22 +660,47 @@
         ctx.lineTo(w, y);
         ctx.stroke();
 
-        const hItem = horses[i];
+        // نقطة/زر الدعم في الجنب الشمال لكل دولة
+        const padSize = Math.min(34, Math.max(24, laneHeight - 8));
+        const padX = 8;
+        const padY = y + (laneHeight - padSize) / 2;
+        const scale = 1 + (hItem.pulse || 0) * 0.16;
+
+        ctx.save();
+        ctx.translate(padX + padSize / 2, padY + padSize / 2);
+        ctx.scale(scale, scale);
+
+        ctx.fillStyle = "rgba(10, 22, 14, 0.78)";
+        ctx.strokeStyle = hItem.color;
+        ctx.lineWidth = (hItem.pulse || 0) > 0.1 ? 2.2 : 1.3;
+        ctx.beginPath();
+        ctx.roundRect(-padSize / 2, -padSize / 2, padSize, padSize, 9);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.font = `${Math.max(13, Math.floor(padSize * 0.52))}px sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(hItem.giftIcon, 0, 1);
+        ctx.restore();
+
+        // بطاقة اسم الدولة والنقاط والكؤوس على اليمين
         ctx.fillStyle = "rgba(0,0,0,0.42)";
-        ctx.fillRect(w - 152, y + laneHeight / 2 - 11, 144, 22);
+        ctx.fillRect(w - 156, y + laneHeight / 2 - 11, 148, 22);
 
         ctx.fillStyle = "#ffffff";
-        ctx.font = "bold 11px sans-serif";
+        ctx.font = "bold 10.5px sans-serif";
         ctx.textAlign = "right";
-        ctx.fillText(`${hItem.flag} ${hItem.name} ${hItem.giftIcon} (${hItem.score})`, w - 12, y + laneHeight / 2 + 4);
+        ctx.textBaseline = "middle";
+        ctx.fillText(`${hItem.flag} ${hItem.name} 🏆${hItem.wins} (${hItem.score})`, w - 12, y + laneHeight / 2 + 0.5);
       }
     }
 
     function updateAndDrawHorses(w, h) {
       const now = Date.now();
       const maxScore = Math.max(1, ...horses.map(item => item.score));
-      const minX = 46;
-      const maxX = Math.max(minX + 40, w - 178);
+      const minX = 68;
+      const maxX = Math.max(minX + 40, w - 182);
 
       const sorted = [...horses].sort((a, b) => b.score - a.score);
       const medals = ["🥇", "🥈", "🥉"];
@@ -798,10 +713,12 @@
           horse.combo = 0;
         }
 
+        horse.pulse = Math.max(0, (horse.pulse || 0) - 0.08);
+
         const progressRatio = horse.score / maxScore;
         const jitter = Math.sin(horse.phase * 0.7) * 4;
         horse.targetX = minX + progressRatio * (maxX - minX) + horse.boost * 1.4 + jitter;
-        horse.targetX = Math.max(38, Math.min(w - 168, horse.targetX));
+        horse.targetX = Math.max(60, Math.min(w - 172, horse.targetX));
 
         horse.x += (horse.targetX - horse.x) * 0.08;
         horse.boost *= 0.94;
@@ -825,13 +742,13 @@
         ctx.save();
         ctx.shadowColor = horse.combo >= 3 ? "#fb923c" : horse.color;
         ctx.shadowBlur = horse.combo >= 3 ? 24 : (horse.boost > 8 ? 18 : 9);
-        ctx.font = "22px sans-serif";
+        ctx.font = "21px sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText("🐎", horse.x, horse.y);
 
-        ctx.font = "13px sans-serif";
-        ctx.fillText(horse.flag, horse.x - 18, horse.y - 9);
+        ctx.font = "12.5px sans-serif";
+        ctx.fillText(horse.flag, horse.x - 17, horse.y - 9);
 
         if (horse.combo >= 3) {
           ctx.font = "bold 10px sans-serif";
