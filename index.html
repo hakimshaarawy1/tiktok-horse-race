@@ -1,295 +1,196 @@
-
-
 <!DOCTYPE html>
-
-<html lang="ar">
-
+<html lang="ar" dir="rtl">
 <head>
-
-<meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>Horse Race LIVE</title>
-
-<style>
-
-*{box-sizing:border-box}
-
-body{
-
- margin:0;background:#071b0b;color:white;
-
- font-family:Arial,sans-serif;overflow:hidden
-
-}
-
-.top{
-
- height:75px;background:#101010;display:flex;
-
- justify-content:space-around;align-items:center;
-
- gap:5px;padding:5px
-
-}
-
-.score{
-
- background:#252525;border:2px solid #b99a19;
-
- border-radius:12px;padding:8px 10px;
-
- font-size:19px;font-weight:bold;text-align:center;
-
- flex:1;white-space:nowrap
-
-}
-
-.track{
-
- height:calc(100vh - 75px);
-
- background:repeating-linear-gradient(
-
- to bottom,#347d32 0px,#347d32 95px,
-
- #28662a 96px,#28662a 100px
-
- );
-
- position:relative;overflow:hidden
-
-}
-
-.lane{
-
- height:7.7%;border-bottom:3px dashed #a1bd7a66;
-
- position:relative;
-
-}
-
-.country{
-
- position:absolute;left:12%;top:50%;
-
- transform:translateY(-50%);
-
- font-size:25px;z-index:2
-
-}
-
-.horse{
-
- position:absolute;left:23%;top:50%;
-
- transform:translateY(-50%);
-
- font-size:43px;
-
- filter:drop-shadow(0 0 8px #fff);
-
- transition:left .5s ease;
-
- white-space:nowrap
-
-}
-
-.finish{
-
- position:absolute;right:0;top:0;width:15px;height:100%;
-
- background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0/20px 20px;
-
- z-index:5
-
-}
-
-.watermark{
-
- position:absolute;top:45%;left:25%;
-
- color:#ffffff16;font-size:35px;font-weight:bold;
-
- transform:rotate(-8deg);pointer-events:none
-
-}
-
-.gifts{
-
- position:absolute;left:8px;top:8px;
-
- display:flex;flex-direction:column;gap:13px;
-
- z-index:10;font-size:23px
-
-}
-
-.gifts span{background:#ffffff20;border-radius:50%;padding:5px}
-
-.controls{
-
- position:absolute;bottom:12px;left:8px;right:25px;
-
- display:flex;gap:5px;justify-content:center;z-index:15;
-
- flex-wrap:wrap
-
-}
-
-button{
-
- border:0;border-radius:9px;padding:10px;
-
- background:#e91e63;color:white;font-weight:bold;
-
- font-size:12px
-
-}
-
-</style>
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سباق الخيول</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0d1b12;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: sans-serif;
+      color: #fff;
+      gap: 12px;
+      padding: 12px;
+    }
+    canvas {
+      width: 100%;
+      max-width: 440px;
+      height: 76vh;
+      border-radius: 16px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.55);
+      background: #3b7a2a;
+    }
+    button {
+      background: #22c55e;
+      color: #07130b;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 15px;
+    }
+  </style>
 </head>
-
 <body>
-
-<div class="top" id="scores"></div>
-
-<div class="track" id="track">
-
- <div class="watermark">HORSE RACE LIVE</div>
-
- <div class="finish"></div>
-
-</div>
-
-<div class="gifts">
-
- <span>❤️</span><span>🌹</span><span>🎁</span>
-
- <span>💎</span><span>👏</span><span>🦄</span>
-
-</div>
-
-<div class="controls" id="controls">
-
- <button onclick="gift(0,10)">🇪🇬 هدية مصر</button>
-
- <button onclick="gift(1,10)">🇸🇦 هدية السعودية</button>
-
- <button onclick="gift(2,10)">🇦🇪 هدية الإمارات</button>
-
- <button onclick="gift(3,10)">💬 تعليق</button>
-
-</div>
-
-<script>
-
-const countries=[
-
- ["🇪🇬","مصر"],["🇸🇦","السعودية"],
-
- ["🇦🇪","الإمارات"],["🇰🇼","الكويت"],
-
- ["🇵🇸","فلسطين"],["🇯🇴","الأردن"],
-
- ["🇮🇶","العراق"],["🇲🇦","المغرب"],
-
- ["🇩🇿","الجزائر"],["🇹🇷","تركيا"],
-
- ["🇶🇦","قطر"],["🇦🇫","أفغانستان"]
-
-];
-
-let points=countries.map(()=>0);
-
-let finished=false;
-
-const track=document.getElementById("track");
-
-const scores=document.getElementById("scores");
-
-countries.forEach((c,i)=>{
-
- const lane=document.createElement("div");
-
- lane.className="lane";
-
- lane.innerHTML=`
-
- <span class="country">${c[0]}</span>
-
- <span class="horse" id="horse${i}">🐎</span>
-
- `;
-
- track.appendChild(lane);
-
-});
-
-function renderScores(){
-
- const sorted=points.map((p,i)=>({p,i}))
-
- .sort((a,b)=>b.p-a.p);
-
- scores.innerHTML=sorted.slice(0,3).map((x,i)=>`
-
- <div class="score">
-
- ${["🥇","🥈","🥉"][i]} ${countries[x.i][0]} ${x.p}
-
- </div>`).join("");
-
-}
-
-function moveHorse(i){
-
- const horse=document.getElementById("horse"+i);
-
- let position=Math.min(85,23+points[i]*1.5);
-
- horse.style.left=position+"%";
-
-}
-
-function gift(i,amount){
-
- if(finished)return;
-
- points[i]+=amount;
-
- moveHorse(i);
-
- renderScores();
-
- checkWinner();
-
-}
-
-function checkWinner(){
-
- let winner=points.findIndex(p=>p>=40);
-
- if(winner!==-1){
-
- finished=true;
-
- setTimeout(()=>{
-
- alert("🏆 الفائز هو "+countries[winner][1]+"!");
-
- },300);
-
- }
-
-}
-
-renderScores();
-
-</script>
-
+  <canvas id="raceCanvas"></canvas>
+  <button onclick="resetRace()">إعادة السباق</button>
+
+  <script>
+    const canvas = document.getElementById("raceCanvas");
+    const ctx = canvas.getContext("2d");
+
+    const lanesData = [
+      { name: "UAE", color: "#fde047" },
+      { name: "PAKISTAN", color: "#4ade80" },
+      { name: "ALGERIA", color: "#f87171" },
+      { name: "SYRIA", color: "#38bdf8" },
+      { name: "QATAR", color: "#e879f9" },
+      { name: "YEMEN", color: "#fb923c" },
+      { name: "PALESTINE", color: "#a3e635" },
+      { name: "EGYPT", color: "#facc15" }
+    ];
+
+    let horses = [];
+    let winner = null;
+
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width * devicePixelRatio;
+      canvas.height = rect.height * devicePixelRatio;
+      ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+    }
+
+    function createHorses() {
+      const w = canvas.getBoundingClientRect().width;
+      const h = canvas.getBoundingClientRect().height;
+      const laneHeight = h / lanesData.length;
+
+      horses = lanesData.map((item, idx) => ({
+        name: item.name,
+        color: item.color,
+        baseY: idx * laneHeight + laneHeight / 2,
+        y: idx * laneHeight + laneHeight / 2,
+        x: 34,
+        speed: 1.5 + Math.random() * 1.4,
+        trail: [],
+        phase: Math.random() * Math.PI * 2
+      }));
+      winner = null;
+    }
+
+    function resetRace() {
+      createHorses();
+    }
+
+    function drawTrack(w, h) {
+      const laneHeight = h / lanesData.length;
+
+      for (let i = 0; i < lanesData.length; i++) {
+        const y = i * laneHeight;
+        ctx.fillStyle = i % 2 === 0 ? "#3f822d" : "#357025";
+        ctx.fillRect(0, y, w, laneHeight);
+
+        ctx.strokeStyle = "rgba(255,255,255,0.16)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y);
+        ctx.stroke();
+
+        ctx.fillStyle = "rgba(255,255,255,0.12)";
+        ctx.font = "bold 13px sans-serif";
+        ctx.fillText(lanesData[i].name, w - 95, y + laneHeight / 2 + 4);
+      }
+
+      // خط النهاية الشطرنجي على اليمين
+      const finishX = w - 24;
+      const sq = 8;
+      for (let y = 0; y < h; y += sq) {
+        for (let x = finishX; x < finishX + sq * 2; x += sq) {
+          const isEven = ((Math.floor(x / sq) + Math.floor(y / sq)) % 2) === 0;
+          ctx.fillStyle = isEven ? "#ffffff" : "#111827";
+          ctx.fillRect(x, y, sq, sq);
+        }
+      }
+    }
+
+    function updateAndDrawHorses(w) {
+      const finishX = w - 28;
+
+      for (const horse of horses) {
+        if (!winner) {
+          // تغير عشوائي في السرعة لإعطاء إثارة الجري
+          horse.speed += (Math.random() - 0.48) * 0.22;
+          horse.speed = Math.max(1.1, Math.min(4.6, horse.speed));
+          horse.x += horse.speed;
+          horse.phase += 0.22;
+          horse.y = horse.baseY + Math.sin(horse.phase) * 2.5;
+
+          horse.trail.push({ x: horse.x, y: horse.y, alpha: 0.65 });
+          if (horse.trail.length > 14) horse.trail.shift();
+
+          if (horse.x >= finishX) {
+            winner = horse;
+          }
+        }
+
+        // رسم أثر الحركة والتوهج
+        for (let i = 0; i < horse.trail.length; i++) {
+          const t = horse.trail[i];
+          const ratio = (i + 1) / horse.trail.length;
+          ctx.beginPath();
+          ctx.arc(t.x - 8, t.y, 5 * ratio, 0, Math.PI * 2);
+          ctx.fillStyle = horse.color;
+          ctx.globalAlpha = ratio * 0.35;
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        // رسم الحصان مع توهج
+        ctx.save();
+        ctx.shadowColor = horse.color;
+        ctx.shadowBlur = 12;
+        ctx.font = "24px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("🐎", horse.x, horse.y);
+        ctx.restore();
+      }
+
+      if (winner) {
+        ctx.fillStyle = "rgba(0,0,0,0.65)";
+        ctx.fillRect(20, canvas.getBoundingClientRect().height / 2 - 35, w - 40, 70);
+        ctx.fillStyle = "#fde047";
+        ctx.font = "bold 20px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(`الفائز: ${winner.name} 🏆`, w / 2, canvas.getBoundingClientRect().height / 2 + 6);
+      }
+    }
+
+    function loop() {
+      const w = canvas.getBoundingClientRect().width;
+      const h = canvas.getBoundingClientRect().height;
+      ctx.clearRect(0, 0, w, h);
+      drawTrack(w, h);
+      updateAndDrawHorses(w);
+      requestAnimationFrame(loop);
+    }
+
+    window.addEventListener("resize", () => {
+      resizeCanvas();
+      createHorses();
+    });
+
+    resizeCanvas();
+    createHorses();
+    loop();
+  </script>
 </body>
-
 </html>
