@@ -296,7 +296,7 @@
     const ROUND_SECONDS = 5 * 60;
     const EQUAL_GIFT_POINTS = 5;
     const COMBO_WINDOW_MS = 4500;
-    const STORAGE_WINS_KEY = "arab_horse_race_wins_v16";
+    const STORAGE_WINS_KEY = "arab_horse_race_wins_v17";
 
     let timeLeft = ROUND_SECONDS;
     let roundStarted = false;
@@ -444,16 +444,16 @@
     const savedWins = loadSavedWins();
 
     const countries = [
-      { id: "EG", name: "مصر", flag: "🇪🇬", giftName: "Love Egypt", shortLabel: "Love EG", artType: "egyptHeart", showFlag: true, points: EQUAL_GIFT_POINTS, wins: savedWins.EG || 0, color: "#ef4444", key: "1", note1: 261.63, note2: 329.63 },
-      { id: "SA", name: "السعودية", flag: "🇸🇦", giftName: "Love KSA", shortLabel: "Love SA", artType: "ksaHeart", showFlag: true, points: EQUAL_GIFT_POINTS, wins: savedWins.SA || 0, color: "#22c55e", key: "2", note1: 293.66, note2: 369.99 },
-      { id: "KW", name: "الكويت", flag: "🇰🇼", giftName: "Rose", shortLabel: "Rose", artType: "roseGift", showFlag: false, points: EQUAL_GIFT_POINTS, wins: savedWins.KW || 0, color: "#e11d48", key: "3", note1: 277.18, note2: 415.30 },
-      { id: "AE", name: "الإمارات", flag: "🇦🇪", giftName: "Heart Me", shortLabel: "Heart Me", artType: "crownHeart", showFlag: true, points: EQUAL_GIFT_POINTS, wins: savedWins.AE || 0, color: "#f43f5e", key: "4", note1: 329.63, note2: 392.00 },
-      { id: "IQ", name: "العراق", flag: "🇮🇶", giftName: "Glow Stick", shortLabel: "Glow", artType: "glowStick", showFlag: false, points: EQUAL_GIFT_POINTS, wins: savedWins.IQ || 0, color: "#06b6d4", key: "5", note1: 246.94, note2: 329.63 },
-      { id: "YE", name: "اليمن", flag: "🇾🇪", giftName: "Star", shortLabel: "Star", artType: "starGift", showFlag: false, points: EQUAL_GIFT_POINTS, wins: savedWins.YE || 0, color: "#3b82f6", key: "6", note1: 440.00, note2: 523.25 },
-      { id: "QA", name: "قطر", flag: "🇶🇦", giftName: "Ice Cream", shortLabel: "Ice Cream", artType: "iceCream", showFlag: false, points: EQUAL_GIFT_POINTS, wins: savedWins.QA || 0, color: "#f472b6", key: "7", note1: 392.00, note2: 493.88 },
-      { id: "JO", name: "الأردن", flag: "🇯🇴", giftName: "Cake Slice", shortLabel: "Cake", artType: "cakeSlice", showFlag: false, points: EQUAL_GIFT_POINTS, wins: savedWins.JO || 0, color: "#fb923c", key: "8", note1: 349.23, note2: 440.00 },
-      { id: "BH", name: "البحرين", flag: "🇧🇭", giftName: "Diamond", shortLabel: "Diamond", artType: "diamond", showFlag: false, points: EQUAL_GIFT_POINTS, wins: savedWins.BH || 0, color: "#eab308", key: "9", note1: 311.13, note2: 466.16 },
-      { id: "OM", name: "عُمان", flag: "🇴🇲", giftName: "Love You So Much", shortLabel: "Love So Much", artType: "kissHeart", showFlag: false, points: EQUAL_GIFT_POINTS, wins: savedWins.OM || 0, color: "#f59e0b", key: "0", note1: 369.99, note2: 554.37 }
+      { id: "EG", name: "مصر", flag: "🇪🇬", giftName: "Love Egypt", shortLabel: "Love EG", imageFile: "I love egypt.jpg", artType: "egyptHeart", showFlag: true, points: EQUAL_GIFT_POINTS, wins: savedWins.EG || 0, color: "#ef4444", key: "1", note1: 261.63, note2: 329.63 },
+      { id: "SA", name: "السعودية", flag: "🇸🇦", giftName: "Love KSA", shortLabel: "Love SA", imageFile: "Love ksa.jpg", artType: "ksaHeart", showFlag: true, points: EQUAL_GIFT_POINTS, wins: savedWins.SA || 0, color: "#22c55e", key: "2", note1: 293.66, note2: 369.99 },
+      { id: "KW", name: "الكويت", flag: "🇰🇼", giftName: "Rose", shortLabel: "Rose", imageFile: "Rose.jpg", artType: "roseGift", showFlag: false, points: EQUAL_GIFT_POINTS, wins: savedWins.KW || 0, color: "#e11d48", key: "3", note1: 277.18, note2: 415.30 },
+      { id: "AE", name: "الإمارات", flag: "🇦🇪", giftName: "Love UAE", shortLabel: "Love UAE", imageFile: "I love UAE.jpg", artType: "crownHeart", showFlag: true, points: EQUAL_GIFT_POINTS, wins: savedWins.AE || 0, color: "#f43f5e", key: "4", note1: 329.63, note2: 392.00 },
+      { id: "IQ", name: "العراق", flag: "🇮🇶", giftName: "Heart", shortLabel: "Heart", imageFile: "Heart.jpg", artType: "glowStick", showFlag: false, points: EQUAL_GIFT_POINTS, wins: savedWins.IQ || 0, color: "#06b6d4", key: "5", note1: 246.94, note2: 329.63 },
+      { id: "YE", name: "اليمن", flag: "🇾🇪", giftName: "Enjoy Music", shortLabel: "Music", imageFile: "Enjoy music .jpg", artType: "starGift", showFlag: false, points: EQUAL_GIFT_POINTS, wins: savedWins.YE || 0, color: "#3b82f6", key: "6", note1: 440.00, note2: 523.25 },
+      { id: "QA", name: "قطر", flag: "🇶🇦", giftName: "Ice Cream", shortLabel: "Ice Cream", imageFile: "Ice cream .jpg", artType: "iceCream", showFlag: false, points: EQUAL_GIFT_POINTS, wins: savedWins.QA || 0, color: "#f472b6", key: "7", note1: 392.00, note2: 493.88 },
+      { id: "JO", name: "الأردن", flag: "🇯🇴", giftName: "Heart Me", shortLabel: "Heart Me", imageFile: "Heart me.jpg", artType: "cakeSlice", showFlag: false, points: EQUAL_GIFT_POINTS, wins: savedWins.JO || 0, color: "#fb923c", key: "8", note1: 349.23, note2: 440.00 },
+      { id: "BH", name: "البحرين", flag: "🇧🇭", giftName: "TikTok", shortLabel: "TikTok", imageFile: "Tiktok.jpg", artType: "diamond", showFlag: false, points: EQUAL_GIFT_POINTS, wins: savedWins.BH || 0, color: "#eab308", key: "9", note1: 311.13, note2: 466.16 },
+      { id: "OM", name: "عُمان", flag: "🇴🇲", giftName: "Love You So Much", shortLabel: "Love So Much", imageFile: "I love you so much .jpg", artType: "kissHeart", showFlag: false, points: EQUAL_GIFT_POINTS, wins: savedWins.OM || 0, color: "#f59e0b", key: "0", note1: 369.99, note2: 554.37 }
     ];
 
     const svgTemplates = {
@@ -469,17 +469,35 @@
       kissHeart: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="28" cy="33" r="22.5" fill="#facc15" stroke="#422006" stroke-width="2.5"/><circle cx="20.5" cy="28" r="3.2" fill="#0f172a"/><circle cx="35.5" cy="28" r="3.2" fill="#0f172a"/><path d="M46.5 52.5c-8.2-6.2-11.2-12.2-9.2-17.2 2-5 7.2-5 9.2-1 2-4 7.2-4 9.2 1 2 5-1 11.2-9.2 17.2z" fill="#e11d48" stroke="#4c0519" stroke-width="2"/></svg>`
     };
 
-    const giftSvgImages = {};
+    const giftFallbackImages = {};
     Object.keys(svgTemplates).forEach(key => {
       const img = new Image();
       img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgTemplates[key]);
-      img.onload = () => { giftSvgImages[key] = img; };
+      img.onload = () => { giftFallbackImages[key] = img; };
+    });
+
+    const uploadedGiftImages = {};
+    countries.forEach(c => {
+      if (!c.imageFile) return;
+      const img = new Image();
+      img.src = encodeURIComponent(c.imageFile);
+      img.onload = () => { uploadedGiftImages[c.id] = img; };
     });
 
     function drawGiftBadgeArtwork(hItem, cx, cy, boxSize) {
-      const img = giftSvgImages[hItem.artType];
-      if (img && img.complete && img.naturalWidth > 0) {
-        ctx.drawImage(img, cx - boxSize / 2, cy - boxSize / 2, boxSize, boxSize);
+      const uploadedImg = uploadedGiftImages[hItem.id];
+      if (uploadedImg && uploadedImg.complete && uploadedImg.naturalWidth > 0) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(cx - boxSize / 2, cy - boxSize / 2, boxSize, boxSize, 5);
+        ctx.clip();
+        ctx.drawImage(uploadedImg, cx - boxSize / 2, cy - boxSize / 2, boxSize, boxSize);
+        ctx.restore();
+        return;
+      }
+      const fallbackImg = giftFallbackImages[hItem.artType];
+      if (fallbackImg && fallbackImg.complete && fallbackImg.naturalWidth > 0) {
+        ctx.drawImage(fallbackImg, cx - boxSize / 2, cy - boxSize / 2, boxSize, boxSize);
       }
     }
 
@@ -681,7 +699,6 @@
         ctx.lineTo(w, y);
         ctx.stroke();
 
-        // صندوق الهدية والاسم على الشمال بصورة واضحة ونقية
         const padW = hItem.showFlag ? 94 : 86;
         const padH = Math.min(29, Math.max(21, laneHeight - 5));
         const padX = 5;
@@ -722,8 +739,6 @@
         }
         ctx.restore();
 
-        // اسم الدولة يتحرك بأنيمشن سلس في نفس اللاين على اليمين مع النقاط والكؤوس
-        const pulseBoost = (hItem.pulse || 0) * 4;
         const waveX = Math.sin(animClock + i * 0.65) * (3.5 + (hItem.boost > 2 ? 2.5 : 0));
         const waveY = Math.cos(animClock * 1.2 + i * 0.5) * 1.2;
         const badgeW = 122;
@@ -744,7 +759,7 @@
         ctx.font = `800 ${9.5 + (hItem.pulse || 0) * 0.5}px system-ui, sans-serif`;
         ctx.textAlign = "right";
         ctx.textBaseline = "middle";
-        ctx.fillText(`${hItem.name} ${hItem.flag} (${hItem.score}) 🏆${hItem.wins}`, badgeX + badgeW - 5, badgeY + 10 + pulseBoost * 0);
+        ctx.fillText(`${hItem.name} ${hItem.flag} (${hItem.score}) 🏆${hItem.wins}`, badgeX + badgeW - 5, badgeY + 10);
         ctx.restore();
       }
     }
@@ -792,7 +807,6 @@
         }
         ctx.globalAlpha = 1;
 
-        // حصان أكبر وعليه علم دولته قريب جداً ومرتبط بيه
         ctx.save();
         ctx.direction = "ltr";
         ctx.shadowColor = horse.combo >= 3 ? "#fb923c" : horse.color;
@@ -802,7 +816,6 @@
         ctx.translate(horse.x, horse.y);
         ctx.scale(horseScale, horseScale);
 
-        // هالة لون الدولة تحت الحصان لربطه بحارته ودولته
         ctx.beginPath();
         ctx.ellipse(0, 5, 13, 5, 0, 0, Math.PI * 2);
         ctx.fillStyle = horse.color;
@@ -815,7 +828,6 @@
         ctx.textBaseline = "middle";
         ctx.fillText("🐎", 0, 0);
 
-        // علم الدولة قريب جداً على الحصان نفسه
         ctx.font = "13px sans-serif";
         ctx.fillText(horse.flag, -14, -7);
 
