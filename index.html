@@ -138,6 +138,49 @@
       filter: brightness(1.12);
     }
 
+    .stage-strip {
+      background: rgba(15, 31, 20, 0.95);
+      border: 1px solid rgba(250, 204, 21, 0.22);
+      border-radius: 10px;
+      padding: 4px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .stage-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(74, 222, 128, 0.4);
+      color: #bbf7d0;
+    }
+
+    .stage-pill.stage-2 {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: rgba(125, 211, 252, 0.55);
+      color: #e0f2fe;
+    }
+
+    .stage-pill.stage-3 {
+      background: rgba(239, 68, 68, 0.25);
+      border-color: rgba(251, 146, 60, 0.75);
+      color: #fde047;
+    }
+
+    .stage-sub {
+      color: #cbd5e1;
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
     .admin-strip {
       background: rgba(16, 33, 21, 0.94);
       border: 1px solid rgba(255, 255, 255, 0.12);
@@ -284,6 +327,11 @@
       </div>
     </div>
 
+    <div class="stage-strip">
+      <span class="stage-pill" id="stageBadge">المرحلة 1: الانطلاق</span>
+      <span class="stage-sub" id="stageHint">كل الدول شغالة • +1 نقطة</span>
+    </div>
+
     <div class="admin-strip" id="adminStrip">
       <button class="admin-btn" onclick="restartCurrentRound()">🔄 إعادة الجولة</button>
       <button class="admin-btn danger" onclick="resetAllWins()">🗑️ تصفير الكؤوس</button>
@@ -307,6 +355,8 @@
     const timerDisplay = document.getElementById("timerDisplay");
     const roundDisplay = document.getElementById("roundDisplay");
     const startRoundBtn = document.getElementById("startRoundBtn");
+    const stageBadge = document.getElementById("stageBadge");
+    const stageHint = document.getElementById("stageHint");
     const adminStrip = document.getElementById("adminStrip");
     const podiumBar = document.getElementById("podiumBar");
     const countryToast = document.getElementById("countryToast");
@@ -317,7 +367,7 @@
     const EQUAL_GIFT_POINTS = 1;
     const COMBO_WINDOW_MS = 4500;
     const SOUND_COOLDOWN_MS = 65;
-    const STORAGE_WINS_KEY = "arab_horse_race_wins_v19";
+    const STORAGE_WINS_KEY = "arab_horse_race_wins_v20";
 
     let timeLeft = ROUND_SECONDS;
     let roundStarted = false;
@@ -331,6 +381,52 @@
     let soundEnabled = true;
     let audioCtx = null;
     let lastSoundTime = 0;
+    let lastStage = 0;
+
+    function getCurrentStage() {
+      if (timeLeft > 180) {
+        return {
+          num: 1,
+          label: "المرحلة 1: الانطلاق",
+          hint: "تسخين السباق • كل الدول شغالة",
+          pillClass: "",
+          speedMult: 1,
+          boostMult: 1
+        };
+      }
+      if (timeLeft > 30) {
+        return {
+          num: 2,
+          label: "المرحلة 2: الصراع والتلج ❄️",
+          hint: "اشتعال التنافس • الكل لسه في السباق",
+          pillClass: "stage-2",
+          speedMult: 1.18,
+          boostMult: 1.15
+        };
+      }
+      return {
+        num: 3,
+        label: "المرحلة 3: الحسم والنار 🔥",
+        hint: "آخر 30 ثانية • سرعة مضاعفة للجميع",
+        pillClass: "stage-3",
+        speedMult: 1.4,
+        boostMult: 1.35
+      };
+    }
+
+    function updateStageUI() {
+      const st = getCurrentStage();
+      stageBadge.textContent = st.label;
+      stageHint.textContent = st.hint;
+      stageBadge.className = "stage-pill" + (st.pillClass ? " " + st.pillClass : "");
+
+      if (roundStarted && !roundEnded && st.num !== lastStage && st.num > 1) {
+        lastStage = st.num;
+        showCountryAnimation(`📣 بدأت ${st.label}!`, st.num === 3 ? "#fb923c" : "#7dd3fc");
+      } else if (st.num === 1) {
+        lastStage = 1;
+      }
+    }
 
     function updateStartButtonUI() {
       if (roundEnded) {
@@ -581,9 +677,11 @@
       roundStarted = Boolean(autoStart);
       roundEnded = false;
       roundWinner = null;
+      lastStage = 0;
       timerDisplay.classList.remove("urgent");
       timerDisplay.textContent = formatTime(timeLeft);
       roundDisplay.textContent = `جولة #${roundNumber}`;
+      updateStageUI();
       updateStartButtonUI();
     }
 
@@ -594,6 +692,7 @@
         updateStartButtonUI();
       }
 
+      const stage = getCurrentStage();
       const horse = horses[index];
       const now = Date.now();
 
@@ -605,7 +704,7 @@
       horse.lastGiftTime = now;
 
       horse.score += EQUAL_GIFT_POINTS;
-      horse.boost = Math.min(24, horse.boost + 10 + Math.min(6, horse.combo));
+      horse.boost = Math.min(28, horse.boost + (10 + Math.min(6, horse.combo)) * stage.boostMult);
       horse.pulse = 1;
 
       playCountrySound(horse, horse.combo);
@@ -659,6 +758,7 @@
       timeLeft--;
       const safeTime = Math.max(0, timeLeft);
       timerDisplay.textContent = formatTime(safeTime);
+      updateStageUI();
 
       if (safeTime <= 30 && safeTime > 0) {
         timerDisplay.classList.add("urgent");
@@ -689,10 +789,12 @@
     }, 1000);
 
     function drawEndlessTrack(w, h) {
+      const stage = getCurrentStage();
       const laneHeight = h / countries.length;
+
       if (roundStarted && !roundEnded) {
-        trackOffset = (trackOffset + 4.8) % 60;
-        animClock += 0.085;
+        trackOffset = (trackOffset + 4.8 * stage.speedMult) % 60;
+        animClock += 0.085 * stage.speedMult;
       } else {
         animClock += 0.03;
       }
@@ -711,11 +813,19 @@
         ctx.fillStyle = i % 2 === 0 ? "#387828" : "#2f6720";
         ctx.fillRect(0, y, w, laneHeight);
 
+        if (stage.num === 3) {
+          ctx.fillStyle = "rgba(239, 68, 68, 0.09)";
+          ctx.fillRect(0, y, w, laneHeight);
+        } else if (stage.num === 2) {
+          ctx.fillStyle = "rgba(56, 189, 248, 0.06)";
+          ctx.fillRect(0, y, w, laneHeight);
+        }
+
         if (rank === 1) {
-          ctx.fillStyle = "rgba(249, 115, 22, 0.13)";
+          ctx.fillStyle = "rgba(249, 115, 22, 0.14)";
           ctx.fillRect(0, y, w, laneHeight);
         } else if (rank === 3) {
-          ctx.fillStyle = "rgba(56, 189, 248, 0.11)";
+          ctx.fillStyle = "rgba(56, 189, 248, 0.12)";
           ctx.fillRect(0, y, w, laneHeight);
         }
 
@@ -771,7 +881,6 @@
         }
         ctx.restore();
 
-        // اسم الدولة يتحرك بأنيمشن حي في نفس اللاين مع تمييز التوب 3 ورقم نقاط أكبر
         const waveAmp = rank === 1 ? 4.8 : (rank === 3 ? 3.8 : 2.8);
         const waveX = Math.sin(animClock + i * 0.65) * waveAmp;
         const waveY = Math.cos(animClock * 1.25 + i * 0.5) * 1.4;
@@ -830,6 +939,7 @@
     }
 
     function updateAndDrawHorses(w, h) {
+      const stage = getCurrentStage();
       const now = Date.now();
       const maxScore = Math.max(1, ...horses.map(item => item.score));
       const minX = 108;
@@ -857,9 +967,9 @@
         horse.targetX = minX + progressRatio * (maxX - minX) + horse.boost * 1.3 + jitter;
         horse.targetX = Math.max(106, Math.min(w - 150, horse.targetX));
 
-        horse.x += (horse.targetX - horse.x) * 0.08;
+        horse.x += (horse.targetX - horse.x) * (0.08 * stage.speedMult);
         horse.boost *= 0.94;
-        horse.phase += 0.28 + (horse.boost * 0.025);
+        horse.phase += (0.28 + (horse.boost * 0.025)) * stage.speedMult;
         horse.y = horse.baseY + Math.sin(horse.phase) * 2.2;
 
         horse.trail.push({ x: horse.x, y: horse.y });
@@ -938,7 +1048,7 @@
         ctx.font = "bold 10.5px sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText("⚡ العد التنازلي الأخير!", w / 2, 16.5);
+        ctx.fillText("🔥 مرحلة الحسم والنار!", w / 2, 16.5);
         ctx.restore();
       }
 
