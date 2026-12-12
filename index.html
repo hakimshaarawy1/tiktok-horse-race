@@ -11,8 +11,6 @@
       padding: 0;
       -webkit-tap-highlight-color: transparent;
       -webkit-touch-callout: none;
-      user-select: none;
-      -webkit-user-select: none;
     }
 
     html, body {
@@ -20,7 +18,6 @@
       height: 100dvh;
       overflow: hidden;
       overscroll-behavior: none;
-      touch-action: none;
       background: radial-gradient(circle at top, #15331d 0%, #09130c 70%);
       color: #fff;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -50,6 +47,8 @@
       gap: 6px;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
       flex-shrink: 0;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     .timer-box {
@@ -93,11 +92,17 @@
       background: rgba(255, 255, 255, 0.12);
       border: 1px solid rgba(255, 255, 255, 0.14);
       color: #fff;
-      padding: 5px 7px;
+      padding: 5px 8px;
       border-radius: 9px;
       font-size: 11px;
       font-weight: 800;
       cursor: pointer;
+    }
+
+    .icon-btn.viewer-active {
+      background: rgba(250, 204, 21, 0.22);
+      border-color: rgba(250, 204, 21, 0.45);
+      color: #fde047;
     }
 
     .icon-btn:active {
@@ -117,6 +122,8 @@
       font-weight: 800;
       color: #fef08a;
       flex-shrink: 0;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     .podium-item {
@@ -149,16 +156,21 @@
       overflow: hidden;
       text-overflow: ellipsis;
       flex-shrink: 0;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     .canvas-wrap {
       position: relative;
       flex: 1;
-      min-height: 170px;
+      min-height: 165px;
       border-radius: 16px;
       overflow: hidden;
       border: 1.5px solid rgba(250, 204, 21, 0.28);
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
     }
 
     canvas {
@@ -179,6 +191,46 @@
       display: none;
     }
 
+    .supporter-box {
+      background: rgba(16, 33, 21, 0.95);
+      border: 1px solid rgba(250, 204, 21, 0.22);
+      border-radius: 11px;
+      padding: 4px 6px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .supporter-input {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      outline: none;
+      min-width: 0;
+    }
+
+    .supporter-input::placeholder {
+      color: rgba(255, 255, 255, 0.45);
+      font-size: 11.5px;
+    }
+
+    .clear-name-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fca5a5;
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
     .action-bar {
       background: rgba(16, 33, 21, 0.94);
       border: 1px solid rgba(255, 255, 255, 0.12);
@@ -188,6 +240,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 5px;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     .action-btn {
@@ -222,6 +276,9 @@
       grid-template-columns: repeat(2, 1fr);
       gap: 5px;
       box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.35);
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
     }
 
     .country-card {
@@ -288,7 +345,7 @@
       <div class="round-badge" id="roundDisplay">جولة #1</div>
       <div class="controls-group">
         <button class="icon-btn" id="soundBtn" onclick="toggleSound()">🔊</button>
-        <button class="icon-btn" onclick="togglePanel()">الأزرار</button>
+        <button class="icon-btn" id="viewerModeBtn" onclick="toggleViewerMode()">وضع العرض</button>
       </div>
     </div>
 
@@ -305,6 +362,17 @@
     </div>
 
     <div class="panel-wrapper" id="panelWrapper">
+      <div class="supporter-box">
+        <input
+          type="text"
+          id="supporterInput"
+          class="supporter-input"
+          placeholder="اسم الداعم (اختياري)..."
+          maxlength="22"
+          autocomplete="off"
+        />
+        <button class="clear-name-btn" onclick="clearSupporterName()">✕</button>
+      </div>
       <div class="action-bar">
         <button class="action-btn" onclick="restartCurrentRound()">🔄 إعادة الجولة</button>
         <button class="action-btn danger" onclick="resetAllWins()">🗑️ تصفير الكؤوس</button>
@@ -321,6 +389,8 @@
     const podiumBar = document.getElementById("podiumBar");
     const legendBar = document.getElementById("legendBar");
     const panelWrapper = document.getElementById("panelWrapper");
+    const viewerModeBtn = document.getElementById("viewerModeBtn");
+    const supporterInput = document.getElementById("supporterInput");
     const giftPanel = document.getElementById("giftPanel");
     const soundBtn = document.getElementById("soundBtn");
 
@@ -334,9 +404,18 @@
     let roundEnded = false;
     let roundWinner = null;
     let roundResetTimeout = null;
+    let lastSupporterBanner = null;
     let trackOffset = 0;
     let soundEnabled = true;
     let audioCtx = null;
+
+    window.clearSupporterName = function() {
+      supporterInput.value = "";
+    };
+
+    function getSupporterName() {
+      return (supporterInput.value || "").trim();
+    }
 
     function getAudioContext() {
       if (!audioCtx) {
@@ -452,8 +531,10 @@
       });
     }
 
-    window.togglePanel = function() {
-      panelWrapper.classList.toggle("hidden");
+    window.toggleViewerMode = function() {
+      const isViewer = panelWrapper.classList.toggle("hidden");
+      viewerModeBtn.classList.toggle("viewer-active", isViewer);
+      viewerModeBtn.textContent = isViewer ? "تحكم" : "وضع العرض";
       setTimeout(resizeCanvas, 40);
     };
 
@@ -505,6 +586,7 @@
       }));
 
       floatingGifts = [];
+      lastSupporterBanner = null;
       timeLeft = ROUND_SECONDS;
       timerDisplay.classList.remove("urgent");
       timerDisplay.textContent = formatTime(timeLeft);
@@ -517,6 +599,7 @@
     window.triggerCountryGift = function(index) {
       if (roundEnded || !horses[index]) return;
       const horse = horses[index];
+      const supporter = getSupporterName();
       const now = Date.now();
 
       if (now - horse.lastGiftTime <= COMBO_WINDOW_MS) {
@@ -532,16 +615,26 @@
       playCountrySound(horse, horse.combo);
 
       const comboLabel = horse.combo >= 3 ? ` 🔥x${horse.combo}` : "";
+      const supporterSuffix = supporter ? ` • ${supporter}` : "";
+
       floatingGifts.push({
         x: horse.x,
         y: horse.y - 16,
-        text: `${horse.giftIcon} +${EQUAL_GIFT_POINTS}${comboLabel}`,
+        text: `${horse.giftIcon} +${EQUAL_GIFT_POINTS}${comboLabel}${supporterSuffix}`,
         color: horse.combo >= 3 ? "#fb923c" : "#fde047",
         alpha: 1
       });
+
+      if (supporter) {
+        lastSupporterBanner = {
+          text: `🎁 دعم من: ${supporter} (${horse.flag} ${horse.name} ${horse.giftIcon})`,
+          expiresAt: now + 3500
+        };
+      }
     };
 
     window.addEventListener("keydown", (e) => {
+      if (document.activeElement === supporterInput) return;
       const idx = countries.findIndex(c => c.key === e.key);
       if (idx !== -1) triggerCountryGift(idx);
     });
@@ -682,7 +775,22 @@
         ctx.restore();
       }
 
-      if (timeLeft <= 30 && timeLeft > 0 && !roundEnded) {
+      if (lastSupporterBanner && now < lastSupporterBanner.expiresAt && !roundEnded) {
+        ctx.save();
+        const bannerW = Math.min(w - 24, 290);
+        const bannerX = (w - bannerW) / 2;
+        ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
+        ctx.fillRect(bannerX, 6, bannerW, 22);
+        ctx.strokeStyle = "rgba(250, 204, 21, 0.65)";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(bannerX, 6, bannerW, 22);
+
+        ctx.fillStyle = "#fde047";
+        ctx.font = "bold 11px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(lastSupporterBanner.text, w / 2, 20.5);
+        ctx.restore();
+      } else if (timeLeft <= 30 && timeLeft > 0 && !roundEnded) {
         ctx.save();
         ctx.fillStyle = "rgba(234, 88, 12, 0.92)";
         ctx.fillRect(w / 2 - 78, 6, 156, 22);
@@ -704,7 +812,7 @@
         ctx.save();
         ctx.globalAlpha = fg.alpha;
         ctx.fillStyle = fg.color;
-        ctx.font = "bold 12.5px sans-serif";
+        ctx.font = "bold 12px sans-serif";
         ctx.textAlign = "center";
         ctx.fillText(fg.text, fg.x, fg.y);
         ctx.restore();
