@@ -2,10 +2,26 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>سباق الدول - هدايا 1 عملة</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>سباق الدول - النسخة المطورة</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+      touch-action: manipulation;
+    }
+
     body {
       background: #0b160e;
       color: #fff;
@@ -14,10 +30,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      min-height: 100vh;
       padding: 8px;
-      gap: 8px;
-      overflow-x: hidden;
+      gap: 7px;
     }
 
     .top-bar {
@@ -26,10 +40,11 @@
       background: linear-gradient(135deg, #132a1a, #0e1f14);
       border: 1px solid rgba(255,255,255,0.12);
       border-radius: 14px;
-      padding: 10px 14px;
+      padding: 9px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 6px;
       box-shadow: 0 6px 20px rgba(0,0,0,0.4);
     }
 
@@ -37,17 +52,30 @@
       background: #dc2626;
       color: #fff;
       font-weight: 800;
-      font-size: 18px;
-      padding: 4px 12px;
+      font-size: 17px;
+      padding: 4px 11px;
       border-radius: 10px;
       letter-spacing: 1px;
+      transition: transform 0.2s ease, background 0.2s ease;
     }
 
-    .leader-box {
-      font-size: 13px;
+    .timer-box.urgent {
+      background: #ea580c;
+      animation: pulseTimer 0.8s infinite alternate;
+    }
+
+    @keyframes pulseTimer {
+      from { transform: scale(1); box-shadow: 0 0 0 rgba(234,88,12,0.4); }
+      to { transform: scale(1.06); box-shadow: 0 0 14px rgba(250,204,21,0.85); }
+    }
+
+    .round-badge {
+      font-size: 12px;
       font-weight: 700;
-      color: #fde047;
-      text-align: center;
+      color: #86efac;
+      background: rgba(255,255,255,0.07);
+      padding: 4px 8px;
+      border-radius: 8px;
     }
 
     .toggle-btn {
@@ -57,13 +85,41 @@
       padding: 6px 10px;
       border-radius: 8px;
       font-size: 11px;
+      font-weight: 700;
       cursor: pointer;
+    }
+
+    .podium-bar {
+      width: 100%;
+      max-width: 460px;
+      background: rgba(19, 34, 24, 0.95);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fde047;
+    }
+
+    .podium-item {
+      flex: 1;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      background: rgba(255,255,255,0.05);
+      padding: 4px 6px;
+      border-radius: 8px;
     }
 
     canvas {
       width: 100%;
       max-width: 460px;
-      height: 55vh;
+      height: 51vh;
       border-radius: 16px;
       background: #357025;
       box-shadow: 0 12px 30px rgba(0,0,0,0.55);
@@ -99,9 +155,17 @@
     .country-info {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       font-size: 12px;
       font-weight: 700;
+    }
+
+    .wins-tag {
+      font-size: 10px;
+      color: #fde047;
+      background: rgba(250, 204, 21, 0.14);
+      padding: 1px 5px;
+      border-radius: 6px;
     }
 
     .gift-btn {
@@ -109,7 +173,7 @@
       color: #05140a;
       border: none;
       border-radius: 7px;
-      padding: 5px 9px;
+      padding: 5px 8px;
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
@@ -127,8 +191,14 @@
 
   <div class="top-bar">
     <div class="timer-box" id="timerDisplay">05:00</div>
-    <div class="leader-box" id="leaderDisplay">المتصدر: 🇪🇬 مصر (0)</div>
+    <div class="round-badge" id="roundDisplay">جولة #1</div>
     <button class="toggle-btn" onclick="togglePanel()">إخفاء الأزرار</button>
+  </div>
+
+  <div class="podium-bar" id="podiumBar">
+    <div class="podium-item">🥇 مصر (0)</div>
+    <div class="podium-item">🥈 السعودية (0)</div>
+    <div class="podium-item">🥉 الإمارات (0)</div>
   </div>
 
   <canvas id="raceCanvas"></canvas>
@@ -139,11 +209,12 @@
     const canvas = document.getElementById("raceCanvas");
     const ctx = canvas.getContext("2d");
     const timerDisplay = document.getElementById("timerDisplay");
-    const leaderDisplay = document.getElementById("leaderDisplay");
+    const roundDisplay = document.getElementById("roundDisplay");
+    const podiumBar = document.getElementById("podiumBar");
     const giftPanel = document.getElementById("giftPanel");
 
     const ROUND_SECONDS = 5 * 60;
-    const EQUAL_GIFT_POINTS = 5; // كل الهدايا بسعر 1 عملة وبنفس النقاط (+5)
+    const EQUAL_GIFT_POINTS = 5;
 
     let timeLeft = ROUND_SECONDS;
     let roundNumber = 1;
@@ -151,16 +222,15 @@
     let roundWinner = null;
     let trackOffset = 0;
 
-    // هدايا من فئة الـ 1 عملة بدون أعلام في أزرار الهدايا
     const countries = [
-      { id: "EG", name: "مصر", flag: "🇪🇬", giftName: "Ice Cream", giftIcon: "🍦", points: EQUAL_GIFT_POINTS, color: "#facc15", key: "1" },
-      { id: "SA", name: "السعودية", flag: "🇸🇦", giftName: "Welcome Dallah", giftIcon: "🫖", points: EQUAL_GIFT_POINTS, color: "#4ade80", key: "2" },
-      { id: "AE", name: "الإمارات", flag: "🇦🇪", giftName: "Heart Me", giftIcon: "❤️", points: EQUAL_GIFT_POINTS, color: "#f87171", key: "3" },
-      { id: "IQ", name: "العراق", flag: "🇮🇶", giftName: "Rose", giftIcon: "🌹", points: EQUAL_GIFT_POINTS, color: "#38bdf8", key: "4" },
-      { id: "JO", name: "الأردن", flag: "🇯🇴", giftName: "Cake Slice", giftIcon: "🍰", points: EQUAL_GIFT_POINTS, color: "#e879f9", key: "5" },
-      { id: "DZ", name: "الجزائر", flag: "🇩🇿", giftName: "LIVE FEST 26", giftIcon: "🎵", points: EQUAL_GIFT_POINTS, color: "#34d399", key: "6" },
-      { id: "MA", name: "المغرب", flag: "🇲🇦", giftName: "Wink wink", giftIcon: "😘", points: EQUAL_GIFT_POINTS, color: "#fb923c", key: "7" },
-      { id: "SY", name: "سوريا", flag: "🇸🇾", giftName: "TikTok", giftIcon: "🎶", points: EQUAL_GIFT_POINTS, color: "#a3e635", key: "8" }
+      { id: "EG", name: "مصر", flag: "🇪🇬", giftName: "Ice Cream", giftIcon: "🍦", points: EQUAL_GIFT_POINTS, wins: 0, color: "#facc15", key: "1" },
+      { id: "SA", name: "السعودية", flag: "🇸🇦", giftName: "Welcome Dallah", giftIcon: "🫖", points: EQUAL_GIFT_POINTS, wins: 0, color: "#4ade80", key: "2" },
+      { id: "AE", name: "الإمارات", flag: "🇦🇪", giftName: "Heart Me", giftIcon: "❤️", points: EQUAL_GIFT_POINTS, wins: 0, color: "#f87171", key: "3" },
+      { id: "IQ", name: "العراق", flag: "🇮🇶", giftName: "Rose", giftIcon: "🌹", points: EQUAL_GIFT_POINTS, wins: 0, color: "#38bdf8", key: "4" },
+      { id: "JO", name: "الأردن", flag: "🇯🇴", giftName: "Cake Slice", giftIcon: "🍰", points: EQUAL_GIFT_POINTS, wins: 0, color: "#e879f9", key: "5" },
+      { id: "DZ", name: "الجزائر", flag: "🇩🇿", giftName: "LIVE FEST 26", giftIcon: "🎵", points: EQUAL_GIFT_POINTS, wins: 0, color: "#34d399", key: "6" },
+      { id: "MA", name: "المغرب", flag: "🇲🇦", giftName: "Wink wink", giftIcon: "😘", points: EQUAL_GIFT_POINTS, wins: 0, color: "#fb923c", key: "7" },
+      { id: "SY", name: "سوريا", flag: "🇸🇾", giftName: "TikTok", giftIcon: "🎶", points: EQUAL_GIFT_POINTS, wins: 0, color: "#a3e635", key: "8" }
     ];
 
     let horses = [];
@@ -168,16 +238,17 @@
 
     function buildGiftButtons() {
       giftPanel.innerHTML = "";
-      countries.forEach((c, idx) => {
+      horses.forEach((hItem, idx) => {
         const card = document.createElement("div");
         card.className = "country-card";
         card.innerHTML = `
           <div class="country-info">
-            <span>${c.flag}</span>
-            <span>${c.name}</span>
+            <span>${hItem.flag}</span>
+            <span>${hItem.name}</span>
+            <span class="wins-tag">🏆${hItem.wins}</span>
           </div>
           <button class="gift-btn" onclick="triggerCountryGift(${idx})">
-            <span>${c.giftIcon}</span>
+            <span>${hItem.giftIcon}</span>
             <span>+${EQUAL_GIFT_POINTS}</span>
           </button>
         `;
@@ -214,9 +285,12 @@
 
       floatingGifts = [];
       timeLeft = ROUND_SECONDS;
+      timerDisplay.classList.remove("urgent");
       timerDisplay.textContent = formatTime(timeLeft);
+      roundDisplay.textContent = `جولة #${roundNumber}`;
       roundEnded = false;
       roundWinner = null;
+      buildGiftButtons();
     }
 
     window.triggerCountryGift = function(index) {
@@ -240,6 +314,10 @@
       if (idx !== -1) triggerCountryGift(idx);
     });
 
+    // منع الـ pinch-zoom على iOS و Android
+    document.addEventListener("gesturestart", (e) => e.preventDefault(), { passive: false });
+    document.addEventListener("gesturechange", (e) => e.preventDefault(), { passive: false });
+
     function formatTime(sec) {
       const m = String(Math.floor(sec / 60)).padStart(2, "0");
       const s = String(sec % 60).padStart(2, "0");
@@ -249,12 +327,25 @@
     setInterval(() => {
       if (roundEnded) return;
       timeLeft--;
-      timerDisplay.textContent = formatTime(Math.max(0, timeLeft));
+      const safeTime = Math.max(0, timeLeft);
+      timerDisplay.textContent = formatTime(safeTime);
+
+      if (safeTime <= 30 && safeTime > 0) {
+        timerDisplay.classList.add("urgent");
+      } else {
+        timerDisplay.classList.remove("urgent");
+      }
 
       if (timeLeft <= 0) {
         roundEnded = true;
         const sorted = [...horses].sort((a, b) => b.score - a.score);
         roundWinner = sorted[0];
+
+        const baseCountry = countries.find(c => c.id === roundWinner.id);
+        if (baseCountry) {
+          baseCountry.wins++;
+          roundWinner.wins = baseCountry.wins;
+        }
 
         setTimeout(() => {
           roundNumber++;
@@ -286,28 +377,31 @@
 
         const hItem = horses[i];
         ctx.fillStyle = "rgba(0,0,0,0.35)";
-        ctx.fillRect(w - 148, y + laneHeight / 2 - 12, 140, 24);
+        ctx.fillRect(w - 154, y + laneHeight / 2 - 12, 146, 24);
 
         ctx.fillStyle = "#ffffff";
         ctx.font = "bold 11px sans-serif";
         ctx.textAlign = "right";
-        ctx.fillText(`${hItem.flag} ${hItem.name} | ${hItem.giftIcon} (${hItem.score})`, w - 12, y + laneHeight / 2 + 4);
+        ctx.fillText(`${hItem.flag} ${hItem.name} ${hItem.giftIcon} (${hItem.score})`, w - 12, y + laneHeight / 2 + 4);
       }
     }
 
     function updateAndDrawHorses(w, h) {
       const maxScore = Math.max(1, ...horses.map(item => item.score));
       const minX = 50;
-      const maxX = w - 175;
+      const maxX = w - 180;
 
       const sorted = [...horses].sort((a, b) => b.score - a.score);
-      leaderDisplay.textContent = `المتصدر: ${sorted[0].flag} ${sorted[0].name} (${sorted[0].score})`;
+      const medals = ["🥇", "🥈", "🥉"];
+      podiumBar.innerHTML = sorted.slice(0, 3).map((item, idx) =>
+        `<div class="podium-item">${medals[idx]} ${item.name} (${item.score})</div>`
+      ).join("");
 
       for (const horse of horses) {
         const progressRatio = horse.score / maxScore;
         const jitter = Math.sin(horse.phase * 0.7) * 5;
         horse.targetX = minX + progressRatio * (maxX - minX) + horse.boost * 1.5 + jitter;
-        horse.targetX = Math.max(42, Math.min(w - 165, horse.targetX));
+        horse.targetX = Math.max(42, Math.min(w - 170, horse.targetX));
 
         horse.x += (horse.targetX - horse.x) * 0.08;
         horse.boost *= 0.94;
@@ -338,6 +432,17 @@
 
         ctx.font = "14px sans-serif";
         ctx.fillText(horse.flag, horse.x - 19, horse.y - 10);
+        ctx.restore();
+      }
+
+      if (timeLeft <= 30 && timeLeft > 0 && !roundEnded) {
+        ctx.save();
+        ctx.fillStyle = "rgba(234, 88, 12, 0.9)";
+        ctx.fillRect(w / 2 - 78, 8, 156, 24);
+        ctx.fillStyle = "#fff";
+        ctx.font = "bold 11px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("⚡ العد التنازلي الأخير!", w / 2, 24);
         ctx.restore();
       }
 
@@ -387,7 +492,6 @@
 
     window.addEventListener("resize", resizeCanvas);
 
-    buildGiftButtons();
     resizeCanvas();
     initRound();
     loop();
