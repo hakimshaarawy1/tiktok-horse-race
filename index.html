@@ -308,7 +308,7 @@
     const ROUND_SECONDS = 5 * 60;
     const EQUAL_GIFT_POINTS = 5;
     const COMBO_WINDOW_MS = 4500;
-    const STORAGE_WINS_KEY = "arab_horse_race_wins_v6";
+    const STORAGE_WINS_KEY = "arab_horse_race_wins_v7";
 
     let timeLeft = ROUND_SECONDS;
     let roundStarted = false;
@@ -454,19 +454,183 @@
 
     const savedWins = loadSavedWins();
 
-    // هدايا الصورة + الأعلام لكل دولة بالترتيب المطلوب
     const countries = [
-      { id: "EG", name: "مصر", flag: "🇪🇬", giftName: "Love Egypt", giftIcon: "❤️", badgeFlag: "🇪🇬", points: EQUAL_GIFT_POINTS, wins: savedWins.EG || 0, color: "#f87171", key: "1", note1: 261.63, note2: 329.63 },
-      { id: "SA", name: "السعودية", flag: "🇸🇦", giftName: "Love KSA", giftIcon: "💚", badgeFlag: "🇸🇦", points: EQUAL_GIFT_POINTS, wins: savedWins.SA || 0, color: "#4ade80", key: "2", note1: 293.66, note2: 369.99 },
-      { id: "KW", name: "الكويت", flag: "🇰🇼", giftName: "GG", giftIcon: "🎮", badgeFlag: "", points: EQUAL_GIFT_POINTS, wins: savedWins.KW || 0, color: "#f472b6", key: "3", note1: 277.18, note2: 415.30 },
-      { id: "AE", name: "الإمارات", flag: "🇦🇪", giftName: "Heart Me", giftIcon: "👑❤️", badgeFlag: "", points: EQUAL_GIFT_POINTS, wins: savedWins.AE || 0, color: "#fb7185", key: "4", note1: 329.63, note2: 392.00 },
-      { id: "IQ", name: "العراق", flag: "🇮🇶", giftName: "Glow Stick", giftIcon: "🪄", badgeFlag: "", points: EQUAL_GIFT_POINTS, wins: savedWins.IQ || 0, color: "#67e8f9", key: "5", note1: 246.94, note2: 329.63 },
-      { id: "YE", name: "اليمن", flag: "🇾🇪", giftName: "Enjoy Music", giftIcon: "🎵", badgeFlag: "", points: EQUAL_GIFT_POINTS, wins: savedWins.YE || 0, color: "#818cf8", key: "6", note1: 440.00, note2: 523.25 },
-      { id: "QA", name: "قطر", flag: "🇶🇦", giftName: "Ice Cream Cone", giftIcon: "🍦", badgeFlag: "🇶🇦", points: EQUAL_GIFT_POINTS, wins: savedWins.QA || 0, color: "#f9a8d4", key: "7", note1: 392.00, note2: 493.88 },
-      { id: "JO", name: "الأردن", flag: "🇯🇴", giftName: "Cake", giftIcon: "🍰", badgeFlag: "", points: EQUAL_GIFT_POINTS, wins: savedWins.JO || 0, color: "#fdba74", key: "8", note1: 349.23, note2: 440.00 },
-      { id: "BH", name: "البحرين", flag: "🇧🇭", giftName: "Power of Diamond", giftIcon: "💎", badgeFlag: "", points: EQUAL_GIFT_POINTS, wins: savedWins.BH || 0, color: "#fde047", key: "9", note1: 311.13, note2: 466.16 },
-      { id: "OM", name: "عُمان", flag: "🇴🇲", giftName: "Love you so much", giftIcon: "🥰", badgeFlag: "", points: EQUAL_GIFT_POINTS, wins: savedWins.OM || 0, color: "#fb923c", key: "0", note1: 369.99, note2: 554.37 }
+      { id: "EG", name: "مصر", flag: "🇪🇬", giftName: "Love Egypt", artType: "egyptHeart", showFlag: true, points: EQUAL_GIFT_POINTS, wins: savedWins.EG || 0, color: "#f87171", key: "1", note1: 261.63, note2: 329.63 },
+      { id: "SA", name: "السعودية", flag: "🇸🇦", giftName: "Love KSA", artType: "ksaHeart", showFlag: true, points: EQUAL_GIFT_POINTS, wins: savedWins.SA || 0, color: "#4ade80", key: "2", note1: 293.66, note2: 369.99 },
+      { id: "KW", name: "الكويت", flag: "🇰🇼", giftName: "GG", artType: "ggBadge", showFlag: false, points: EQUAL_GIFT_POINTS, wins: savedWins.KW || 0, color: "#f472b6", key: "3", note1: 277.18, note2: 415.30 },
+      { id: "AE", name: "الإمارات", flag: "🇦🇪", giftName: "Heart Me", artType: "crownHeart", showFlag: false, points: EQUAL_GIFT_POINTS, wins: savedWins.AE || 0, color: "#fb7185", key: "4", note1: 329.63, note2: 392.00 },
+      { id: "IQ", name: "العراق", flag: "🇮🇶", giftName: "Glow Stick", artType: "glowStick", showFlag: false, points: EQUAL_GIFT_POINTS, wins: savedWins.IQ || 0, color: "#67e8f9", key: "5", note1: 246.94, note2: 329.63 },
+      { id: "YE", name: "اليمن", flag: "🇾🇪", giftName: "Enjoy Music", artType: "musicNote", showFlag: false, points: EQUAL_GIFT_POINTS, wins: savedWins.YE || 0, color: "#818cf8", key: "6", note1: 440.00, note2: 523.25 },
+      { id: "QA", name: "قطر", flag: "🇶🇦", giftName: "Ice Cream Cone", artType: "iceCream", showFlag: true, points: EQUAL_GIFT_POINTS, wins: savedWins.QA || 0, color: "#f9a8d4", key: "7", note1: 392.00, note2: 493.88 },
+      { id: "JO", name: "الأردن", flag: "🇯🇴", giftName: "Cake Slice", artType: "cakeSlice", showFlag: false, points: EQUAL_GIFT_POINTS, wins: savedWins.JO || 0, color: "#fdba74", key: "8", note1: 349.23, note2: 440.00 },
+      { id: "BH", name: "البحرين", flag: "🇧🇭", giftName: "Power of Diamond", artType: "diamond", showFlag: false, points: EQUAL_GIFT_POINTS, wins: savedWins.BH || 0, color: "#fde047", key: "9", note1: 311.13, note2: 466.16 },
+      { id: "OM", name: "عُمان", flag: "🇴🇲", giftName: "Love you so much", artType: "kissHeart", showFlag: false, points: EQUAL_GIFT_POINTS, wins: savedWins.OM || 0, color: "#fb923c", key: "0", note1: 369.99, note2: 554.37 }
     ];
+
+    function drawGiftArtwork(type, cx, cy, size) {
+      const r = size * 0.45;
+      ctx.save();
+      ctx.translate(cx, cy);
+
+      if (type === "egyptHeart") {
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(0, r * 0.85);
+        ctx.bezierCurveTo(-r * 1.25, r * 0.15, -r * 0.95, -r * 0.95, 0, -r * 0.35);
+        ctx.bezierCurveTo(r * 0.95, -r * 0.95, r * 1.25, r * 0.15, 0, r * 0.85);
+        ctx.closePath();
+        ctx.clip();
+
+        ctx.fillStyle = "#dc2626";
+        ctx.fillRect(-r * 1.2, -r, r * 2.4, r * 0.68);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(-r * 1.2, -r * 0.32, r * 2.4, r * 0.66);
+        ctx.fillStyle = "#111827";
+        ctx.fillRect(-r * 1.2, r * 0.34, r * 2.4, r * 0.66);
+
+        ctx.fillStyle = "#eab308";
+        ctx.beginPath();
+        ctx.arc(0, r * 0.01, r * 0.16, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.strokeStyle = "#fef08a";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(0, r * 0.85);
+        ctx.bezierCurveTo(-r * 1.25, r * 0.15, -r * 0.95, -r * 0.95, 0, -r * 0.35);
+        ctx.bezierCurveTo(r * 0.95, -r * 0.95, r * 1.25, r * 0.15, 0, r * 0.85);
+        ctx.stroke();
+      } else if (type === "ksaHeart") {
+        ctx.beginPath();
+        ctx.moveTo(0, r * 0.85);
+        ctx.bezierCurveTo(-r * 1.25, r * 0.15, -r * 0.95, -r * 0.95, 0, -r * 0.35);
+        ctx.bezierCurveTo(r * 0.95, -r * 0.95, r * 1.25, r * 0.15, 0, r * 0.85);
+        ctx.closePath();
+        ctx.fillStyle = "#15803d";
+        ctx.fill();
+        ctx.strokeStyle = "#bbf7d0";
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.45, r * 0.12);
+        ctx.lineTo(r * 0.45, r * 0.12);
+        ctx.stroke();
+      } else if (type === "ggBadge") {
+        const grad = ctx.createLinearGradient(-r, -r * 0.5, r, r * 0.5);
+        grad.addColorStop(0, "#38bdf8");
+        grad.addColorStop(0.5, "#ec4899");
+        grad.addColorStop(1, "#facc15");
+        ctx.fillStyle = grad;
+        ctx.font = `900 ${Math.max(10, Math.floor(size * 0.52))}px sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("GG", 0, 0.5);
+      } else if (type === "crownHeart") {
+        ctx.beginPath();
+        ctx.moveTo(0, r * 0.85);
+        ctx.bezierCurveTo(-r * 1.15, r * 0.2, -r * 0.9, -r * 0.8, 0, -r * 0.28);
+        ctx.bezierCurveTo(r * 0.9, -r * 0.8, r * 1.15, r * 0.2, 0, r * 0.85);
+        ctx.closePath();
+        ctx.fillStyle = "#ef4444";
+        ctx.fill();
+
+        ctx.fillStyle = "#facc15";
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.45, -r * 0.45);
+        ctx.lineTo(-r * 0.25, -r * 0.92);
+        ctx.lineTo(0, -r * 0.58);
+        ctx.lineTo(r * 0.25, -r * 0.92);
+        ctx.lineTo(r * 0.45, -r * 0.45);
+        ctx.closePath();
+        ctx.fill();
+      } else if (type === "glowStick") {
+        ctx.save();
+        ctx.rotate(-0.45);
+        ctx.fillStyle = "#f472b6";
+        ctx.beginPath();
+        ctx.roundRect(-r * 0.85, -r * 0.24, r * 1.25, r * 0.48, 4);
+        ctx.fill();
+        ctx.fillStyle = "#67e8f9";
+        ctx.beginPath();
+        ctx.roundRect(r * 0.25, -r * 0.28, r * 0.55, r * 0.56, 4);
+        ctx.fill();
+        ctx.restore();
+      } else if (type === "musicNote") {
+        ctx.fillStyle = "#60a5fa";
+        ctx.beginPath();
+        ctx.ellipse(-r * 0.3, r * 0.52, r * 0.34, r * 0.24, -0.25, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillRect(-r * 0.04, -r * 0.65, r * 0.22, r * 1.15);
+        ctx.fillStyle = "#93c5fd";
+        ctx.beginPath();
+        ctx.moveTo(r * 0.18, -r * 0.65);
+        ctx.lineTo(r * 0.72, -r * 0.35);
+        ctx.lineTo(r * 0.72, -r * 0.08);
+        ctx.lineTo(r * 0.18, -r * 0.38);
+        ctx.closePath();
+        ctx.fill();
+      } else if (type === "iceCream") {
+        ctx.fillStyle = "#f59e0b";
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.45, -r * 0.05);
+        ctx.lineTo(r * 0.45, -r * 0.05);
+        ctx.lineTo(0, r * 0.92);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = "#f472b6";
+        ctx.beginPath();
+        ctx.arc(0, -r * 0.25, r * 0.52, Math.PI, 0);
+        ctx.fill();
+      } else if (type === "cakeSlice") {
+        ctx.fillStyle = "#fdba74";
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.75, r * 0.55);
+        ctx.lineTo(r * 0.75, r * 0.55);
+        ctx.lineTo(r * 0.45, -r * 0.35);
+        ctx.lineTo(-r * 0.75, -r * 0.1);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = "#fb7185";
+        ctx.fillRect(-r * 0.75, -r * 0.15, r * 1.2, r * 0.18);
+
+        ctx.fillStyle = "#facc15";
+        ctx.beginPath();
+        ctx.arc(r * 0.25, -r * 0.58, r * 0.18, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (type === "diamond") {
+        ctx.fillStyle = "#facc15";
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.55, -r * 0.55);
+        ctx.lineTo(r * 0.55, -r * 0.55);
+        ctx.lineTo(r * 0.85, -r * 0.1);
+        ctx.lineTo(0, r * 0.85);
+        ctx.lineTo(-r * 0.85, -r * 0.1);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = "#fef9c3";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      } else if (type === "kissHeart") {
+        ctx.fillStyle = "#fbbf24";
+        ctx.beginPath();
+        ctx.arc(-r * 0.12, 0, r * 0.72, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#ef4444";
+        ctx.beginPath();
+        ctx.arc(r * 0.35, r * 0.2, r * 0.36, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.restore();
+    }
 
     let horses = [];
     let floatingGifts = [];
@@ -561,17 +725,17 @@
       playCountrySound(horse, horse.combo);
 
       const comboLabel = horse.combo >= 3 ? ` 🔥x${horse.combo}` : "";
-      const flagSuffix = horse.badgeFlag ? ` ${horse.badgeFlag}` : "";
+      const flagLabel = horse.showFlag ? ` ${horse.flag}` : "";
 
       floatingGifts.push({
         x: horse.x,
         y: horse.y - 14,
-        text: `${horse.giftIcon}${flagSuffix} +${EQUAL_GIFT_POINTS}${comboLabel}`,
+        text: `${horse.giftName}${flagLabel} +${EQUAL_GIFT_POINTS}${comboLabel}`,
         color: horse.combo >= 3 ? "#fb923c" : "#fde047",
         alpha: 1
       });
 
-      showCountryAnimation(`⚡ دعم لـ ${horse.flag} ${horse.name} • ${horse.giftIcon}${flagSuffix} +${EQUAL_GIFT_POINTS}${comboLabel}`, horse.color);
+      showCountryAnimation(`⚡ دعم لـ ${horse.flag} ${horse.name} • ${horse.giftName}${flagLabel} +${EQUAL_GIFT_POINTS}${comboLabel}`, horse.color);
     };
 
     canvas.addEventListener("pointerdown", (e) => {
@@ -663,8 +827,7 @@
         ctx.lineTo(w, y);
         ctx.stroke();
 
-        const isWideBadge = Boolean(hItem.badgeFlag) || hItem.giftIcon.length > 2;
-        const padW = isWideBadge ? 44 : 30;
+        const padW = hItem.showFlag ? 48 : 30;
         const padH = Math.min(30, Math.max(21, laneHeight - 6));
         const padX = 7;
         const padY = y + (laneHeight - padH) / 2;
@@ -674,7 +837,7 @@
         ctx.translate(padX + padW / 2, padY + padH / 2);
         ctx.scale(scale, scale);
 
-        ctx.fillStyle = "rgba(10, 22, 14, 0.78)";
+        ctx.fillStyle = "rgba(10, 22, 14, 0.82)";
         ctx.strokeStyle = hItem.color;
         ctx.lineWidth = (hItem.pulse || 0) > 0.1 ? 2.2 : 1.25;
         ctx.beginPath();
@@ -682,13 +845,14 @@
         ctx.fill();
         ctx.stroke();
 
-        ctx.font = `${Math.max(11.5, Math.floor(padH * 0.52))}px sans-serif`;
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        if (hItem.badgeFlag) {
-          ctx.fillText(`${hItem.giftIcon}${hItem.badgeFlag}`, 0, 0.5);
+        if (hItem.showFlag) {
+          drawGiftArtwork(hItem.artType, -padW * 0.22, 0, padH * 0.82);
+          ctx.font = `${Math.max(11, Math.floor(padH * 0.48))}px sans-serif`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(hItem.flag, padW * 0.23, 0.5);
         } else {
-          ctx.fillText(hItem.giftIcon, 0, 0.5);
+          drawGiftArtwork(hItem.artType, 0, 0, padH * 0.86);
         }
         ctx.restore();
 
@@ -706,7 +870,7 @@
     function updateAndDrawHorses(w, h) {
       const now = Date.now();
       const maxScore = Math.max(1, ...horses.map(item => item.score));
-      const minX = 74;
+      const minX = 76;
       const maxX = Math.max(minX + 40, w - 178);
 
       const sorted = [...horses].sort((a, b) => b.score - a.score);
@@ -725,7 +889,7 @@
         const progressRatio = horse.score / maxScore;
         const jitter = Math.sin(horse.phase * 0.7) * 3.5;
         horse.targetX = minX + progressRatio * (maxX - minX) + horse.boost * 1.35 + jitter;
-        horse.targetX = Math.max(66, Math.min(w - 168, horse.targetX));
+        horse.targetX = Math.max(68, Math.min(w - 168, horse.targetX));
 
         horse.x += (horse.targetX - horse.x) * 0.08;
         horse.boost *= 0.94;
@@ -820,7 +984,7 @@
 
         ctx.fillStyle = "#ffffff";
         ctx.font = "12.5px sans-serif";
-        ctx.fillText(`الهدية: ${roundWinner.giftIcon} ${roundWinner.giftName} | النقاط: ${roundWinner.score}`, w / 2, h / 2 + 18);
+        ctx.fillText(`الهدية: ${roundWinner.giftName} | النقاط: ${roundWinner.score}`, w / 2, h / 2 + 18);
       }
     }
 
