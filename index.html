@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no" />
-  <title>سباق الدول المباشر - 3 مستويات هدايا</title>
+  <title>سباق الدول المباشر - لايف</title>
   <style>
     * {
       box-sizing: border-box;
@@ -28,22 +28,22 @@
 
     .app-shell {
       width: 100%;
-      max-width: 470px;
+      max-width: 460px;
       height: 100dvh;
       margin: 0 auto;
-      padding: 6px 7px;
+      padding: 7px 8px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 5px;
+      gap: 6px;
       overflow: hidden;
     }
 
     .top-bar {
       background: linear-gradient(135deg, rgba(22, 53, 31, 0.96), rgba(11, 26, 16, 0.96));
       border: 1px solid rgba(250, 204, 21, 0.25);
-      border-radius: 13px;
-      padding: 6px 9px;
+      border-radius: 14px;
+      padding: 7px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -56,9 +56,9 @@
       background: linear-gradient(135deg, #ef4444, #b91c1c);
       color: #fff;
       font-weight: 900;
-      font-size: 15.5px;
-      padding: 3px 10px;
-      border-radius: 9px;
+      font-size: 16px;
+      padding: 4px 10px;
+      border-radius: 10px;
       letter-spacing: 1px;
       box-shadow: 0 3px 10px rgba(220, 38, 38, 0.45);
       transition: transform 0.2s ease, background 0.2s ease;
@@ -80,8 +80,8 @@
       color: #fde047;
       background: rgba(250, 204, 21, 0.12);
       border: 1px solid rgba(250, 204, 21, 0.25);
-      padding: 3px 8px;
-      border-radius: 8px;
+      padding: 4px 9px;
+      border-radius: 9px;
     }
 
     .controls-group {
@@ -93,8 +93,8 @@
       background: rgba(255, 255, 255, 0.12);
       border: 1px solid rgba(255, 255, 255, 0.14);
       color: #fff;
-      padding: 4px 7px;
-      border-radius: 8px;
+      padding: 5px 7px;
+      border-radius: 9px;
       font-size: 11px;
       font-weight: 800;
       cursor: pointer;
@@ -107,13 +107,13 @@
     .podium-bar {
       background: rgba(16, 33, 21, 0.92);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 11px;
-      padding: 4px 6px;
+      border-radius: 12px;
+      padding: 5px 6px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 4px;
-      font-size: 10.5px;
+      gap: 5px;
+      font-size: 11px;
       font-weight: 800;
       color: #fef08a;
       flex-shrink: 0;
@@ -126,8 +126,8 @@
       overflow: hidden;
       text-overflow: ellipsis;
       background: rgba(255, 255, 255, 0.06);
-      border-radius: 7px;
-      padding: 3px 5px;
+      border-radius: 8px;
+      padding: 4px 5px;
     }
 
     .podium-item:first-child {
@@ -139,9 +139,9 @@
     .legend-bar {
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 9px;
-      padding: 3px 7px;
-      font-size: 10.5px;
+      border-radius: 10px;
+      padding: 4px 8px;
+      font-size: 11px;
       font-weight: 700;
       color: #bbf7d0;
       text-align: center;
@@ -154,8 +154,8 @@
     .canvas-wrap {
       position: relative;
       flex: 1;
-      min-height: 150px;
-      border-radius: 15px;
+      min-height: 170px;
+      border-radius: 16px;
       overflow: hidden;
       border: 1.5px solid rgba(250, 204, 21, 0.28);
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
@@ -168,39 +168,78 @@
       background: #2f6820;
     }
 
-    .gift-panel {
-      background: linear-gradient(180deg, rgba(19, 38, 25, 0.97), rgba(11, 24, 16, 0.99));
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 13px;
-      padding: 5px;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 4px;
+    .panel-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
       flex-shrink: 0;
-      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.35);
     }
 
-    .gift-panel.hidden {
+    .panel-wrapper.hidden {
       display: none;
+    }
+
+    .action-bar {
+      background: rgba(16, 33, 21, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 11px;
+      padding: 4px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+    }
+
+    .action-btn {
+      flex: 1;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.07);
+      color: #e2e8f0;
+      border-radius: 8px;
+      padding: 4px 6px;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .action-btn:active {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .action-btn.danger {
+      color: #fca5a5;
+      border-color: rgba(248, 113, 113, 0.28);
+      background: rgba(239, 68, 68, 0.12);
+    }
+
+    .gift-panel {
+      background: linear-gradient(180deg, rgba(19, 38, 25, 0.96), rgba(11, 24, 16, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 6px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5px;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.35);
     }
 
     .country-card {
       background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 9px;
-      padding: 4px 5px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 10px;
+      padding: 5px 7px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 3px;
-      min-width: 0;
+      gap: 4px;
     }
 
     .country-info {
       display: flex;
       align-items: center;
-      gap: 3px;
-      font-size: 10.5px;
+      gap: 4px;
+      font-size: 11.5px;
       font-weight: 800;
       min-width: 0;
     }
@@ -212,52 +251,33 @@
     }
 
     .wins-tag {
-      font-size: 9px;
+      font-size: 9.5px;
       color: #fde047;
       background: rgba(250, 204, 21, 0.16);
-      padding: 1px 3px;
-      border-radius: 4px;
+      padding: 1px 4px;
+      border-radius: 5px;
       flex-shrink: 0;
     }
 
-    .tier-btns {
-      display: flex;
-      align-items: center;
-      gap: 2.5px;
-      flex-shrink: 0;
-    }
-
-    .tier-btn {
+    .gift-btn {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #05160b;
       border: none;
-      border-radius: 6px;
-      padding: 4px 5px;
-      font-size: 10px;
+      border-radius: 8px;
+      padding: 5px 7px;
+      font-size: 11px;
       font-weight: 900;
       cursor: pointer;
-      line-height: 1;
       display: flex;
       align-items: center;
-      gap: 1.5px;
+      gap: 3px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(34, 197, 94, 0.3);
     }
 
-    .tier-1 {
-      background: linear-gradient(135deg, #4ade80, #22c55e);
-      color: #05160b;
-    }
-
-    .tier-2 {
-      background: linear-gradient(135deg, #fde047, #eab308);
-      color: #1a1200;
-    }
-
-    .tier-3 {
-      background: linear-gradient(135deg, #fb923c, #ea580c);
-      color: #fff;
-    }
-
-    .tier-btn:active {
-      transform: scale(0.92);
-      filter: brightness(1.12);
+    .gift-btn:active {
+      transform: scale(0.94);
+      filter: brightness(1.1);
     }
   </style>
 </head>
@@ -284,7 +304,13 @@
       <canvas id="raceCanvas"></canvas>
     </div>
 
-    <div class="gift-panel" id="giftPanel"></div>
+    <div class="panel-wrapper" id="panelWrapper">
+      <div class="action-bar">
+        <button class="action-btn" onclick="restartCurrentRound()">🔄 إعادة الجولة</button>
+        <button class="action-btn danger" onclick="resetAllWins()">🗑️ تصفير الكؤوس</button>
+      </div>
+      <div class="gift-panel" id="giftPanel"></div>
+    </div>
   </div>
 
   <script>
@@ -294,24 +320,20 @@
     const roundDisplay = document.getElementById("roundDisplay");
     const podiumBar = document.getElementById("podiumBar");
     const legendBar = document.getElementById("legendBar");
+    const panelWrapper = document.getElementById("panelWrapper");
     const giftPanel = document.getElementById("giftPanel");
     const soundBtn = document.getElementById("soundBtn");
 
     const ROUND_SECONDS = 5 * 60;
+    const EQUAL_GIFT_POINTS = 5;
     const COMBO_WINDOW_MS = 4500;
     const STORAGE_WINS_KEY = "arab_horse_race_wins_v1";
-
-    // التلات هدايا لكل دولة بنفس التساوي بين كل الدول: +1 / +5 / +15
-    const GIFT_TIERS = [
-      { tier: 1, points: 1,  boostGain: 5,  badge: "+1",  pitchMult: 1.0,  duration: 0.14 },
-      { tier: 2, points: 5,  boostGain: 11, badge: "+5",  pitchMult: 1.18, duration: 0.19 },
-      { tier: 3, points: 15, boostGain: 20, badge: "+15", pitchMult: 1.38, duration: 0.26 }
-    ];
 
     let timeLeft = ROUND_SECONDS;
     let roundNumber = 1;
     let roundEnded = false;
     let roundWinner = null;
+    let roundResetTimeout = null;
     let trackOffset = 0;
     let soundEnabled = true;
     let audioCtx = null;
@@ -335,48 +357,45 @@
       if (soundEnabled) getAudioContext();
     };
 
-    function playCountrySound(country, tierObj, comboCount = 1) {
+    function playCountrySound(country, comboCount = 1) {
       if (!soundEnabled) return;
       const ctxAudio = getAudioContext();
       if (!ctxAudio) return;
 
       const now = ctxAudio.currentTime;
-      const comboShift = Math.min(8, Math.max(0, comboCount - 1)) * 16;
-      const tierMult = tierObj ? tierObj.pitchMult : 1;
-      const dur = tierObj ? tierObj.duration : 0.16;
-
-      const f1 = (country.freq * tierMult) + comboShift;
-      const f2 = ((country.secondFreq || country.freq * 1.25) * tierMult) + comboShift;
+      const comboShift = Math.min(8, Math.max(0, comboCount - 1)) * 20;
+      const f1 = country.freq + comboShift;
+      const f2 = (country.secondFreq || country.freq * 1.25) + comboShift;
 
       const osc1 = ctxAudio.createOscillator();
       const gain1 = ctxAudio.createGain();
       osc1.type = country.wave || "triangle";
       osc1.frequency.setValueAtTime(f1, now);
-      osc1.frequency.exponentialRampToValueAtTime(f1 * 1.18, now + dur * 0.85);
+      osc1.frequency.exponentialRampToValueAtTime(f1 * 1.18, now + 0.12);
 
       gain1.gain.setValueAtTime(0.001, now);
       gain1.gain.exponentialRampToValueAtTime(0.13, now + 0.02);
-      gain1.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
 
       osc1.connect(gain1);
       gain1.connect(ctxAudio.destination);
       osc1.start(now);
-      osc1.stop(now + dur + 0.02);
+      osc1.stop(now + 0.16);
 
       const osc2 = ctxAudio.createOscillator();
       const gain2 = ctxAudio.createGain();
       osc2.type = country.secondWave || "sine";
-      osc2.frequency.setValueAtTime(f2, now + 0.06);
-      osc2.frequency.exponentialRampToValueAtTime(f2 * 1.12, now + dur + 0.06);
+      osc2.frequency.setValueAtTime(f2, now + 0.07);
+      osc2.frequency.exponentialRampToValueAtTime(f2 * 1.12, now + 0.2);
 
-      gain2.gain.setValueAtTime(0.001, now + 0.06);
-      gain2.gain.exponentialRampToValueAtTime(0.1, now + 0.08);
-      gain2.gain.exponentialRampToValueAtTime(0.001, now + dur + 0.07);
+      gain2.gain.setValueAtTime(0.001, now + 0.07);
+      gain2.gain.exponentialRampToValueAtTime(0.1, now + 0.09);
+      gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
 
       osc2.connect(gain2);
       gain2.connect(ctxAudio.destination);
-      osc2.start(now + 0.06);
-      osc2.stop(now + dur + 0.09);
+      osc2.start(now + 0.07);
+      osc2.stop(now + 0.23);
     }
 
     function loadSavedWins() {
@@ -398,17 +417,17 @@
     const savedWins = loadSavedWins();
 
     const countries = [
-      { id: "EG", name: "مصر", flag: "🇪🇬", giftName: "Ice Cream", giftIcon: "🍦", wins: savedWins.EG || 0, color: "#facc15", key: "1", freq: 523.25, secondFreq: 659.25, wave: "triangle", secondWave: "sine" },
-      { id: "SA", name: "السعودية", flag: "🇸🇦", giftName: "Welcome Dallah", giftIcon: "🫖", wins: savedWins.SA || 0, color: "#4ade80", key: "2", freq: 440.00, secondFreq: 554.37, wave: "sine", secondWave: "triangle" },
-      { id: "AE", name: "الإمارات", flag: "🇦🇪", giftName: "Heart Me", giftIcon: "❤️", wins: savedWins.AE || 0, color: "#f87171", key: "3", freq: 659.25, secondFreq: 880.00, wave: "sine", secondWave: "sine" },
-      { id: "IQ", name: "العراق", flag: "🇮🇶", giftName: "Rose", giftIcon: "🌹", wins: savedWins.IQ || 0, color: "#38bdf8", key: "4", freq: 392.00, secondFreq: 523.25, wave: "triangle", secondWave: "sine" },
-      { id: "JO", name: "الأردن", flag: "🇯🇴", giftName: "Cake Slice", giftIcon: "🍰", wins: savedWins.JO || 0, color: "#e879f9", key: "5", freq: 587.33, secondFreq: 783.99, wave: "sine", secondWave: "triangle" },
-      { id: "DZ", name: "الجزائر", flag: "🇩🇿", giftName: "LIVE FEST 26", giftIcon: "🎵", wins: savedWins.DZ || 0, color: "#34d399", key: "6", freq: 493.88, secondFreq: 739.99, wave: "triangle", secondWave: "sine" },
-      { id: "MA", name: "المغرب", flag: "🇲🇦", giftName: "Wink wink", giftIcon: "😘", wins: savedWins.MA || 0, color: "#fb923c", key: "7", freq: 698.46, secondFreq: 932.33, wave: "sine", secondWave: "triangle" },
-      { id: "SY", name: "سوريا", flag: "🇸🇾", giftName: "TikTok", giftIcon: "🎶", wins: savedWins.SY || 0, color: "#a3e635", key: "8", freq: 783.99, secondFreq: 1046.50, wave: "triangle", secondWave: "sine" }
+      { id: "EG", name: "مصر", flag: "🇪🇬", giftName: "Ice Cream", giftIcon: "🍦", points: EQUAL_GIFT_POINTS, wins: savedWins.EG || 0, color: "#facc15", key: "1", freq: 523.25, secondFreq: 659.25, wave: "triangle", secondWave: "sine" },
+      { id: "SA", name: "السعودية", flag: "🇸🇦", giftName: "Welcome Dallah", giftIcon: "🫖", points: EQUAL_GIFT_POINTS, wins: savedWins.SA || 0, color: "#4ade80", key: "2", freq: 440.00, secondFreq: 554.37, wave: "sine", secondWave: "triangle" },
+      { id: "AE", name: "الإمارات", flag: "🇦🇪", giftName: "Heart Me", giftIcon: "❤️", points: EQUAL_GIFT_POINTS, wins: savedWins.AE || 0, color: "#f87171", key: "3", freq: 659.25, secondFreq: 880.00, wave: "sine", secondWave: "sine" },
+      { id: "IQ", name: "العراق", flag: "🇮🇶", giftName: "Rose", giftIcon: "🌹", points: EQUAL_GIFT_POINTS, wins: savedWins.IQ || 0, color: "#38bdf8", key: "4", freq: 392.00, secondFreq: 523.25, wave: "triangle", secondWave: "sine" },
+      { id: "JO", name: "الأردن", flag: "🇯🇴", giftName: "Cake Slice", giftIcon: "🍰", points: EQUAL_GIFT_POINTS, wins: savedWins.JO || 0, color: "#e879f9", key: "5", freq: 587.33, secondFreq: 783.99, wave: "sine", secondWave: "triangle" },
+      { id: "DZ", name: "الجزائر", flag: "🇩🇿", giftName: "LIVE FEST 26", giftIcon: "🎵", points: EQUAL_GIFT_POINTS, wins: savedWins.DZ || 0, color: "#34d399", key: "6", freq: 493.88, secondFreq: 739.99, wave: "triangle", secondWave: "sine" },
+      { id: "MA", name: "المغرب", flag: "🇲🇦", giftName: "Wink wink", giftIcon: "😘", points: EQUAL_GIFT_POINTS, wins: savedWins.MA || 0, color: "#fb923c", key: "7", freq: 698.46, secondFreq: 932.33, wave: "sine", secondWave: "triangle" },
+      { id: "SY", name: "سوريا", flag: "🇸🇾", giftName: "TikTok", giftIcon: "🎶", points: EQUAL_GIFT_POINTS, wins: savedWins.SY || 0, color: "#a3e635", key: "8", freq: 783.99, secondFreq: 1046.50, wave: "triangle", secondWave: "sine" }
     ];
 
-    legendBar.textContent = countries.map(c => `${c.flag}${c.giftIcon} (+1/+5/+15)`).join(" • ");
+    legendBar.textContent = countries.map(c => `${c.flag}${c.giftIcon}`).join(" • ");
 
     let horses = [];
     let floatingGifts = [];
@@ -424,19 +443,33 @@
             <span class="country-name">${hItem.name}</span>
             <span class="wins-tag">🏆${hItem.wins}</span>
           </div>
-          <div class="tier-btns">
-            <button class="tier-btn tier-1" onclick="triggerCountryTier(${idx}, 1)">${hItem.giftIcon}1</button>
-            <button class="tier-btn tier-2" onclick="triggerCountryTier(${idx}, 2)">${hItem.giftIcon}5</button>
-            <button class="tier-btn tier-3" onclick="triggerCountryTier(${idx}, 3)">${hItem.giftIcon}15</button>
-          </div>
+          <button class="gift-btn" onclick="triggerCountryGift(${idx})">
+            <span>${hItem.giftIcon}</span>
+            <span>+${EQUAL_GIFT_POINTS}</span>
+          </button>
         `;
         giftPanel.appendChild(card);
       });
     }
 
     window.togglePanel = function() {
-      giftPanel.classList.toggle("hidden");
+      panelWrapper.classList.toggle("hidden");
       setTimeout(resizeCanvas, 40);
+    };
+
+    window.restartCurrentRound = function() {
+      if (roundResetTimeout) {
+        clearTimeout(roundResetTimeout);
+        roundResetTimeout = null;
+      }
+      initRound();
+    };
+
+    window.resetAllWins = function() {
+      countries.forEach(c => { c.wins = 0; });
+      horses.forEach(hItem => { hItem.wins = 0; });
+      saveWins();
+      buildGiftButtons();
     };
 
     function resizeCanvas() {
@@ -454,7 +487,7 @@
     }
 
     function initRound() {
-      const h = canvas.getBoundingClientRect().height || 300;
+      const h = canvas.getBoundingClientRect().height || 320;
       const laneHeight = h / countries.length;
 
       horses = countries.map((c, idx) => ({
@@ -481,10 +514,9 @@
       buildGiftButtons();
     }
 
-    window.triggerCountryTier = function(index, tierNum = 1) {
+    window.triggerCountryGift = function(index) {
       if (roundEnded || !horses[index]) return;
       const horse = horses[index];
-      const tierObj = GIFT_TIERS.find(t => t.tier === tierNum) || GIFT_TIERS[0];
       const now = Date.now();
 
       if (now - horse.lastGiftTime <= COMBO_WINDOW_MS) {
@@ -494,26 +526,24 @@
       }
       horse.lastGiftTime = now;
 
-      horse.score += tierObj.points;
-      horse.boost = Math.min(25, horse.boost + tierObj.boostGain + Math.min(5, horse.combo));
+      horse.score += EQUAL_GIFT_POINTS;
+      horse.boost = Math.min(24, horse.boost + 10 + Math.min(6, horse.combo));
 
-      playCountrySound(horse, tierObj, horse.combo);
+      playCountrySound(horse, horse.combo);
 
       const comboLabel = horse.combo >= 3 ? ` 🔥x${horse.combo}` : "";
-      const textColor = tierObj.tier === 3 ? "#fb923c" : (tierObj.tier === 2 ? "#fde047" : "#86efac");
-
       floatingGifts.push({
         x: horse.x,
         y: horse.y - 16,
-        text: `${horse.giftIcon} +${tierObj.points}${comboLabel}`,
-        color: textColor,
+        text: `${horse.giftIcon} +${EQUAL_GIFT_POINTS}${comboLabel}`,
+        color: horse.combo >= 3 ? "#fb923c" : "#fde047",
         alpha: 1
       });
     };
 
     window.addEventListener("keydown", (e) => {
       const idx = countries.findIndex(c => c.key === e.key);
-      if (idx !== -1) triggerCountryTier(idx, 1);
+      if (idx !== -1) triggerCountryGift(idx);
     });
 
     document.addEventListener("dblclick", (e) => e.preventDefault(), { passive: false });
@@ -553,7 +583,7 @@
           saveWins();
         }
 
-        setTimeout(() => {
+        roundResetTimeout = setTimeout(() => {
           roundNumber++;
           initRound();
         }, 6000);
