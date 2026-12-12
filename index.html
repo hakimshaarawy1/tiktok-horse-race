@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>سباق الدول بالهدايا - لايف تيك توك</title>
+  <title>سباق الدول المباشر - 5 دقائق</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -41,30 +41,29 @@
       padding: 4px 12px;
       border-radius: 10px;
       letter-spacing: 1px;
-      box-shadow: 0 0 12px rgba(220,38,38,0.55);
     }
 
     .leader-box {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
       color: #fde047;
       text-align: center;
     }
 
     .toggle-btn {
-      background: rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.14);
       color: #fff;
       border: none;
       padding: 6px 10px;
       border-radius: 8px;
-      font-size: 12px;
+      font-size: 11px;
       cursor: pointer;
     }
 
     canvas {
       width: 100%;
       max-width: 460px;
-      height: 56vh;
+      height: 55vh;
       border-radius: 16px;
       background: #357025;
       box-shadow: 0 12px 30px rgba(0,0,0,0.55);
@@ -131,17 +130,13 @@
       font-weight: 900;
       cursor: pointer;
     }
-
-    .gift-btn:active, .mega-btn:active {
-      transform: scale(0.95);
-    }
   </style>
 </head>
 <body>
 
   <div class="top-bar">
     <div class="timer-box" id="timerDisplay">05:00</div>
-    <div class="leader-box" id="leaderDisplay">المتصدر: 🇪🇬 مصر</div>
+    <div class="leader-box" id="leaderDisplay">المتصدر: 🇪🇬 مصر (0)</div>
     <button class="toggle-btn" onclick="togglePanel()">إخفاء الأزرار</button>
   </div>
 
@@ -156,9 +151,9 @@
     const leaderDisplay = document.getElementById("leaderDisplay");
     const giftPanel = document.getElementById("giftPanel");
 
-    const ROUND_SECONDS = 5 * 60; // 5 دقائق
-    const BASE_GIFT_POINTS = 5;    // قيمة متساوية للهدية الأساسية لكل دولة
-    const MEGA_GIFT_POINTS = 30;   // فرق نقاط كبير عند إرسال هدية أكبر من الهدية المحددة
+    const ROUND_SECONDS = 5 * 60;
+    const BASE_GIFT_POINTS = 5;
+    const MEGA_GIFT_POINTS = 30;
 
     let timeLeft = ROUND_SECONDS;
     let roundNumber = 1;
@@ -166,16 +161,15 @@
     let roundWinner = null;
     let trackOffset = 0;
 
-    // جميع الدول بهدايا متساوية السعر والنقاط الأساسية (+5)، مع إمكانية قفزة كبرى (+30) بالهدايا الأكبر
     const countries = [
-      { id: "EG", name: "مصر", flag: "🇪🇬", giftName: "وردة", giftMatch: "ROSE", giftIcon: "🌹", points: BASE_GIFT_POINTS, color: "#facc15", key: "1" },
-      { id: "SA", name: "السعودية", flag: "🇸🇦", giftName: "وردة", giftMatch: "ROSE", giftIcon: "🌹", points: BASE_GIFT_POINTS, color: "#4ade80", key: "2" },
-      { id: "AE", name: "الإمارات", flag: "🇦🇪", giftName: "وردة", giftMatch: "ROSE", giftIcon: "🌹", points: BASE_GIFT_POINTS, color: "#f87171", key: "3" },
-      { id: "IQ", name: "العراق", flag: "🇮🇶", giftName: "وردة", giftMatch: "ROSE", giftIcon: "🌹", points: BASE_GIFT_POINTS, color: "#38bdf8", key: "4" },
-      { id: "JO", name: "الأردن", flag: "🇯🇴", giftName: "وردة", giftMatch: "ROSE", giftIcon: "🌹", points: BASE_GIFT_POINTS, color: "#e879f9", key: "5" },
-      { id: "DZ", name: "الجزائر", flag: "🇩🇿", giftName: "وردة", giftMatch: "ROSE", giftIcon: "🌹", points: BASE_GIFT_POINTS, color: "#34d399", key: "6" },
-      { id: "MA", name: "المغرب", flag: "🇲🇦", giftName: "وردة", giftMatch: "ROSE", giftIcon: "🌹", points: BASE_GIFT_POINTS, color: "#fb923c", key: "7" },
-      { id: "SY", name: "سوريا", flag: "🇸🇾", giftName: "وردة", giftMatch: "ROSE", giftIcon: "🌹", points: BASE_GIFT_POINTS, color: "#a3e635", key: "8" }
+      { id: "EG", name: "مصر", flag: "🇪🇬", giftIcon: "🌹", points: BASE_GIFT_POINTS, color: "#facc15", key: "1" },
+      { id: "SA", name: "السعودية", flag: "🇸🇦", giftIcon: "🌹", points: BASE_GIFT_POINTS, color: "#4ade80", key: "2" },
+      { id: "AE", name: "الإمارات", flag: "🇦🇪", giftIcon: "🌹", points: BASE_GIFT_POINTS, color: "#f87171", key: "3" },
+      { id: "IQ", name: "العراق", flag: "🇮🇶", giftIcon: "🌹", points: BASE_GIFT_POINTS, color: "#38bdf8", key: "4" },
+      { id: "JO", name: "الأردن", flag: "🇯🇴", giftIcon: "🌹", points: BASE_GIFT_POINTS, color: "#e879f9", key: "5" },
+      { id: "DZ", name: "الجزائر", flag: "🇩🇿", giftIcon: "🌹", points: BASE_GIFT_POINTS, color: "#34d399", key: "6" },
+      { id: "MA", name: "المغرب", flag: "🇲🇦", giftIcon: "🌹", points: BASE_GIFT_POINTS, color: "#fb923c", key: "7" },
+      { id: "SY", name: "سوريا", flag: "🇸🇾", giftIcon: "🌹", points: BASE_GIFT_POINTS, color: "#a3e635", key: "8" }
     ];
 
     let horses = [];
@@ -229,56 +223,32 @@
 
       floatingGifts = [];
       timeLeft = ROUND_SECONDS;
+      timerDisplay.textContent = formatTime(timeLeft);
       roundEnded = false;
       roundWinner = null;
     }
 
-    // isBigGift = true عند وصول هدية أكبر من الهدية الأساسية المحددة للدولة
     window.triggerCountryGift = function(index, isBigGift = false) {
       if (roundEnded || !horses[index]) return;
       const horse = horses[index];
       const gainedPoints = isBigGift ? MEGA_GIFT_POINTS : BASE_GIFT_POINTS;
 
       horse.score += gainedPoints;
-      horse.boost = isBigGift
-        ? Math.min(36, horse.boost + 24)
-        : Math.min(20, horse.boost + 8);
+      horse.boost = isBigGift ? Math.min(36, horse.boost + 24) : Math.min(20, horse.boost + 8);
 
       floatingGifts.push({
         x: horse.x,
         y: horse.y - 16,
-        text: isBigGift ? `🔥 +${gainedPoints} هدية كبرى!` : `${horse.giftIcon} +${gainedPoints}`,
+        text: isBigGift ? `🔥 +${gainedPoints}` : `${horse.giftIcon} +${gainedPoints}`,
         color: isBigGift ? "#fb923c" : "#fde047",
         alpha: 1
       });
     };
 
-    // اختصارات الكيبورد (1 - 8 للهدية الأساسية، و Shift + 1..8 للهدية الكبرى)
     window.addEventListener("keydown", (e) => {
       const idx = countries.findIndex(c => c.key === e.key);
-      if (idx !== -1) {
-        triggerCountryGift(idx, e.shiftKey);
-      }
+      if (idx !== -1) triggerCountryGift(idx, e.shiftKey);
     });
-
-    // ربط TikFinity: إذا كانت الهدية مطابقة للهدية المحددة تُحسب +5، وإذا كانت هدية أخرى بقيمة أعلى تُحسب +30 كهدية كبرى
-    function connectTikFinity() {
-      try {
-        const ws = new WebSocket("ws://localhost:21213/");
-        ws.onmessage = (event) => {
-          const payload = JSON.parse(event.data);
-          const raw = JSON.stringify(payload).toUpperCase();
-          const coins = Number(payload?.data?.diamondCount || 1);
-
-          countries.forEach((c, idx) => {
-            if (raw.includes(c.name) || raw.includes(c.id)) {
-              const isLargerGift = coins > 1 || (!raw.includes(c.giftMatch) && !raw.includes(c.giftName));
-              triggerCountryGift(idx, isLargerGift);
-            }
-          });
-        };
-      } catch (e) {}
-    }
 
     function formatTime(sec) {
       const m = String(Math.floor(sec / 60)).padStart(2, "0");
@@ -326,19 +296,19 @@
 
         const hItem = horses[i];
         ctx.fillStyle = "rgba(0,0,0,0.35)";
-        ctx.fillRect(w - 148, y + laneHeight / 2 - 12, 140, 24);
+        ctx.fillRect(w - 135, y + laneHeight / 2 - 12, 127, 24);
 
         ctx.fillStyle = "#ffffff";
         ctx.font = "bold 11px sans-serif";
         ctx.textAlign = "right";
-        ctx.fillText(`${hItem.flag} ${hItem.name} | ${hItem.giftIcon} (${hItem.score})`, w - 12, y + laneHeight / 2 + 4);
+        ctx.fillText(`${hItem.flag} ${hItem.name} (${hItem.score})`, w - 12, y + laneHeight / 2 + 4);
       }
     }
 
     function updateAndDrawHorses(w, h) {
       const maxScore = Math.max(1, ...horses.map(item => item.score));
       const minX = 50;
-      const maxX = w - 175;
+      const maxX = w - 165;
 
       const sorted = [...horses].sort((a, b) => b.score - a.score);
       leaderDisplay.textContent = `المتصدر: ${sorted[0].flag} ${sorted[0].name} (${sorted[0].score})`;
@@ -347,7 +317,7 @@
         const progressRatio = horse.score / maxScore;
         const jitter = Math.sin(horse.phase * 0.7) * 5;
         horse.targetX = minX + progressRatio * (maxX - minX) + horse.boost * 1.6 + jitter;
-        horse.targetX = Math.max(42, Math.min(w - 165, horse.targetX));
+        horse.targetX = Math.max(42, Math.min(w - 155, horse.targetX));
 
         horse.x += (horse.targetX - horse.x) * 0.08;
         horse.boost *= 0.94;
@@ -425,20 +395,11 @@
       requestAnimationFrame(loop);
     }
 
-    async function keepAwake() {
-      try {
-        if ("wakeLock" in navigator) await navigator.wakeLock.request("screen");
-      } catch (e) {}
-    }
-    document.addEventListener("touchstart", keepAwake, { once: true });
-    document.addEventListener("click", keepAwake, { once: true });
-
     window.addEventListener("resize", resizeCanvas);
 
     buildGiftButtons();
     resizeCanvas();
     initRound();
-    connectTikFinity();
     loop();
   </script>
 </body>
