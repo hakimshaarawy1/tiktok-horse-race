@@ -223,44 +223,33 @@
       cursor: pointer;
     }
 
+    /* إشعار دعم مدمج وأنيق في الأسفل بدون تغطية أي دولة */
     .country-toast {
       position: absolute;
-      top: 8px;
+      bottom: 8px;
       left: 50%;
-      transform: translateX(-50%) translateY(-14px) scale(0.88);
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.96));
-      border: 1.5px solid #facc15;
+      transform: translateX(-50%) translateY(10px) scale(0.94);
+      background: rgba(10, 24, 15, 0.92);
+      border: 1px solid rgba(250, 204, 21, 0.75);
       color: #fde047;
-      padding: 4px 13px;
+      padding: 3px 11px;
       border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 900;
+      font-size: 10.5px;
+      font-weight: 800;
       white-space: nowrap;
-      max-width: 90%;
+      max-width: 92%;
       overflow: hidden;
       text-overflow: ellipsis;
       pointer-events: none;
       opacity: 0;
-      box-shadow: 0 6px 20px rgba(250, 204, 21, 0.35);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+      transition: transform 0.2s ease, opacity 0.2s ease;
       z-index: 5;
     }
 
     .country-toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0) scale(1);
-      animation: countryPulse 0.85s ease-in-out infinite alternate;
-    }
-
-    @keyframes countryPulse {
-      from {
-        transform: translateX(-50%) translateY(0) scale(1);
-        box-shadow: 0 6px 18px rgba(250, 204, 21, 0.32);
-      }
-      to {
-        transform: translateX(-50%) translateY(0) scale(1.04);
-        box-shadow: 0 8px 26px rgba(250, 204, 21, 0.68);
-      }
     }
   </style>
 </head>
@@ -308,7 +297,7 @@
     const ROUND_SECONDS = 5 * 60;
     const EQUAL_GIFT_POINTS = 5;
     const COMBO_WINDOW_MS = 4500;
-    const STORAGE_WINS_KEY = "arab_horse_race_wins_v13";
+    const STORAGE_WINS_KEY = "arab_horse_race_wins_v14";
 
     let timeLeft = ROUND_SECONDS;
     let roundStarted = false;
@@ -371,7 +360,7 @@
       }
       countryToastTimeout = setTimeout(() => {
         countryToast.classList.remove("show");
-      }, 2400);
+      }, 1700);
     }
 
     function getAudioContext() {
@@ -545,8 +534,8 @@
         lastGiftTime: 0,
         baseY: idx * laneHeight + laneHeight / 2,
         y: idx * laneHeight + laneHeight / 2,
-        x: 96,
-        targetX: 96,
+        x: 92,
+        targetX: 92,
         phase: Math.random() * Math.PI * 2,
         trail: []
       }));
@@ -591,13 +580,13 @@
 
       floatingGifts.push({
         x: horse.x,
-        y: horse.y - 14,
-        text: `${horse.giftName}${flagLabel} +${EQUAL_GIFT_POINTS}${comboLabel}`,
+        y: horse.y - 12,
+        text: `${horse.shortLabel}${flagLabel} +${EQUAL_GIFT_POINTS}${comboLabel}`,
         color: horse.combo >= 3 ? "#fb923c" : "#fde047",
         alpha: 1
       });
 
-      showCountryAnimation(`⚡ دعم لـ ${horse.flag} ${horse.name} • ${horse.giftName}${flagLabel} +${EQUAL_GIFT_POINTS}${comboLabel}`, horse.color);
+      showCountryAnimation(`${horse.flag} ${horse.name} • ${horse.giftName} +${EQUAL_GIFT_POINTS}${comboLabel}`, horse.color);
     };
 
     canvas.addEventListener("pointerdown", (e) => {
@@ -674,77 +663,86 @@
         const y = i * laneHeight;
         const hItem = horses[i];
 
-        ctx.fillStyle = i % 2 === 0 ? "#3c7e2b" : "#316b22";
+        ctx.fillStyle = i % 2 === 0 ? "#387828" : "#2f6720";
         ctx.fillRect(0, y, w, laneHeight);
 
-        ctx.fillStyle = "rgba(255,255,255,0.065)";
+        ctx.fillStyle = "rgba(255,255,255,0.05)";
         for (let gx = -trackOffset; gx < w; gx += 60) {
           ctx.fillRect(gx, y + 2, 24, laneHeight - 4);
         }
 
-        ctx.strokeStyle = "rgba(255,255,255,0.16)";
+        ctx.strokeStyle = "rgba(255,255,255,0.14)";
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(0, y);
         ctx.lineTo(w, y);
         ctx.stroke();
 
-        const padW = hItem.showFlag ? 84 : 74;
-        const padH = Math.min(30, Math.max(21, laneHeight - 5));
+        // صندوق الهدية والاسم على الشمال بشكل هادئ ومريح للعين
+        const padW = hItem.showFlag ? 82 : 72;
+        const padH = Math.min(28, Math.max(20, laneHeight - 6));
         const padX = 5;
         const padY = y + (laneHeight - padH) / 2;
-        const scale = 1 + (hItem.pulse || 0) * 0.14;
+        const scale = 1 + (hItem.pulse || 0) * 0.12;
 
         ctx.save();
         ctx.translate(padX + padW / 2, padY + padH / 2);
         ctx.scale(scale, scale);
 
-        ctx.fillStyle = "rgba(255, 255, 255, 0.95)";
+        ctx.fillStyle = "rgba(248, 250, 252, 0.94)";
         ctx.strokeStyle = hItem.color;
-        ctx.lineWidth = (hItem.pulse || 0) > 0.1 ? 2.4 : 1.7;
+        ctx.lineWidth = (hItem.pulse || 0) > 0.1 ? 2.2 : 1.4;
         ctx.beginPath();
-        ctx.roundRect(-padW / 2, -padH / 2, padW, padH, 8);
+        ctx.roundRect(-padW / 2, -padH / 2, padW, padH, 7);
         ctx.fill();
         ctx.stroke();
 
-        const imgBox = Math.max(17, Math.min(24, padH - 3));
+        const imgBox = Math.max(16, Math.min(22, padH - 3));
+        ctx.direction = "ltr";
         if (hItem.showFlag) {
-          drawGiftBadgeArtwork(hItem, -padW / 2 + 12, 0, imgBox);
-          ctx.font = `${Math.max(11, Math.floor(padH * 0.46))}px sans-serif`;
+          drawGiftBadgeArtwork(hItem, -padW / 2 + 11, 0, imgBox);
+          ctx.font = `${Math.max(11, Math.floor(padH * 0.45))}px sans-serif`;
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
-          ctx.fillText(hItem.flag, -padW / 2 + 28, 0.5);
+          ctx.fillText(hItem.flag, -padW / 2 + 26, 0.5);
 
           ctx.fillStyle = "#0f172a";
-          ctx.font = "900 8.5px system-ui, sans-serif";
+          ctx.font = "800 8.5px system-ui, sans-serif";
           ctx.textAlign = "left";
-          ctx.fillText(hItem.shortLabel, -padW / 2 + 37, 0.5);
+          ctx.fillText(hItem.shortLabel, -padW / 2 + 35, 0.5);
         } else {
-          drawGiftBadgeArtwork(hItem, -padW / 2 + 13, 0, imgBox);
+          drawGiftBadgeArtwork(hItem, -padW / 2 + 12, 0, imgBox);
           ctx.fillStyle = "#0f172a";
-          ctx.font = "900 8.5px system-ui, sans-serif";
+          ctx.font = "800 8.5px system-ui, sans-serif";
           ctx.textAlign = "left";
-          ctx.fillText(hItem.shortLabel, -padW / 2 + 25, 0.5);
+          ctx.fillText(hItem.shortLabel, -padW / 2 + 24, 0.5);
         }
         ctx.restore();
 
-        const badgeW = 128;
-        ctx.fillStyle = "rgba(0,0,0,0.42)";
-        ctx.fillRect(w - badgeW - 6, y + laneHeight / 2 - 9.5, badgeW, 19);
+        // لوحة الدولة والنقاط والكؤوس على اليمين بتنسيق LTR سليم عشان الأقواس تطلع مظبوطة
+        const badgeW = 122;
+        const badgeX = w - badgeW - 5;
+        ctx.fillStyle = "rgba(9, 20, 13, 0.55)";
+        ctx.beginPath();
+        ctx.roundRect(badgeX, y + laneHeight / 2 - 9.5, badgeW, 19, 6);
+        ctx.fill();
 
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "bold 9.5px sans-serif";
+        ctx.save();
+        ctx.direction = "ltr";
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "700 9.5px system-ui, sans-serif";
         ctx.textAlign = "right";
         ctx.textBaseline = "middle";
-        ctx.fillText(`${hItem.flag} ${hItem.name} 🏆${hItem.wins} (${hItem.score})`, w - 10, y + laneHeight / 2 + 0.5);
+        ctx.fillText(`${hItem.name} ${hItem.flag} (${hItem.score}) 🏆${hItem.wins}`, w - 10, y + laneHeight / 2 + 0.5);
+        ctx.restore();
       }
     }
 
     function updateAndDrawHorses(w, h) {
       const now = Date.now();
       const maxScore = Math.max(1, ...horses.map(item => item.score));
-      const minX = 94;
-      const maxX = Math.max(minX + 40, w - 154);
+      const minX = 92;
+      const maxX = Math.max(minX + 40, w - 144);
 
       const sorted = [...horses].sort((a, b) => b.score - a.score);
       const medals = ["🥇", "🥈", "🥉"];
@@ -760,90 +758,96 @@
         horse.pulse = Math.max(0, (horse.pulse || 0) - 0.08);
 
         const progressRatio = horse.score / maxScore;
-        const jitter = Math.sin(horse.phase * 0.7) * 3.5;
-        horse.targetX = minX + progressRatio * (maxX - minX) + horse.boost * 1.35 + jitter;
-        horse.targetX = Math.max(92, Math.min(w - 148, horse.targetX));
+        const jitter = Math.sin(horse.phase * 0.7) * 3.2;
+        horse.targetX = minX + progressRatio * (maxX - minX) + horse.boost * 1.3 + jitter;
+        horse.targetX = Math.max(90, Math.min(w - 138, horse.targetX));
 
         horse.x += (horse.targetX - horse.x) * 0.08;
         horse.boost *= 0.94;
         horse.phase += 0.28 + (horse.boost * 0.025);
-        horse.y = horse.baseY + Math.sin(horse.phase) * 2.2;
+        horse.y = horse.baseY + Math.sin(horse.phase) * 2.0;
 
         horse.trail.push({ x: horse.x, y: horse.y });
-        if (horse.trail.length > 14) horse.trail.shift();
+        if (horse.trail.length > 12) horse.trail.shift();
 
         for (let i = 0; i < horse.trail.length; i++) {
           const t = horse.trail[i];
           const ratio = (i + 1) / horse.trail.length;
           ctx.beginPath();
-          ctx.arc(t.x - 10, t.y, 5 * ratio, 0, Math.PI * 2);
+          ctx.arc(t.x - 10, t.y, 4.5 * ratio, 0, Math.PI * 2);
           ctx.fillStyle = horse.color;
-          ctx.globalAlpha = ratio * 0.42;
+          ctx.globalAlpha = ratio * 0.38;
           ctx.fill();
         }
         ctx.globalAlpha = 1;
 
         ctx.save();
+        ctx.direction = "ltr";
         ctx.shadowColor = horse.combo >= 3 ? "#fb923c" : horse.color;
-        ctx.shadowBlur = horse.combo >= 3 ? 22 : (horse.boost > 8 ? 16 : 8);
-        ctx.font = "19px sans-serif";
+        ctx.shadowBlur = horse.combo >= 3 ? 18 : (horse.boost > 8 ? 14 : 6);
+        ctx.font = "18px sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText("🐎", horse.x, horse.y);
 
-        ctx.font = "11.5px sans-serif";
-        ctx.fillText(horse.flag, horse.x - 16, horse.y - 8);
+        ctx.font = "11px sans-serif";
+        ctx.fillText(horse.flag, horse.x - 15, horse.y - 7);
 
         if (horse.combo >= 3) {
-          ctx.font = "bold 9.5px sans-serif";
+          ctx.font = "bold 9px sans-serif";
           ctx.fillStyle = "#fde047";
-          ctx.fillText(`🔥x${horse.combo}`, horse.x + 16, horse.y - 9);
+          ctx.fillText(`🔥x${horse.combo}`, horse.x + 15, horse.y - 8);
         }
         ctx.restore();
       }
 
       if (!roundStarted && !roundEnded) {
         ctx.save();
-        const bannerW = Math.min(w - 24, 230);
+        ctx.direction = "rtl";
+        const bannerW = Math.min(w - 24, 220);
         const bannerX = (w - bannerW) / 2;
         ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
-        ctx.fillRect(bannerX, 6, bannerW, 22);
+        ctx.fillRect(bannerX, 6, bannerW, 20);
         ctx.fillStyle = "#fde047";
-        ctx.font = "bold 11px sans-serif";
+        ctx.font = "bold 10.5px sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText("اضغط ▶ ابدأ لبدء الجولة", w / 2, 17.5);
+        ctx.fillText("اضغط ▶ ابدأ لبدء الجولة", w / 2, 16.5);
         ctx.restore();
       } else if (timeLeft <= 30 && timeLeft > 0 && !roundEnded) {
         ctx.save();
+        ctx.direction = "rtl";
         ctx.fillStyle = "rgba(234, 88, 12, 0.92)";
-        ctx.fillRect(w / 2 - 78, 6, 156, 22);
+        ctx.fillRect(w / 2 - 76, 6, 152, 20);
         ctx.fillStyle = "#fff";
-        ctx.font = "bold 11px sans-serif";
+        ctx.font = "bold 10.5px sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText("⚡ العد التنازلي الأخير!", w / 2, 17.5);
+        ctx.fillText("⚡ العد التنازلي الأخير!", w / 2, 16.5);
         ctx.restore();
       }
 
       for (let i = floatingGifts.length - 1; i >= 0; i--) {
         const fg = floatingGifts[i];
-        fg.y -= 0.85;
-        fg.alpha -= 0.018;
+        fg.y -= 0.8;
+        fg.alpha -= 0.02;
         if (fg.alpha <= 0) {
           floatingGifts.splice(i, 1);
           continue;
         }
         ctx.save();
+        ctx.direction = "ltr";
         ctx.globalAlpha = fg.alpha;
         ctx.fillStyle = fg.color;
-        ctx.font = "bold 11.5px sans-serif";
+        ctx.font = "bold 10.5px sans-serif";
         ctx.textAlign = "center";
         ctx.fillText(fg.text, fg.x, fg.y);
         ctx.restore();
       }
 
       if (roundEnded && roundWinner) {
+        ctx.save();
+        ctx.direction = "rtl";
         ctx.fillStyle = "rgba(0, 0, 0, 0.84)";
         ctx.fillRect(16, h / 2 - 54, w - 32, 108);
         ctx.strokeStyle = "#facc15";
@@ -858,6 +862,7 @@
         ctx.fillStyle = "#ffffff";
         ctx.font = "12.5px sans-serif";
         ctx.fillText(`الهدية: ${roundWinner.giftName} | النقاط: ${roundWinner.score}`, w / 2, h / 2 + 18);
+        ctx.restore();
       }
     }
 
