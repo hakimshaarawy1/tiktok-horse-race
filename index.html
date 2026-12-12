@@ -209,6 +209,44 @@
       background: #2f6820;
     }
 
+    .supporter-toast {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-14px) scale(0.88);
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.96));
+      border: 1.5px solid #facc15;
+      color: #fde047;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+      max-width: 92%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
+      opacity: 0;
+      box-shadow: 0 6px 20px rgba(250, 204, 21, 0.35);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      z-index: 5;
+    }
+
+    .supporter-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
+      animation: supporterPulse 0.9s ease-in-out infinite alternate;
+    }
+
+    @keyframes supporterPulse {
+      from {
+        box-shadow: 0 6px 18px rgba(250, 204, 21, 0.3);
+      }
+      to {
+        box-shadow: 0 8px 26px rgba(250, 204, 21, 0.65);
+      }
+    }
+
     .panel-wrapper {
       display: flex;
       flex-direction: column;
@@ -388,6 +426,7 @@
     <div class="legend-bar" id="legendBar"></div>
 
     <div class="canvas-wrap">
+      <div class="supporter-toast" id="supporterToast"></div>
       <canvas id="raceCanvas"></canvas>
     </div>
 
@@ -397,7 +436,7 @@
           type="text"
           id="supporterInput"
           class="supporter-input"
-          placeholder="اكتب اسم الداعم هنا..."
+          placeholder="اسم الداعم (اختياري)..."
           maxlength="22"
           autocomplete="off"
         />
@@ -419,6 +458,7 @@
     const startRoundBtn = document.getElementById("startRoundBtn");
     const podiumBar = document.getElementById("podiumBar");
     const legendBar = document.getElementById("legendBar");
+    const supporterToast = document.getElementById("supporterToast");
     const panelWrapper = document.getElementById("panelWrapper");
     const viewerModeBtn = document.getElementById("viewerModeBtn");
     const supporterInput = document.getElementById("supporterInput");
@@ -436,7 +476,7 @@
     let roundEnded = false;
     let roundWinner = null;
     let roundResetTimeout = null;
-    let lastSupporterBanner = null;
+    let supporterToastTimeout = null;
     let trackOffset = 0;
     let soundEnabled = true;
     let audioCtx = null;
@@ -472,10 +512,34 @@
 
     window.clearSupporterName = function() {
       supporterInput.value = "";
+      hideSupporterToast();
     };
 
     function getSupporterName() {
       return (supporterInput.value || "").trim();
+    }
+
+    function hideSupporterToast() {
+      if (supporterToastTimeout) {
+        clearTimeout(supporterToastTimeout);
+        supporterToastTimeout = null;
+      }
+      supporterToast.classList.remove("show");
+    }
+
+    function showSupporterAnimation(text) {
+      if (!text) return;
+      supporterToast.textContent = text;
+      supporterToast.classList.remove("show");
+      void supporterToast.offsetWidth;
+      supporterToast.classList.add("show");
+
+      if (supporterToastTimeout) {
+        clearTimeout(supporterToastTimeout);
+      }
+      supporterToastTimeout = setTimeout(() => {
+        supporterToast.classList.remove("show");
+      }, 3200);
     }
 
     function getAudioContext() {
@@ -647,7 +711,7 @@
       }));
 
       floatingGifts = [];
-      lastSupporterBanner = null;
+      hideSupporterToast();
       timeLeft = ROUND_SECONDS;
       roundStarted = Boolean(autoStart);
       roundEnded = false;
@@ -694,10 +758,7 @@
       });
 
       if (supporter) {
-        lastSupporterBanner = {
-          text: `🎁 دعم: ${supporter} (${horse.flag} ${horse.name} ${horse.giftIcon})`,
-          expiresAt: now + 4500
-        };
+        showSupporterAnimation(`✨ ${supporter} • ${horse.flag} ${horse.name} ${horse.giftIcon}`);
       }
     };
 
@@ -735,6 +796,7 @@
       if (timeLeft <= 0) {
         roundEnded = true;
         roundStarted = false;
+        hideSupporterToast();
         updateStartButtonUI();
         const sorted = [...horses].sort((a, b) => b.score - a.score);
         roundWinner = sorted[0];
@@ -847,23 +909,7 @@
         ctx.restore();
       }
 
-      if (lastSupporterBanner && now < lastSupporterBanner.expiresAt && !roundEnded) {
-        ctx.save();
-        const bannerW = Math.min(w - 20, 340);
-        const bannerX = (w - bannerW) / 2;
-        ctx.fillStyle = "rgba(15, 23, 42, 0.92)";
-        ctx.fillRect(bannerX, 6, bannerW, 24);
-        ctx.strokeStyle = "rgba(250, 204, 21, 0.8)";
-        ctx.lineWidth = 1.2;
-        ctx.strokeRect(bannerX, 6, bannerW, 24);
-
-        ctx.fillStyle = "#fde047";
-        ctx.font = "bold 11.5px sans-serif";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(lastSupporterBanner.text, w / 2, 18.5, bannerW - 14);
-        ctx.restore();
-      } else if (!roundStarted && !roundEnded) {
+      if (!roundStarted && !roundEnded) {
         ctx.save();
         const bannerW = Math.min(w - 24, 230);
         const bannerX = (w - bannerW) / 2;
