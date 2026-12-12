@@ -40,11 +40,11 @@
       background: linear-gradient(135deg, rgba(22, 53, 31, 0.96), rgba(11, 26, 16, 0.96));
       border: 1px solid rgba(250, 204, 21, 0.25);
       border-radius: 14px;
-      padding: 7px 10px;
+      padding: 6px 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 5px;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
       flex-shrink: 0;
       user-select: none;
@@ -55,12 +55,19 @@
       background: linear-gradient(135deg, #ef4444, #b91c1c);
       color: #fff;
       font-weight: 900;
-      font-size: 16px;
-      padding: 4px 10px;
+      font-size: 15.5px;
+      padding: 4px 9px;
       border-radius: 10px;
       letter-spacing: 1px;
       box-shadow: 0 3px 10px rgba(220, 38, 38, 0.45);
       transition: transform 0.2s ease, background 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .timer-box.waiting {
+      background: linear-gradient(135deg, #334155, #1e293b);
+      box-shadow: none;
+      color: #fde047;
     }
 
     .timer-box.urgent {
@@ -74,29 +81,51 @@
     }
 
     .round-badge {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       color: #fde047;
       background: rgba(250, 204, 21, 0.12);
       border: 1px solid rgba(250, 204, 21, 0.25);
-      padding: 4px 9px;
+      padding: 4px 8px;
       border-radius: 9px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .controls-group {
       display: flex;
       gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .start-btn {
+      background: linear-gradient(135deg, #22c55e, #15803d);
+      border: none;
+      color: #05160b;
+      padding: 5px 9px;
+      border-radius: 9px;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .start-btn.running {
+      background: rgba(250, 204, 21, 0.18);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      color: #fde047;
     }
 
     .icon-btn {
       background: rgba(255, 255, 255, 0.12);
       border: 1px solid rgba(255, 255, 255, 0.14);
       color: #fff;
-      padding: 5px 8px;
+      padding: 5px 7px;
       border-radius: 9px;
       font-size: 11px;
       font-weight: 800;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .icon-btn.viewer-active {
@@ -105,8 +134,8 @@
       color: #fde047;
     }
 
-    .icon-btn:active {
-      background: rgba(255, 255, 255, 0.24);
+    .icon-btn:active, .start-btn:active {
+      filter: brightness(1.12);
     }
 
     .podium-bar {
@@ -341,9 +370,10 @@
 <body>
   <div class="app-shell">
     <div class="top-bar">
-      <div class="timer-box" id="timerDisplay">05:00</div>
+      <div class="timer-box waiting" id="timerDisplay">05:00</div>
       <div class="round-badge" id="roundDisplay">جولة #1</div>
       <div class="controls-group">
+        <button class="start-btn" id="startRoundBtn" onclick="startRoundTimer()">▶ ابدأ</button>
         <button class="icon-btn" id="soundBtn" onclick="toggleSound()">🔊</button>
         <button class="icon-btn" id="viewerModeBtn" onclick="toggleViewerMode()">وضع العرض</button>
       </div>
@@ -367,7 +397,7 @@
           type="text"
           id="supporterInput"
           class="supporter-input"
-          placeholder="اسم الداعم (اختياري)..."
+          placeholder="اكتب اسم الداعم هنا..."
           maxlength="22"
           autocomplete="off"
         />
@@ -386,6 +416,7 @@
     const ctx = canvas.getContext("2d");
     const timerDisplay = document.getElementById("timerDisplay");
     const roundDisplay = document.getElementById("roundDisplay");
+    const startRoundBtn = document.getElementById("startRoundBtn");
     const podiumBar = document.getElementById("podiumBar");
     const legendBar = document.getElementById("legendBar");
     const panelWrapper = document.getElementById("panelWrapper");
@@ -400,6 +431,7 @@
     const STORAGE_WINS_KEY = "arab_horse_race_wins_v1";
 
     let timeLeft = ROUND_SECONDS;
+    let roundStarted = false;
     let roundNumber = 1;
     let roundEnded = false;
     let roundWinner = null;
@@ -408,6 +440,35 @@
     let trackOffset = 0;
     let soundEnabled = true;
     let audioCtx = null;
+
+    function updateStartButtonUI() {
+      if (roundEnded) {
+        startRoundBtn.textContent = "انتهت";
+        startRoundBtn.classList.add("running");
+        timerDisplay.classList.remove("waiting");
+      } else if (roundStarted) {
+        startRoundBtn.textContent = "جارية";
+        startRoundBtn.classList.add("running");
+        timerDisplay.classList.remove("waiting");
+      } else {
+        startRoundBtn.textContent = "▶ ابدأ";
+        startRoundBtn.classList.remove("running");
+        timerDisplay.classList.remove("urgent");
+        timerDisplay.classList.add("waiting");
+      }
+    }
+
+    window.startRoundTimer = function() {
+      if (roundEnded) {
+        roundNumber++;
+        initRound(false);
+        roundStarted = true;
+        updateStartButtonUI();
+        return;
+      }
+      roundStarted = true;
+      updateStartButtonUI();
+    };
 
     window.clearSupporterName = function() {
       supporterInput.value = "";
@@ -543,7 +604,7 @@
         clearTimeout(roundResetTimeout);
         roundResetTimeout = null;
       }
-      initRound();
+      initRound(false);
     };
 
     window.resetAllWins = function() {
@@ -567,7 +628,7 @@
       });
     }
 
-    function initRound() {
+    function initRound(autoStart = false) {
       const h = canvas.getBoundingClientRect().height || 320;
       const laneHeight = h / countries.length;
 
@@ -588,16 +649,23 @@
       floatingGifts = [];
       lastSupporterBanner = null;
       timeLeft = ROUND_SECONDS;
+      roundStarted = Boolean(autoStart);
+      roundEnded = false;
+      roundWinner = null;
       timerDisplay.classList.remove("urgent");
       timerDisplay.textContent = formatTime(timeLeft);
       roundDisplay.textContent = `جولة #${roundNumber}`;
-      roundEnded = false;
-      roundWinner = null;
+      updateStartButtonUI();
       buildGiftButtons();
     }
 
     window.triggerCountryGift = function(index) {
       if (roundEnded || !horses[index]) return;
+      if (!roundStarted) {
+        roundStarted = true;
+        updateStartButtonUI();
+      }
+
       const horse = horses[index];
       const supporter = getSupporterName();
       const now = Date.now();
@@ -615,20 +683,20 @@
       playCountrySound(horse, horse.combo);
 
       const comboLabel = horse.combo >= 3 ? ` 🔥x${horse.combo}` : "";
-      const supporterSuffix = supporter ? ` • ${supporter}` : "";
+      const supporterShort = supporter ? ` • ${supporter.slice(0, 12)}` : "";
 
       floatingGifts.push({
         x: horse.x,
         y: horse.y - 16,
-        text: `${horse.giftIcon} +${EQUAL_GIFT_POINTS}${comboLabel}${supporterSuffix}`,
+        text: `${horse.giftIcon} +${EQUAL_GIFT_POINTS}${comboLabel}${supporterShort}`,
         color: horse.combo >= 3 ? "#fb923c" : "#fde047",
         alpha: 1
       });
 
       if (supporter) {
         lastSupporterBanner = {
-          text: `🎁 دعم من: ${supporter} (${horse.flag} ${horse.name} ${horse.giftIcon})`,
-          expiresAt: now + 3500
+          text: `🎁 دعم: ${supporter} (${horse.flag} ${horse.name} ${horse.giftIcon})`,
+          expiresAt: now + 4500
         };
       }
     };
@@ -653,7 +721,7 @@
     }
 
     setInterval(() => {
-      if (roundEnded) return;
+      if (roundEnded || !roundStarted) return;
       timeLeft--;
       const safeTime = Math.max(0, timeLeft);
       timerDisplay.textContent = formatTime(safeTime);
@@ -666,6 +734,8 @@
 
       if (timeLeft <= 0) {
         roundEnded = true;
+        roundStarted = false;
+        updateStartButtonUI();
         const sorted = [...horses].sort((a, b) => b.score - a.score);
         roundWinner = sorted[0];
 
@@ -678,14 +748,16 @@
 
         roundResetTimeout = setTimeout(() => {
           roundNumber++;
-          initRound();
+          initRound(false);
         }, 6000);
       }
     }, 1000);
 
     function drawEndlessTrack(w, h) {
       const laneHeight = h / countries.length;
-      trackOffset = (trackOffset + 4.8) % 60;
+      if (roundStarted && !roundEnded) {
+        trackOffset = (trackOffset + 4.8) % 60;
+      }
 
       for (let i = 0; i < countries.length; i++) {
         const y = i * laneHeight;
@@ -777,18 +849,31 @@
 
       if (lastSupporterBanner && now < lastSupporterBanner.expiresAt && !roundEnded) {
         ctx.save();
-        const bannerW = Math.min(w - 24, 290);
+        const bannerW = Math.min(w - 20, 340);
         const bannerX = (w - bannerW) / 2;
-        ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
-        ctx.fillRect(bannerX, 6, bannerW, 22);
-        ctx.strokeStyle = "rgba(250, 204, 21, 0.65)";
-        ctx.lineWidth = 1;
-        ctx.strokeRect(bannerX, 6, bannerW, 22);
+        ctx.fillStyle = "rgba(15, 23, 42, 0.92)";
+        ctx.fillRect(bannerX, 6, bannerW, 24);
+        ctx.strokeStyle = "rgba(250, 204, 21, 0.8)";
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(bannerX, 6, bannerW, 24);
 
+        ctx.fillStyle = "#fde047";
+        ctx.font = "bold 11.5px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(lastSupporterBanner.text, w / 2, 18.5, bannerW - 14);
+        ctx.restore();
+      } else if (!roundStarted && !roundEnded) {
+        ctx.save();
+        const bannerW = Math.min(w - 24, 230);
+        const bannerX = (w - bannerW) / 2;
+        ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
+        ctx.fillRect(bannerX, 6, bannerW, 22);
         ctx.fillStyle = "#fde047";
         ctx.font = "bold 11px sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText(lastSupporterBanner.text, w / 2, 20.5);
+        ctx.textBaseline = "middle";
+        ctx.fillText("اضغط ▶ ابدأ لبدء الجولة", w / 2, 17.5);
         ctx.restore();
       } else if (timeLeft <= 30 && timeLeft > 0 && !roundEnded) {
         ctx.save();
@@ -797,7 +882,8 @@
         ctx.fillStyle = "#fff";
         ctx.font = "bold 11px sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText("⚡ العد التنازلي الأخير!", w / 2, 21);
+        ctx.textBaseline = "middle";
+        ctx.fillText("⚡ العد التنازلي الأخير!", w / 2, 17.5);
         ctx.restore();
       }
 
@@ -849,7 +935,7 @@
 
     window.addEventListener("resize", resizeCanvas);
 
-    initRound();
+    initRound(false);
     resizeCanvas();
     loop();
   </script>
