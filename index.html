@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>سباق الدول المباشر - 5 دقائق</title>
+  <title>سباق الدول - هدايا 1 عملة</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -89,24 +89,19 @@
     .country-card {
       background: rgba(255,255,255,0.06);
       border-radius: 10px;
-      padding: 6px 7px;
+      padding: 6px 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 4px;
+      gap: 6px;
     }
 
     .country-info {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       font-size: 12px;
       font-weight: 700;
-    }
-
-    .btns-group {
-      display: flex;
-      gap: 3px;
     }
 
     .gift-btn {
@@ -114,21 +109,17 @@
       color: #05140a;
       border: none;
       border-radius: 7px;
-      padding: 4px 6px;
-      font-size: 11px;
+      padding: 5px 9px;
+      font-size: 12px;
       font-weight: 800;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
     }
 
-    .mega-btn {
-      background: linear-gradient(135deg, #facc15, #f97316);
-      color: #140a00;
-      border: none;
-      border-radius: 7px;
-      padding: 4px 6px;
-      font-size: 11px;
-      font-weight: 900;
-      cursor: pointer;
+    .gift-btn:active {
+      transform: scale(0.95);
     }
   </style>
 </head>
@@ -152,8 +143,7 @@
     const giftPanel = document.getElementById("giftPanel");
 
     const ROUND_SECONDS = 5 * 60;
-    const BASE_GIFT_POINTS = 5;
-    const MEGA_GIFT_POINTS = 30;
+    const EQUAL_GIFT_POINTS = 5; // كل الهدايا بسعر 1 عملة وبنفس النقاط (+5)
 
     let timeLeft = ROUND_SECONDS;
     let roundNumber = 1;
@@ -161,15 +151,16 @@
     let roundWinner = null;
     let trackOffset = 0;
 
+    // هدايا من فئة الـ 1 عملة بدون أعلام في أزرار الهدايا
     const countries = [
-      { id: "EG", name: "مصر", flag: "🇪🇬", giftIcon: "🌹", points: BASE_GIFT_POINTS, color: "#facc15", key: "1" },
-      { id: "SA", name: "السعودية", flag: "🇸🇦", giftIcon: "🌹", points: BASE_GIFT_POINTS, color: "#4ade80", key: "2" },
-      { id: "AE", name: "الإمارات", flag: "🇦🇪", giftIcon: "🌹", points: BASE_GIFT_POINTS, color: "#f87171", key: "3" },
-      { id: "IQ", name: "العراق", flag: "🇮🇶", giftIcon: "🌹", points: BASE_GIFT_POINTS, color: "#38bdf8", key: "4" },
-      { id: "JO", name: "الأردن", flag: "🇯🇴", giftIcon: "🌹", points: BASE_GIFT_POINTS, color: "#e879f9", key: "5" },
-      { id: "DZ", name: "الجزائر", flag: "🇩🇿", giftIcon: "🌹", points: BASE_GIFT_POINTS, color: "#34d399", key: "6" },
-      { id: "MA", name: "المغرب", flag: "🇲🇦", giftIcon: "🌹", points: BASE_GIFT_POINTS, color: "#fb923c", key: "7" },
-      { id: "SY", name: "سوريا", flag: "🇸🇾", giftIcon: "🌹", points: BASE_GIFT_POINTS, color: "#a3e635", key: "8" }
+      { id: "EG", name: "مصر", flag: "🇪🇬", giftName: "Ice Cream", giftIcon: "🍦", points: EQUAL_GIFT_POINTS, color: "#facc15", key: "1" },
+      { id: "SA", name: "السعودية", flag: "🇸🇦", giftName: "Welcome Dallah", giftIcon: "🫖", points: EQUAL_GIFT_POINTS, color: "#4ade80", key: "2" },
+      { id: "AE", name: "الإمارات", flag: "🇦🇪", giftName: "Heart Me", giftIcon: "❤️", points: EQUAL_GIFT_POINTS, color: "#f87171", key: "3" },
+      { id: "IQ", name: "العراق", flag: "🇮🇶", giftName: "Rose", giftIcon: "🌹", points: EQUAL_GIFT_POINTS, color: "#38bdf8", key: "4" },
+      { id: "JO", name: "الأردن", flag: "🇯🇴", giftName: "Cake Slice", giftIcon: "🍰", points: EQUAL_GIFT_POINTS, color: "#e879f9", key: "5" },
+      { id: "DZ", name: "الجزائر", flag: "🇩🇿", giftName: "LIVE FEST 26", giftIcon: "🎵", points: EQUAL_GIFT_POINTS, color: "#34d399", key: "6" },
+      { id: "MA", name: "المغرب", flag: "🇲🇦", giftName: "Wink wink", giftIcon: "😘", points: EQUAL_GIFT_POINTS, color: "#fb923c", key: "7" },
+      { id: "SY", name: "سوريا", flag: "🇸🇾", giftName: "TikTok", giftIcon: "🎶", points: EQUAL_GIFT_POINTS, color: "#a3e635", key: "8" }
     ];
 
     let horses = [];
@@ -185,10 +176,10 @@
             <span>${c.flag}</span>
             <span>${c.name}</span>
           </div>
-          <div class="btns-group">
-            <button class="gift-btn" onclick="triggerCountryGift(${idx}, false)">${c.giftIcon} +${BASE_GIFT_POINTS}</button>
-            <button class="mega-btn" onclick="triggerCountryGift(${idx}, true)">🔥 +${MEGA_GIFT_POINTS}</button>
-          </div>
+          <button class="gift-btn" onclick="triggerCountryGift(${idx})">
+            <span>${c.giftIcon}</span>
+            <span>+${EQUAL_GIFT_POINTS}</span>
+          </button>
         `;
         giftPanel.appendChild(card);
       });
@@ -228,26 +219,25 @@
       roundWinner = null;
     }
 
-    window.triggerCountryGift = function(index, isBigGift = false) {
+    window.triggerCountryGift = function(index) {
       if (roundEnded || !horses[index]) return;
       const horse = horses[index];
-      const gainedPoints = isBigGift ? MEGA_GIFT_POINTS : BASE_GIFT_POINTS;
 
-      horse.score += gainedPoints;
-      horse.boost = isBigGift ? Math.min(36, horse.boost + 24) : Math.min(20, horse.boost + 8);
+      horse.score += EQUAL_GIFT_POINTS;
+      horse.boost = Math.min(22, horse.boost + 10);
 
       floatingGifts.push({
         x: horse.x,
         y: horse.y - 16,
-        text: isBigGift ? `🔥 +${gainedPoints}` : `${horse.giftIcon} +${gainedPoints}`,
-        color: isBigGift ? "#fb923c" : "#fde047",
+        text: `${horse.giftIcon} +${EQUAL_GIFT_POINTS}`,
+        color: "#fde047",
         alpha: 1
       });
     };
 
     window.addEventListener("keydown", (e) => {
       const idx = countries.findIndex(c => c.key === e.key);
-      if (idx !== -1) triggerCountryGift(idx, e.shiftKey);
+      if (idx !== -1) triggerCountryGift(idx);
     });
 
     function formatTime(sec) {
@@ -296,19 +286,19 @@
 
         const hItem = horses[i];
         ctx.fillStyle = "rgba(0,0,0,0.35)";
-        ctx.fillRect(w - 135, y + laneHeight / 2 - 12, 127, 24);
+        ctx.fillRect(w - 148, y + laneHeight / 2 - 12, 140, 24);
 
         ctx.fillStyle = "#ffffff";
         ctx.font = "bold 11px sans-serif";
         ctx.textAlign = "right";
-        ctx.fillText(`${hItem.flag} ${hItem.name} (${hItem.score})`, w - 12, y + laneHeight / 2 + 4);
+        ctx.fillText(`${hItem.flag} ${hItem.name} | ${hItem.giftIcon} (${hItem.score})`, w - 12, y + laneHeight / 2 + 4);
       }
     }
 
     function updateAndDrawHorses(w, h) {
       const maxScore = Math.max(1, ...horses.map(item => item.score));
       const minX = 50;
-      const maxX = w - 165;
+      const maxX = w - 175;
 
       const sorted = [...horses].sort((a, b) => b.score - a.score);
       leaderDisplay.textContent = `المتصدر: ${sorted[0].flag} ${sorted[0].name} (${sorted[0].score})`;
@@ -316,8 +306,8 @@
       for (const horse of horses) {
         const progressRatio = horse.score / maxScore;
         const jitter = Math.sin(horse.phase * 0.7) * 5;
-        horse.targetX = minX + progressRatio * (maxX - minX) + horse.boost * 1.6 + jitter;
-        horse.targetX = Math.max(42, Math.min(w - 155, horse.targetX));
+        horse.targetX = minX + progressRatio * (maxX - minX) + horse.boost * 1.5 + jitter;
+        horse.targetX = Math.max(42, Math.min(w - 165, horse.targetX));
 
         horse.x += (horse.targetX - horse.x) * 0.08;
         horse.boost *= 0.94;
@@ -340,7 +330,7 @@
 
         ctx.save();
         ctx.shadowColor = horse.color;
-        ctx.shadowBlur = horse.boost > 10 ? 24 : 10;
+        ctx.shadowBlur = horse.boost > 8 ? 20 : 10;
         ctx.font = "24px sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
@@ -382,7 +372,7 @@
 
         ctx.fillStyle = "#ffffff";
         ctx.font = "13px sans-serif";
-        ctx.fillText(`إجمالي النقاط: ${roundWinner.score} | جولة 5 دقائق جديدة تبدأ الآن...`, w / 2, h / 2 + 20);
+        ctx.fillText(`الهدية: ${roundWinner.giftIcon} ${roundWinner.giftName} | النقاط: ${roundWinner.score}`, w / 2, h / 2 + 20);
       }
     }
 
