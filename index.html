@@ -172,13 +172,11 @@
       color: #fde047;
     }
 
-    .stage-sub {
-      color: #cbd5e1;
-      font-size: 10px;
-      font-weight: 700;
+    .stage-round-title {
+      color: #fde047;
+      font-size: 11px;
+      font-weight: 900;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     .admin-strip {
@@ -328,8 +326,8 @@
     </div>
 
     <div class="stage-strip">
-      <span class="stage-pill" id="stageBadge">المرحلة 1: الانطلاق</span>
-      <span class="stage-sub" id="stageHint">كل الدول شغالة • +1 نقطة</span>
+      <span class="stage-pill" id="stageBadge">مرحلة التسخين</span>
+      <span class="stage-round-title" id="stageRoundTitle">جولة #1</span>
     </div>
 
     <div class="admin-strip" id="adminStrip">
@@ -356,7 +354,7 @@
     const roundDisplay = document.getElementById("roundDisplay");
     const startRoundBtn = document.getElementById("startRoundBtn");
     const stageBadge = document.getElementById("stageBadge");
-    const stageHint = document.getElementById("stageHint");
+    const stageRoundTitle = document.getElementById("stageRoundTitle");
     const adminStrip = document.getElementById("adminStrip");
     const podiumBar = document.getElementById("podiumBar");
     const countryToast = document.getElementById("countryToast");
@@ -367,7 +365,7 @@
     const EQUAL_GIFT_POINTS = 1;
     const COMBO_WINDOW_MS = 4500;
     const SOUND_COOLDOWN_MS = 65;
-    const STORAGE_WINS_KEY = "arab_horse_race_wins_v20";
+    const STORAGE_WINS_KEY = "arab_horse_race_wins_v21";
 
     let timeLeft = ROUND_SECONDS;
     let roundStarted = false;
@@ -387,8 +385,7 @@
       if (timeLeft > 180) {
         return {
           num: 1,
-          label: "المرحلة 1: الانطلاق",
-          hint: "تسخين السباق • كل الدول شغالة",
+          label: "مرحلة التسخين",
           pillClass: "",
           speedMult: 1,
           boostMult: 1
@@ -397,8 +394,7 @@
       if (timeLeft > 30) {
         return {
           num: 2,
-          label: "المرحلة 2: الصراع والتلج ❄️",
-          hint: "اشتعال التنافس • الكل لسه في السباق",
+          label: "مرحلة التلج والسرعة ❄️",
           pillClass: "stage-2",
           speedMult: 1.18,
           boostMult: 1.15
@@ -406,8 +402,7 @@
       }
       return {
         num: 3,
-        label: "المرحلة 3: الحسم والنار 🔥",
-        hint: "آخر 30 ثانية • سرعة مضاعفة للجميع",
+        label: "مرحلة النار والحسم 🔥",
         pillClass: "stage-3",
         speedMult: 1.4,
         boostMult: 1.35
@@ -417,12 +412,12 @@
     function updateStageUI() {
       const st = getCurrentStage();
       stageBadge.textContent = st.label;
-      stageHint.textContent = st.hint;
+      stageRoundTitle.textContent = `جولة #${roundNumber}`;
       stageBadge.className = "stage-pill" + (st.pillClass ? " " + st.pillClass : "");
 
       if (roundStarted && !roundEnded && st.num !== lastStage && st.num > 1) {
         lastStage = st.num;
-        showCountryAnimation(`📣 بدأت ${st.label}!`, st.num === 3 ? "#fb923c" : "#7dd3fc");
+        showCountryAnimation(`📣 ${st.label}`, st.num === 3 ? "#fb923c" : "#7dd3fc");
       } else if (st.num === 1) {
         lastStage = 1;
       }
@@ -454,6 +449,7 @@
         return;
       }
       roundStarted = true;
+      getAudioContext();
       updateStartButtonUI();
     };
 
@@ -499,6 +495,39 @@
       soundBtn.textContent = soundEnabled ? "🔊" : "🔇";
       if (soundEnabled) getAudioContext();
     };
+
+    function playCountdownTick(secRemaining) {
+      if (!soundEnabled) return;
+      const ctxAudio = getAudioContext();
+      if (!ctxAudio || ctxAudio.state !== "running") return;
+
+      const now = ctxAudio.currentTime;
+      const isFinalOne = secRemaining === 1;
+      const freq = isFinalOne ? 987.77 : (secRemaining <= 3 ? 783.99 : 659.25);
+      const dur = isFinalOne ? 0.24 : 0.12;
+
+      const osc = ctxAudio.createOscillator();
+      const gain = ctxAudio.createGain();
+      osc.type = isFinalOne ? "triangle" : "sine";
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(isFinalOne ? 0.11 : 0.08, now + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+      osc.connect(gain);
+      gain.connect(ctxAudio.destination);
+
+      osc.onended = () => {
+        try {
+          osc.disconnect();
+          gain.disconnect();
+        } catch (e) {}
+      };
+
+      osc.start(now);
+      osc.stop(now + dur + 0.02);
+    }
 
     function playCountrySound(country, comboCount = 1) {
       if (!soundEnabled) return;
@@ -764,6 +793,10 @@
         timerDisplay.classList.add("urgent");
       } else {
         timerDisplay.classList.remove("urgent");
+      }
+
+      if (safeTime <= 10 && safeTime > 0) {
+        playCountdownTick(safeTime);
       }
 
       if (timeLeft <= 0) {
@@ -1039,16 +1072,16 @@
         ctx.textBaseline = "middle";
         ctx.fillText("اضغط ▶ ابدأ لبدء الجولة", w / 2, 16.5);
         ctx.restore();
-      } else if (timeLeft <= 30 && timeLeft > 0 && !roundEnded) {
+      } else if (timeLeft <= 10 && timeLeft > 0 && !roundEnded) {
         ctx.save();
         ctx.direction = "rtl";
-        ctx.fillStyle = "rgba(234, 88, 12, 0.92)";
-        ctx.fillRect(w / 2 - 76, 6, 152, 20);
-        ctx.fillStyle = "#fff";
+        ctx.fillStyle = "rgba(220, 38, 38, 0.94)";
+        ctx.fillRect(w / 2 - 84, 6, 168, 20);
+        ctx.fillStyle = "#fde047";
         ctx.font = "bold 10.5px sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText("🔥 مرحلة الحسم والنار!", w / 2, 16.5);
+        ctx.fillText(`⏱️ العد التنازلي: ${timeLeft} ثواني`, w / 2, 16.5);
         ctx.restore();
       }
 
