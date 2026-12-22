@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0a120e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-  <title>سباق الدول المباشر - Broadcast</title>
+  <title>سباق الدول المباشر - 8 دول</title>
   <style>
     * {
       box-sizing: border-box;
@@ -43,9 +43,8 @@
       gap: 6px;
       padding: 6px 8px;
       border-radius: 14px;
-      background: rgba(15, 25, 20, 0.88);
+      background: rgba(15, 25, 20, 0.9);
       border: 1px solid rgba(255, 255, 255, 0.09);
-      backdrop-filter: blur(8px);
       flex-shrink: 0;
     }
 
@@ -62,32 +61,15 @@
 
     .timer-pill.live {
       background: #991b1b;
-      border-color: rgba(248, 113, 113, 0.5);
+      border-color: rgba(248, 113, 113, 0.55);
       color: #fef2f2;
     }
 
-    .group-switch {
-      display: flex;
-      gap: 4px;
-      background: rgba(255, 255, 255, 0.05);
-      padding: 2px;
-      border-radius: 10px;
-    }
-
-    .group-btn {
-      border: none;
-      background: transparent;
-      color: #94a3b8;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 5px 9px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    .group-btn.active {
-      background: #e2e8f0;
-      color: #0b130f;
+    .title-pill {
+      font-size: 11.5px;
+      font-weight: 900;
+      color: #e2e8f0;
+      white-space: nowrap;
     }
 
     .actions {
@@ -145,8 +127,8 @@
     }
 
     .leader-card.top1 {
-      border-color: rgba(251, 191, 36, 0.45);
-      background: linear-gradient(135deg, rgba(120, 53, 15, 0.45), rgba(20, 34, 27, 0.9));
+      border-color: rgba(251, 191, 36, 0.5);
+      background: linear-gradient(135deg, rgba(120, 53, 15, 0.48), rgba(20, 34, 27, 0.92));
     }
 
     .stage-wrap {
@@ -155,7 +137,7 @@
       min-height: 280px;
       border-radius: 18px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
       background: #0e1c15;
     }
@@ -173,7 +155,7 @@
       left: 50%;
       transform: translateX(-50%) translateY(-10px);
       background: rgba(10, 18, 14, 0.92);
-      border: 1px solid rgba(250, 204, 21, 0.55);
+      border: 1px solid rgba(250, 204, 21, 0.6);
       color: #fde047;
       padding: 6px 14px;
       border-radius: 999px;
@@ -197,12 +179,12 @@
       left: 10px;
       z-index: 5;
       display: none;
-      background: rgba(10, 18, 14, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(10, 18, 14, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       color: #e2e8f0;
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 800;
-      padding: 5px 9px;
+      padding: 5px 10px;
       border-radius: 999px;
       cursor: pointer;
     }
@@ -216,12 +198,7 @@
   <div class="app-shell">
     <div class="top-bar" id="topBar">
       <div class="timer-pill" id="timerPill">05:00</div>
-
-      <div class="group-switch">
-        <button class="group-btn active" id="grpA" onclick="switchGroup('A')">مجموعة 1</button>
-        <button class="group-btn" id="grpB" onclick="switchGroup('B')">مجموعة 2</button>
-      </div>
-
+      <div class="title-pill">🐎 سباق النخبة (8 دول)</div>
       <div class="actions">
         <button class="btn primary" id="startBtn" onclick="toggleStart()">▶ ابدأ</button>
         <button class="btn" id="eventBtn" onclick="triggerRandomEvent()">⚡ حدث</button>
@@ -254,23 +231,17 @@
     const eventBanner = document.getElementById("eventBanner");
 
     const ROUND_SECONDS = 5 * 60;
-    const STORAGE_KEY = "arab_race_modern_v1";
+    const STORAGE_KEY = "arab_race_elite8_v1";
 
     const rawCountries = [
-      { id: "EG", name: "مصر", flag: "🇪🇬", gift: "Love Egypt", file: "I love egypt.jpg", color: "#ef4444", group: "A" },
-      { id: "SA", name: "السعودية", flag: "🇸🇦", gift: "Love KSA", file: "Love ksa.jpg", color: "#22c55e", group: "A" },
-      { id: "KW", name: "الكويت", flag: "🇰🇼", gift: "Rose", file: "Rose.jpg", color: "#f43f5e", group: "A" },
-      { id: "AE", name: "الإمارات", flag: "🇦🇪", gift: "Love UAE", file: "I love UAE.jpg", color: "#fb7185", group: "A" },
-      { id: "IQ", name: "العراق", flag: "🇮🇶", gift: "Heart", file: "Heart.jpg", color: "#38bdf8", group: "A" },
-      { id: "YE", name: "اليمن", flag: "🇾🇪", gift: "Enjoy Music", file: "Enjoy music .jpg", color: "#60a5fa", group: "A" },
-      { id: "QA", name: "قطر", flag: "🇶🇦", gift: "Ice Cream", file: "Ice cream .jpg", color: "#e879f9", group: "A" },
-      { id: "JO", name: "الأردن", flag: "🇯🇴", gift: "Heart Me", file: "Heart me.jpg", color: "#fb923c", group: "B" },
-      { id: "BH", name: "البحرين", flag: "🇧🇭", gift: "TikTok", file: "Tiktok.jpg", color: "#facc15", group: "B" },
-      { id: "OM", name: "عُمان", flag: "🇴🇲", gift: "Love You", file: "I love you so much .jpg", color: "#f59e0b", group: "B" },
-      { id: "DZ", name: "الجزائر", flag: "🇩🇿", gift: "GG", file: "GG.jpg", color: "#34d399", group: "B" },
-      { id: "MA", name: "المغرب", flag: "🇲🇦", gift: "Pop", file: "Pop.jpg", color: "#c084fc", group: "B" },
-      { id: "TN", name: "تونس", flag: "🇹🇳", gift: "Awesome", file: "You're awesome.jpg", color: "#f87171", group: "B" },
-      { id: "LY", name: "ليبيا", flag: "🇱🇾", gift: "Wink", file: "Wink Wink.jpg", color: "#f472b6", group: "B" }
+      { id: "EG", name: "مصر", flag: "🇪🇬", gift: "Love Egypt", file: "I love egypt.jpg", color: "#ef4444", coat: "#3b2314", mane: "#120a05" },
+      { id: "SA", name: "السعودية", flag: "🇸🇦", gift: "Love KSA", file: "Love ksa.jpg", color: "#22c55e", coat: "#1e3a29", mane: "#052e16" },
+      { id: "AE", name: "الإمارات", flag: "🇦🇪", gift: "Love UAE", file: "I love UAE.jpg", color: "#fb7185", coat: "#e2e8f0", mane: "#475569" },
+      { id: "QA", name: "قطر", flag: "🇶🇦", gift: "Ice Cream", file: "Ice cream .jpg", color: "#e879f9", coat: "#6b1d36", mane: "#240711" },
+      { id: "KW", name: "الكويت", flag: "🇰🇼", gift: "Rose", file: "Rose.jpg", color: "#34d399", coat: "#1e293b", mane: "#020617" },
+      { id: "OM", name: "عُمان", flag: "🇴🇲", gift: "Love You", file: "I love you so much .jpg", color: "#f59e0b", coat: "#7c3f1d", mane: "#2b1307" },
+      { id: "IQ", name: "العراق", flag: "🇮🇶", gift: "Heart", file: "Heart.jpg", color: "#60a5fa", coat: "#2c3545", mane: "#0f172a" },
+      { id: "LY", name: "ليبيا", flag: "🇱🇾", gift: "Wink", file: "Wink Wink.jpg", color: "#38bdf8", coat: "#334155", mane: "#0f172a" }
     ];
 
     function loadWins() {
@@ -297,14 +268,13 @@
       ...c,
       score: 0,
       wins: savedWins[c.id] || 0,
-      x: 130,
-      targetX: 130,
+      x: 132,
       boost: 0,
       pulse: 0,
-      phase: Math.random() * Math.PI * 2
+      stride: Math.random() * Math.PI * 2,
+      dust: []
     }));
 
-    let activeGroup = "A";
     let isRunning = false;
     let isClean = false;
     let timeLeft = ROUND_SECONDS;
@@ -321,13 +291,6 @@
       clearTimeout(bannerTimer);
       bannerTimer = setTimeout(() => eventBanner.classList.remove("show"), 2400);
     }
-
-    window.switchGroup = function(grp) {
-      activeGroup = grp;
-      document.getElementById("grpA").classList.toggle("active", grp === "A");
-      document.getElementById("grpB").classList.toggle("active", grp === "B");
-      showBanner(grp === "A" ? "مجموعة 1 — 7 دول" : "مجموعة 2 — 7 دول");
-    };
 
     window.toggleStart = function() {
       isRunning = !isRunning;
@@ -346,25 +309,23 @@
 
     window.triggerRandomEvent = function() {
       const events = [
-        { label: "⚡ مضاعف x2 لمدة 15 ثانية!", mult: 2 },
-        { label: "🔥 اندفاع جماعي للأواخر!", mult: 1 },
-        { label: "❄️ تهدئة المضمار لثوانٍ", mult: 1 }
+        { label: "⚡ مضاعف x2 لمدة 15 ثانية!", type: "mult" },
+        { label: "🔥 اندفاع جماعي للأواخر!", type: "boostLast" },
+        { label: "✨ أنوار التوربو على المتصدر!", type: "glowTop" }
       ];
       const pick = events[Math.floor(Math.random() * events.length)];
-      if (pick.mult > 1) {
-        multiplier = pick.mult;
+      if (pick.type === "mult") {
+        multiplier = 2;
         multiplierUntil = Date.now() + 15000;
+      } else if (pick.type === "boostLast") {
+        const lastTwo = [...countries].sort((a, b) => a.score - b.score).slice(0, 2);
+        lastTwo.forEach(c => { c.boost += 30; c.pulse = 1.4; });
       } else {
-        const list = getVisibleCountries();
-        const lastTwo = [...list].sort((a, b) => a.score - b.score).slice(0, 2);
-        lastTwo.forEach(c => { c.boost += 26; c.pulse = 1.2; });
+        const top = [...countries].sort((a, b) => b.score - a.score)[0];
+        if (top) { top.boost += 22; top.pulse = 1.8; }
       }
       showBanner(pick.label);
     };
-
-    function getVisibleCountries() {
-      return countries.filter(c => c.group === activeGroup);
-    }
 
     function resizeCanvas() {
       const rect = canvas.getBoundingClientRect();
@@ -383,12 +344,23 @@
       const activeMult = Date.now() < multiplierUntil ? multiplier : 1;
       const gained = pts * activeMult;
       country.score += gained;
-      country.boost = Math.min(34, country.boost + (pts >= 50 ? 28 : 12));
-      country.pulse = pts >= 50 ? 1.5 : 1;
+      country.boost = Math.min(36, country.boost + (pts >= 50 ? 30 : 13));
+      country.pulse = pts >= 50 ? 1.8 : 1.15;
+
+      for (let k = 0; k < (pts >= 50 ? 10 : 4); k++) {
+        country.dust.push({
+          x: country.x - 16,
+          y: country.y + 10 + (Math.random() - 0.5) * 8,
+          vx: -1.8 - Math.random() * 2.2,
+          vy: -0.4 - Math.random() * 1.2,
+          r: 2.5 + Math.random() * 3,
+          alpha: 0.85
+        });
+      }
 
       floatingTexts.push({
         x: country.x,
-        y: country.y - 16,
+        y: country.y - 20,
         text: pts >= 50 ? `💣 +${gained}` : `+${gained}`,
         alpha: 1,
         color: pts >= 50 ? "#fb923c" : "#fde047"
@@ -406,10 +378,9 @@
         return;
       }
 
-      const list = getVisibleCountries();
-      const laneH = rect.height / list.length;
+      const laneH = rect.height / countries.length;
       const idx = Math.floor(py / laneH);
-      if (list[idx]) triggerGift(list[idx], 1);
+      if (countries[idx]) triggerGift(countries[idx], 1);
     });
 
     setInterval(() => {
@@ -439,45 +410,165 @@
         });
     }
 
-    function draw() {
+    function drawRealisticHorse(c, cy, rank, timeNow, laneH) {
+      const scale = Math.max(0.76, Math.min(1, laneH / 64));
+      const isTurbo = c.boost > 6 || c.pulse > 0.25;
+      const legSwing = Math.sin(c.stride) * (isTurbo ? 11 : 7);
+      const bodyBob = Math.abs(Math.cos(c.stride)) * (isTurbo ? -4 : -2);
+      const hx = c.x;
+      const hy = cy + bodyBob;
+
+      for (let i = c.dust.length - 1; i >= 0; i--) {
+        const d = c.dust[i];
+        d.x += d.vx;
+        d.y += d.vy;
+        d.alpha -= 0.035;
+        if (d.alpha <= 0) { c.dust.splice(i, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = d.alpha;
+        ctx.fillStyle = isTurbo ? c.color : "#cbd5e1";
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      const glowPulse = 0.28 + 0.14 * Math.sin(timeNow * 0.008 + c.stride);
+      const grad = ctx.createRadialGradient(hx, cy + 6, 4, hx, cy + 6, rank === 1 ? 38 : 28);
+      grad.addColorStop(0, rank === 1 ? `rgba(250, 204, 21, ${glowPulse + 0.25})` : `${c.color}66`);
+      grad.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.ellipse(hx, cy + 8, rank === 1 ? 38 : 28, 12 * scale, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (isTurbo || rank === 1) {
+        ctx.strokeStyle = rank === 1 ? "#fde047" : c.color;
+        ctx.lineWidth = 2;
+        ctx.globalAlpha = 0.65;
+        for (let l = -1; l <= 1; l++) {
+          ctx.beginPath();
+          ctx.moveTo(hx - 22 * scale, hy + l * 6 * scale);
+          ctx.lineTo(hx - (40 + c.boost * 0.5) * scale, hy + l * 6 * scale);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      ctx.save();
+      ctx.translate(hx, hy);
+      ctx.scale(scale, scale);
+      ctx.shadowColor = rank === 1 ? "#facc15" : c.color;
+      ctx.shadowBlur = rank === 1 ? 15 : 8;
+
+      ctx.strokeStyle = c.mane;
+      ctx.lineWidth = 4.2;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(-18, -2);
+      ctx.quadraticCurveTo(-30, -8 + legSwing * 0.5, -34, 4 - legSwing * 0.4);
+      ctx.stroke();
+
+      const drawLeg = (ox, oy, angleDeg) => {
+        ctx.save();
+        ctx.translate(ox, oy);
+        ctx.rotate((angleDeg * Math.PI) / 180);
+        ctx.strokeStyle = c.coat;
+        ctx.lineWidth = 4.4;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(0, 14);
+        ctx.stroke();
+        ctx.fillStyle = "#0f172a";
+        ctx.fillRect(-2.5, 13, 5, 3.5);
+        ctx.restore();
+      };
+      drawLeg(-13, 6, -24 + legSwing * 2.2);
+      drawLeg(-8, 6, 18 - legSwing * 1.8);
+      drawLeg(11, 5, 28 - legSwing * 2.3);
+      drawLeg(15, 5, -16 + legSwing * 2.0);
+
+      ctx.fillStyle = c.coat;
+      ctx.beginPath();
+      ctx.ellipse(0, 1, 20, 9.5, -0.06, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = c.color;
+      ctx.beginPath();
+      ctx.roundRect(-7, -7, 14, 6, 3);
+      ctx.fill();
+
+      ctx.fillStyle = c.coat;
+      ctx.beginPath();
+      ctx.moveTo(11, -3);
+      ctx.lineTo(22, -16);
+      ctx.lineTo(31, -11);
+      ctx.lineTo(27, -4);
+      ctx.lineTo(18, 4);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.strokeStyle = c.mane;
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.moveTo(12, -6);
+      ctx.lineTo(21, -17);
+      ctx.stroke();
+
+      ctx.fillStyle = "#fde047";
+      ctx.beginPath();
+      ctx.arc(24, -12, 1.8, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (rank === 1) {
+        ctx.font = "12px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("👑", 2, -18);
+      }
+
+      ctx.restore();
+    }
+
+    function draw(timeNow = 0) {
       const w = canvas.getBoundingClientRect().width;
       const h = canvas.getBoundingClientRect().height;
       if (!w || !h) return requestAnimationFrame(draw);
 
       if (Date.now() >= multiplierUntil) multiplier = 1;
-      if (isRunning) trackScroll = (trackScroll + 2.4) % 48;
+      if (isRunning) trackScroll = (trackScroll + 3.2) % 56;
 
       ctx.clearRect(0, 0, w, h);
       hitboxes = [];
 
-      const list = getVisibleCountries();
-      const laneH = h / list.length;
-      const maxScore = Math.max(1, ...list.map(c => c.score));
-      const rankedIds = [...list].sort((a, b) => b.score - a.score).map(c => c.id);
+      const laneH = h / countries.length;
+      const maxScore = Math.max(1, ...countries.map(c => c.score));
+      const rankedIds = [...countries].sort((a, b) => b.score - a.score).map(c => c.id);
 
-      list.forEach((c, i) => {
+      countries.forEach((c, i) => {
         const y = i * laneH;
         const cy = y + laneH / 2;
         const rank = c.score > 0 ? rankedIds.indexOf(c.id) + 1 : 0;
 
-        // حارة هادئة ومريحة للعين
         ctx.fillStyle = i % 2 === 0 ? "#12241b" : "#0e1c15";
         ctx.fillRect(0, y, w, laneH);
 
+        ctx.fillStyle = "rgba(255,255,255,0.03)";
+        for (let gx = -trackScroll; gx < w; gx += 56) {
+          ctx.fillRect(gx, y + laneH - 4, 22, 2);
+        }
+
         if (rank === 1) {
-          ctx.fillStyle = "rgba(250, 204, 21, 0.08)";
+          ctx.fillStyle = "rgba(250, 204, 21, 0.07)";
           ctx.fillRect(0, y, w, laneH);
         }
 
-        // خطوط مضمار خفيفة جداً
-        ctx.strokeStyle = "rgba(255,255,255,0.06)";
+        ctx.strokeStyle = "rgba(255,255,255,0.07)";
         ctx.beginPath();
         ctx.moveTo(0, y + laneH);
         ctx.lineTo(w, y + laneH);
         ctx.stroke();
 
-        // كارت الهدية الكبير + X50
-        const boxSize = Math.min(44, laneH - 14);
+        const boxSize = Math.min(42, laneH - 12);
         const cardX = 10;
         const cardY = cy - boxSize / 2;
 
@@ -497,43 +588,38 @@
         }
 
         const x50W = 38;
-        const x50H = 26;
+        const x50H = Math.min(26, laneH - 18);
         const x50X = cardX + boxSize + 6;
         const x50Y = cy - x50H / 2;
-        ctx.fillStyle = "rgba(220, 38, 38, 0.9)";
+        ctx.fillStyle = "rgba(220, 38, 38, 0.92)";
         ctx.beginPath();
         ctx.roundRect(x50X, x50Y, x50W, x50H, 8);
         ctx.fill();
         ctx.fillStyle = "#fef08a";
-        ctx.font = "900 11px system-ui, sans-serif";
+        ctx.font = "900 10.5px system-ui, sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText("X50", x50X + x50W / 2, cy + 0.5);
         hitboxes.push({ x: x50X, y: x50Y, w: x50W, h: x50H, country: c });
 
-        // حركة الحصان السموز
-        const minX = 116;
-        const maxX = Math.max(minX + 40, w - 156);
+        const minX = 134;
+        const maxX = Math.max(minX + 40, w - 164);
         const target = minX + (c.score / maxScore) * (maxX - minX) + c.boost;
-        c.x += (target - c.x) * 0.08;
+        c.x += (target - c.x) * 0.085;
         c.boost *= 0.93;
-        c.phase += 0.14;
-        c.y = cy + Math.sin(c.phase) * 2.2;
+        c.pulse = Math.max(0, c.pulse - 0.05);
+        c.stride += isRunning ? (0.28 + c.boost * 0.015) : 0.09;
 
-        ctx.font = `${Math.min(30, laneH * 0.52)}px sans-serif`;
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText("🐎", c.x, c.y);
+        drawRealisticHorse(c, cy, rank, timeNow, laneH);
 
-        // اسم الدولة الكبير الواضح + النقاط
-        const badgeW = 132;
-        const badgeH = Math.min(34, laneH - 16);
+        const badgeW = 134;
+        const badgeH = Math.min(34, laneH - 14);
         const badgeX = w - badgeW - 10;
         const badgeY = cy - badgeH / 2;
 
-        ctx.fillStyle = rank === 1 ? "rgba(180, 83, 9, 0.55)" : "rgba(15, 23, 42, 0.72)";
-        ctx.strokeStyle = rank === 1 ? "#fbbf24" : "rgba(255,255,255,0.14)";
-        ctx.lineWidth = 1.2;
+        ctx.fillStyle = rank === 1 ? "rgba(180, 83, 9, 0.55)" : "rgba(15, 23, 42, 0.76)";
+        ctx.strokeStyle = rank === 1 ? "#fbbf24" : "rgba(255,255,255,0.16)";
+        ctx.lineWidth = 1.3;
         ctx.beginPath();
         ctx.roundRect(badgeX, badgeY, badgeW, badgeH, 10);
         ctx.fill();
@@ -542,15 +628,14 @@
         ctx.fillStyle = "#f8fafc";
         ctx.font = "900 13px system-ui, sans-serif";
         ctx.textAlign = "right";
-        ctx.fillText(`${c.flag} ${c.name}`, badgeX + badgeW - 9, cy);
+        ctx.fillText(`${c.flag} ${c.name}`, badgeX + badgeW - 10, cy);
 
         ctx.fillStyle = "#fde047";
         ctx.font = "900 13px system-ui, sans-serif";
         ctx.textAlign = "left";
-        ctx.fillText(`${c.score}`, badgeX + 9, cy);
+        ctx.fillText(`${c.score}`, badgeX + 10, cy);
       });
 
-      // أرقام الهدايا الطايرة
       for (let i = floatingTexts.length - 1; i >= 0; i--) {
         const ft = floatingTexts[i];
         ft.y -= 1.1;
@@ -559,7 +644,7 @@
         ctx.save();
         ctx.globalAlpha = ft.alpha;
         ctx.fillStyle = ft.color;
-        ctx.font = "900 14px system-ui, sans-serif";
+        ctx.font = "900 13px system-ui, sans-serif";
         ctx.textAlign = "center";
         ctx.fillText(ft.text, ft.x, ft.y);
         ctx.restore();
@@ -571,7 +656,7 @@
 
     window.addEventListener("resize", resizeCanvas);
     resizeCanvas();
-    draw();
+    requestAnimationFrame(draw);
   </script>
 </body>
 </html>
