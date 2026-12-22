@@ -335,7 +335,7 @@
     const BOMB_GIFT_POINTS = 50;
     const COMBO_WINDOW_MS = 4500;
     const SOUND_COOLDOWN_MS = 65;
-    const STORAGE_WINS_KEY = "arab_horse_race_wins_v26";
+    const STORAGE_WINS_KEY = "arab_horse_race_wins_v27";
 
     let timeLeft = ROUND_SECONDS;
     let roundStarted = false;
@@ -611,7 +611,7 @@
       if (uploadedImg && uploadedImg.complete && uploadedImg.naturalWidth > 0) {
         ctx.save();
         ctx.beginPath();
-        ctx.roundRect(cx - boxSize / 2, cy - boxSize / 2, boxSize, boxSize, 4);
+        ctx.roundRect(cx - boxSize / 2, cy - boxSize / 2, boxSize, boxSize, 5);
         ctx.clip();
         ctx.drawImage(uploadedImg, cx - boxSize / 2, cy - boxSize / 2, boxSize, boxSize);
         ctx.restore();
@@ -676,8 +676,8 @@
         lastGiftTime: 0,
         baseY: idx * laneHeight + laneHeight / 2,
         y: idx * laneHeight + laneHeight / 2,
-        x: 118,
-        targetX: 118,
+        x: 108,
+        targetX: 108,
         phase: Math.random() * Math.PI * 2,
         trail: []
       }));
@@ -898,8 +898,9 @@
         ctx.lineTo(w, y);
         ctx.stroke();
 
-        const padW = hItem.showFlag ? 86 : 78;
-        const padH = Math.min(23, Math.max(16.5, laneHeight - 4));
+        const padH = Math.min(30, Math.max(21, laneHeight - 3));
+        const imgBox = Math.max(18, Math.min(26, padH - 3));
+        const padW = hItem.showFlag ? imgBox + 24 : imgBox + 8;
         const padX = 4;
         const padY = y + (laneHeight - padH) / 2;
         const scale = 1 + (hItem.pulse || 0) * 0.1;
@@ -908,38 +909,28 @@
         ctx.translate(padX + padW / 2, padY + padH / 2);
         ctx.scale(scale, scale);
 
-        ctx.fillStyle = "rgba(255, 255, 255, 0.97)";
+        ctx.fillStyle = "rgba(255, 255, 255, 0.98)";
         ctx.strokeStyle = hItem.color;
-        ctx.lineWidth = (hItem.pulse || 0) > 0.1 ? 2.2 : 1.4;
+        ctx.lineWidth = (hItem.pulse || 0) > 0.1 ? 2.4 : 1.6;
         ctx.beginPath();
-        ctx.roundRect(-padW / 2, -padH / 2, padW, padH, 6);
+        ctx.roundRect(-padW / 2, -padH / 2, padW, padH, 7);
         ctx.fill();
         ctx.stroke();
 
-        const imgBox = Math.max(14.5, Math.min(19, padH - 2));
         ctx.direction = "ltr";
         if (hItem.showFlag) {
-          drawGiftBadgeArtwork(hItem, -padW / 2 + 10, 0, imgBox);
-          ctx.font = `${Math.max(10, Math.floor(padH * 0.44))}px sans-serif`;
+          drawGiftBadgeArtwork(hItem, -padW / 2 + imgBox / 2 + 4, 0, imgBox);
+          ctx.font = `${Math.max(12, Math.floor(padH * 0.5))}px sans-serif`;
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
-          ctx.fillText(hItem.flag, -padW / 2 + 23.5, 0.5);
-
-          ctx.fillStyle = "#0f172a";
-          ctx.font = "900 7.6px system-ui, sans-serif";
-          ctx.textAlign = "left";
-          ctx.fillText(hItem.shortLabel, -padW / 2 + 32, 0.5);
+          ctx.fillText(hItem.flag, padW / 2 - 10, 0.5);
         } else {
-          drawGiftBadgeArtwork(hItem, -padW / 2 + 11, 0, imgBox);
-          ctx.fillStyle = "#0f172a";
-          ctx.font = "900 7.6px system-ui, sans-serif";
-          ctx.textAlign = "left";
-          ctx.fillText(hItem.shortLabel, -padW / 2 + 22, 0.5);
+          drawGiftBadgeArtwork(hItem, 0, 0, imgBox);
         }
         ctx.restore();
 
-        const x50W = 27;
-        const x50H = Math.min(18, Math.max(14, laneHeight - 5));
+        const x50W = 28;
+        const x50H = Math.min(20, Math.max(15, laneHeight - 5));
         const x50X = padX + padW + 3;
         const x50Y = y + (laneHeight - x50H) / 2;
 
@@ -971,8 +962,8 @@
         const waveAmp = rank === 1 ? 4.2 : (rank === 3 ? 3.4 : 2.4);
         const waveX = Math.sin(animClock + i * 0.65) * waveAmp;
         const waveY = Math.cos(animClock * 1.25 + i * 0.5) * 1.1;
-        const badgeW = 124;
-        const badgeH = Math.min(18.5, Math.max(15, laneHeight - 4));
+        const badgeW = 122;
+        const badgeH = Math.min(19, Math.max(15, laneHeight - 4));
         const badgeX = w - badgeW - 5 + waveX;
         const badgeY = y + laneHeight / 2 - badgeH / 2 + waveY;
 
@@ -1030,8 +1021,8 @@
       const laneHeight = h / countries.length;
       const now = Date.now();
       const maxScore = Math.max(1, ...horses.map(item => item.score));
-      const minX = 122;
-      const maxX = Math.max(minX + 34, w - 144);
+      const minX = 116;
+      const maxX = Math.max(minX + 34, w - 142);
 
       const sorted = [...horses].sort((a, b) => b.score - a.score);
       const rankIcons = ["🔥", "⚡", "❄️"];
@@ -1055,7 +1046,7 @@
         const progressRatio = horse.score / maxScore;
         const jitter = Math.sin(horse.phase * 0.7) * 2.6;
         horse.targetX = minX + progressRatio * (maxX - minX) + horse.boost * 1.2 + jitter;
-        horse.targetX = Math.max(120, Math.min(w - 140, horse.targetX));
+        horse.targetX = Math.max(114, Math.min(w - 138, horse.targetX));
 
         horse.x += (horse.targetX - horse.x) * (0.08 * stage.speedMult);
         horse.boost *= 0.94;
