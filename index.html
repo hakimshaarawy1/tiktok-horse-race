@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#0b1a10" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <title>سباق الدول المباشر - لايف</title>
   <style>
     * {
@@ -34,7 +34,7 @@
       max-width: 100%;
       height: 100dvh;
       margin: 0 auto;
-      padding: 0;
+      padding: calc(env(safe-area-inset-top) + 4px) 4px 4px;
       background: radial-gradient(circle at top, #15331d 0%, #09130c 75%);
       display: flex;
       flex-direction: column;
@@ -338,7 +338,7 @@
     const BOMB_GIFT_POINTS = 50;
     const COMBO_WINDOW_MS = 4500;
     const SOUND_COOLDOWN_MS = 65;
-    const STORAGE_WINS_KEY = "arab_horse_race_wins_v28";
+    const STORAGE_WINS_KEY = "arab_horse_race_wins_v29";
 
     let timeLeft = ROUND_SECONDS;
     let roundStarted = false;
@@ -362,29 +362,70 @@
       return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
     }
 
+    function updateFullscreenButtonUI() {
+      const btn = document.getElementById("fullscreenBtn");
+      if (!btn) return;
+      const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+
+      if (isStandaloneMode()) {
+        btn.textContent = "✓";
+        btn.title = "وضع التطبيق مفعّل";
+        return;
+      }
+
+      btn.textContent = isFs ? "✕" : "⛶";
+      btn.title = isFs ? "خروج من ملء الشاشة" : "ملء الشاشة";
+    }
+
     window.goFullscreen = function() {
+      const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+
+      if (isFs) {
+        if (document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        } else if (document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
+        }
+        return;
+      }
+
       const el = document.documentElement;
       if (el.requestFullscreen) {
-        el.requestFullscreen().then(() => {
-          setTimeout(resizeCanvas, 80);
-        }).catch(() => {
-          if (isIOS() && !isStandaloneMode()) {
-            showCountryAnimation("على الآيفون: Share ← Add to Home Screen لملء الشاشة", "#fde047");
-          }
-        });
+        el.requestFullscreen()
+          .then(() => setTimeout(resizeCanvas, 80))
+          .catch(() => {
+            showCountryAnimation(
+              isIOS()
+                ? "على الآيفون: Share ← Add to Home Screen"
+                : "المتصفح رفض ملء الشاشة حالياً",
+              "#fde047"
+            );
+          });
       } else if (el.webkitRequestFullscreen) {
         try {
           el.webkitRequestFullscreen();
           setTimeout(resizeCanvas, 80);
         } catch (e) {
-          if (isIOS() && !isStandaloneMode()) {
-            showCountryAnimation("على الآيفون: Share ← Add to Home Screen لملء الشاشة", "#fde047");
-          }
+          showCountryAnimation("على الآيفون: Share ← Add to Home Screen", "#fde047");
         }
-      } else if (isIOS() && !isStandaloneMode()) {
-        showCountryAnimation("على الآيفون: Share ← Add to Home Screen لملء الشاشة", "#fde047");
+      } else {
+        showCountryAnimation(
+          isIOS()
+            ? "على الآيفون: Share ← Add to Home Screen"
+            : "ملء الشاشة غير مدعوم هنا",
+          "#fde047"
+        );
       }
     };
+
+    document.addEventListener("fullscreenchange", () => {
+      updateFullscreenButtonUI();
+      setTimeout(resizeCanvas, 80);
+    });
+    document.addEventListener("webkitfullscreenchange", () => {
+      updateFullscreenButtonUI();
+      setTimeout(resizeCanvas, 80);
+    });
 
     function getCurrentStage() {
       if (timeLeft > 180) {
@@ -1253,6 +1294,7 @@
     window.addEventListener("resize", resizeCanvas);
 
     initRound(false);
+    updateFullscreenButtonUI();
     resizeCanvas();
     loop();
   </script>
