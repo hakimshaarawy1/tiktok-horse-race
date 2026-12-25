@@ -29,15 +29,14 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
-    /* Safe Zone لتيك توك لايف: فراغ فوق للهيدر وفراغ تحت للشات */
     .app-shell {
       width: 100%;
       height: 100dvh;
-      padding: calc(env(safe-area-inset-top) + 64px) 8px 175px;
+      padding: calc(env(safe-area-inset-top) + 64px) 8px 125px;
       background: radial-gradient(circle at 50% 25%, #193828 0%, #09120d 72%);
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
       touch-action: none;
     }
 
@@ -162,7 +161,7 @@
     .stage-wrap {
       position: relative;
       flex: 1;
-      min-height: 220px;
+      min-height: 240px;
       border-radius: 14px;
       overflow: hidden;
       border: 1.5px solid rgba(250, 204, 21, 0.28);
@@ -264,7 +263,7 @@
     const eventBanner = document.getElementById("eventBanner");
 
     const ROUND_SECONDS = 5 * 60;
-    const STORAGE_KEY = "arab_race_8_v3";
+    const STORAGE_KEY = "arab_race_12_v1";
 
     const rawCountries = [
       { id: "EG", name: "مصر", flag: "🇪🇬", gift: "Love Egypt", file: "I love egypt.jpg", color: "#ef4444" },
@@ -274,7 +273,11 @@
       { id: "KW", name: "الكويت", flag: "🇰🇼", gift: "Rose", file: "Rose.jpg", color: "#34d399" },
       { id: "OM", name: "عُمان", flag: "🇴🇲", gift: "Love You", file: "I love you so much .jpg", color: "#f59e0b" },
       { id: "IQ", name: "العراق", flag: "🇮🇶", gift: "Heart", file: "Heart.jpg", color: "#60a5fa" },
-      { id: "LY", name: "ليبيا", flag: "🇱🇾", gift: "Wink", file: "Wink Wink.jpg", color: "#38bdf8" }
+      { id: "LY", name: "ليبيا", flag: "🇱🇾", gift: "Wink", file: "Wink Wink.jpg", color: "#38bdf8" },
+      { id: "BH", name: "البحرين", flag: "🇧🇭", gift: "TikTok", file: "Tiktok.jpg", color: "#facc15" },
+      { id: "JO", name: "الأردن", flag: "🇯🇴", gift: "Heart Me", file: "Heart me.jpg", color: "#fb923c" },
+      { id: "DZ", name: "الجزائر", flag: "🇩🇿", gift: "GG", file: "GG.jpg", color: "#10b981" },
+      { id: "MA", name: "المغرب", flag: "🇲🇦", gift: "Pop", file: "Pop.jpg", color: "#c084fc" }
     ];
 
     function loadWins() {
@@ -301,7 +304,7 @@
       ...c,
       score: 0,
       wins: savedWins[c.id] || 0,
-      x: 118,
+      x: 112,
       y: 0,
       boost: 0,
       pulse: 0,
@@ -352,7 +355,7 @@
 
       countries.forEach(c => {
         c.score = 0;
-        c.x = 118;
+        c.x = 112;
         c.boost = 0;
         c.pulse = 0;
       });
@@ -411,7 +414,7 @@
 
       floatingTexts.push({
         x: country.x,
-        y: country.y - 16,
+        y: country.y - 14,
         text: pts >= 50 ? `💣 +${gained}` : `+${gained}`,
         alpha: 1,
         color: pts >= 50 ? "#fb923c" : "#fde047"
@@ -480,12 +483,12 @@
 
     function drawHorseWithLights(c, cy, rank, timeNow, laneH) {
       const w = canvas.getBoundingClientRect().width || 360;
-      const hx = Math.max(108, Math.min(w - 134, c.x));
-      const hy = cy + Math.sin(c.phase) * 1.8;
+      const hx = Math.max(106, Math.min(w - 130, c.x));
+      const hy = cy + Math.sin(c.phase) * 1.5;
       c.y = hy;
 
       if (rank === 1 || c.pulse > 0.2) {
-        const pulseR = 16 + Math.sin(timeNow * 0.012) * 3;
+        const pulseR = 14 + Math.sin(timeNow * 0.012) * 2.5;
         const grad = ctx.createRadialGradient(hx, hy, 2, hx, hy, pulseR);
         grad.addColorStop(0, rank === 1 ? "rgba(250, 204, 21, 0.45)" : `${c.color}77`);
         grad.addColorStop(1, "rgba(0,0,0,0)");
@@ -498,7 +501,7 @@
       }
 
       const scale = 1 + c.pulse * 0.12;
-      const fontSize = Math.max(19, Math.min(27, Math.floor(laneH * 0.62)));
+      const fontSize = Math.max(17, Math.min(24, Math.floor(laneH * 0.66)));
 
       ctx.save();
       ctx.globalAlpha = 1;
@@ -511,11 +514,11 @@
       ctx.textBaseline = "middle";
       ctx.fillText("🐎", 0, 0);
 
-      ctx.font = "11px sans-serif";
-      ctx.fillText(c.flag, -13, -6);
+      ctx.font = "10px sans-serif";
+      ctx.fillText(c.flag, -12, -5.5);
 
       if (rank === 1) {
-        ctx.font = "11px sans-serif";
+        ctx.font = "10px sans-serif";
         ctx.fillText("👑", 0, -fontSize * 0.56);
       }
 
@@ -537,13 +540,12 @@
       const maxScore = Math.max(1, ...countries.map(c => c.score));
       const rankedIds = [...countries].sort((a, b) => b.score - a.score).map(c => c.id);
 
-      // خط النهاية/السباق اليمين
       ctx.save();
       ctx.strokeStyle = "rgba(250, 204, 21, 0.25)";
       ctx.setLineDash([4, 4]);
       ctx.beginPath();
-      ctx.moveTo(w - 128, 0);
-      ctx.lineTo(w - 128, h);
+      ctx.moveTo(w - 124, 0);
+      ctx.lineTo(w - 124, h);
       ctx.stroke();
       ctx.restore();
 
@@ -555,17 +557,15 @@
         ctx.fillStyle = i % 2 === 0 ? "#13291e" : "#0e1e16";
         ctx.fillRect(0, y, w, laneH);
 
-        // شريط تقدم خفيف أسفل الحارة
         const progress = Math.min(1, c.score / maxScore);
         if (c.score > 0) {
           ctx.fillStyle = rank === 1 ? "rgba(250, 204, 21, 0.14)" : `${c.color}22`;
-          ctx.fillRect(0, y, (w - 125) * progress, laneH);
+          ctx.fillRect(0, y, (w - 122) * progress, laneH);
         }
 
-        // خطوط أرضية متحركة
         ctx.fillStyle = "rgba(255,255,255,0.045)";
         for (let gx = -trackScroll; gx < w; gx += 52) {
-          ctx.fillRect(gx, y + laneH - 3, 22, 1.5);
+          ctx.fillRect(gx, y + laneH - 2.5, 22, 1.5);
         }
 
         ctx.strokeStyle = rank === 1 ? "rgba(250, 204, 21, 0.35)" : "rgba(255,255,255,0.08)";
@@ -574,44 +574,42 @@
         ctx.lineTo(w, y + laneH);
         ctx.stroke();
 
-        // كارت الهدية
-        const boxSize = Math.min(36, Math.max(24, laneH - 10));
+        const boxSize = Math.min(30, Math.max(20, laneH - 6));
         const cardX = 8;
         const cardY = cy - boxSize / 2;
 
         ctx.fillStyle = "rgba(255,255,255,0.96)";
         ctx.beginPath();
-        ctx.roundRect(cardX, cardY, boxSize, boxSize, 9);
+        ctx.roundRect(cardX, cardY, boxSize, boxSize, 8);
         ctx.fill();
 
         const img = images[c.id];
         if (img && img.complete && img.naturalWidth > 0) {
           ctx.save();
           ctx.beginPath();
-          ctx.roundRect(cardX + 2, cardY + 2, boxSize - 4, boxSize - 4, 7);
+          ctx.roundRect(cardX + 1.5, cardY + 1.5, boxSize - 3, boxSize - 3, 6.5);
           ctx.clip();
-          ctx.drawImage(img, cardX + 2, cardY + 2, boxSize - 4, boxSize - 4);
+          ctx.drawImage(img, cardX + 1.5, cardY + 1.5, boxSize - 3, boxSize - 3);
           ctx.restore();
         }
 
-        // زر X50
-        const x50W = 34;
-        const x50H = Math.min(24, Math.max(18, laneH - 14));
+        const x50W = 32;
+        const x50H = Math.min(20, Math.max(15, laneH - 8));
         const x50X = cardX + boxSize + 5;
         const x50Y = cy - x50H / 2;
         ctx.fillStyle = "rgba(220, 38, 38, 0.94)";
         ctx.beginPath();
-        ctx.roundRect(x50X, x50Y, x50W, x50H, 7);
+        ctx.roundRect(x50X, x50Y, x50W, x50H, 6);
         ctx.fill();
         ctx.fillStyle = "#fef08a";
-        ctx.font = "900 10px system-ui, sans-serif";
+        ctx.font = "900 9.5px system-ui, sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText("X50", x50X + x50W / 2, cy + 0.5);
         hitboxes.push({ x: x50X, y: x50Y, w: x50W, h: x50H, country: c });
 
-        const minX = 112;
-        const maxX = Math.max(minX + 36, w - 144);
+        const minX = 108;
+        const maxX = Math.max(minX + 32, w - 138);
         const target = minX + (c.score / maxScore) * (maxX - minX) + c.boost;
         c.x += (target - c.x) * 0.085;
         c.boost *= 0.93;
@@ -620,29 +618,28 @@
 
         drawHorseWithLights(c, cy, rank, timeNow, laneH);
 
-        // شارة الدولة والنقاط
-        const badgeW = 118;
-        const badgeH = Math.min(30, Math.max(22, laneH - 10));
+        const badgeW = 114;
+        const badgeH = Math.min(26, Math.max(18, laneH - 6));
         const badgeX = w - badgeW - 8;
         const badgeY = cy - badgeH / 2;
 
         ctx.fillStyle = rank === 1 ? "rgba(180, 83, 9, 0.72)" : "rgba(15, 23, 42, 0.82)";
         ctx.strokeStyle = rank === 1 ? "#facc15" : "rgba(255,255,255,0.16)";
-        ctx.lineWidth = rank === 1 ? 1.8 : 1.2;
+        ctx.lineWidth = rank === 1 ? 1.6 : 1.1;
         ctx.beginPath();
-        ctx.roundRect(badgeX, badgeY, badgeW, badgeH, 9);
+        ctx.roundRect(badgeX, badgeY, badgeW, badgeH, 8);
         ctx.fill();
         ctx.stroke();
 
         ctx.fillStyle = "#f8fafc";
-        ctx.font = "900 12px system-ui, sans-serif";
+        ctx.font = "900 11px system-ui, sans-serif";
         ctx.textAlign = "right";
-        ctx.fillText(`${c.flag} ${c.name}`, badgeX + badgeW - 8, cy);
+        ctx.fillText(`${c.flag} ${c.name}`, badgeX + badgeW - 7, cy);
 
         ctx.fillStyle = "#fde047";
-        ctx.font = "900 12px system-ui, sans-serif";
+        ctx.font = "900 11px system-ui, sans-serif";
         ctx.textAlign = "left";
-        ctx.fillText(`${c.score}`, badgeX + 8, cy);
+        ctx.fillText(`${c.score}`, badgeX + 7, cy);
       });
 
       for (let i = floatingTexts.length - 1; i >= 0; i--) {
@@ -653,7 +650,7 @@
         ctx.save();
         ctx.globalAlpha = ft.alpha;
         ctx.fillStyle = ft.color;
-        ctx.font = "900 12px system-ui, sans-serif";
+        ctx.font = "900 11.5px system-ui, sans-serif";
         ctx.textAlign = "center";
         ctx.fillText(ft.text, ft.x, ft.y);
         ctx.restore();
