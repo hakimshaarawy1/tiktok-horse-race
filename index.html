@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0a120e" />
+  <meta name="theme-color" content="#08100c" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-  <title>سباق الدول المباشر</title>
+  <title>تحدي دعم الدول</title>
   <style>
     * {
       box-sizing: border-box;
@@ -32,11 +32,11 @@
     .app-shell {
       width: 100%;
       height: 100dvh;
-      padding: calc(env(safe-area-inset-top) + 64px) 8px 125px;
-      background: radial-gradient(circle at 50% 25%, #193828 0%, #09120d 72%);
+      padding: calc(env(safe-area-inset-top) + 12px) 8px 14px;
+      background: radial-gradient(circle at 50% 0%, #193828 0%, #09120d 72%);
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 6px;
       touch-action: none;
     }
 
@@ -44,12 +44,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 4px;
-      padding: 5px 7px;
-      border-radius: 12px;
+      gap: 5px;
+      padding: 6px 8px;
+      border-radius: 14px;
       background: rgba(13, 24, 19, 0.94);
-      border: 1px solid rgba(250, 204, 21, 0.24);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(250, 204, 21, 0.22);
       flex-shrink: 0;
     }
 
@@ -57,31 +56,20 @@
       background: #1e293b;
       color: #fde047;
       font-weight: 900;
-      font-size: 12px;
-      padding: 4px 8px;
-      border-radius: 9px;
-      letter-spacing: 0.4px;
+      font-size: 13px;
+      padding: 5px 9px;
+      border-radius: 10px;
       border: 1px solid rgba(250, 204, 21, 0.25);
       flex-shrink: 0;
     }
 
     .timer-pill.live {
       background: linear-gradient(135deg, #dc2626, #991b1b);
-      border-color: rgba(254, 202, 202, 0.5);
       color: #fff;
     }
 
-    .timer-pill.urgent {
-      animation: pulseTimer 0.7s infinite alternate;
-    }
-
-    @keyframes pulseTimer {
-      from { transform: scale(1); }
-      to { transform: scale(1.05); }
-    }
-
     .title-pill {
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 900;
       color: #f8fafc;
       white-space: nowrap;
@@ -91,7 +79,7 @@
 
     .actions {
       display: flex;
-      gap: 3px;
+      gap: 4px;
       flex-shrink: 0;
     }
 
@@ -99,10 +87,10 @@
       border: 1px solid rgba(255, 255, 255, 0.14);
       background: rgba(255, 255, 255, 0.08);
       color: #f8fafc;
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 800;
-      padding: 4px 7px;
-      border-radius: 9px;
+      padding: 5px 8px;
+      border-radius: 10px;
       cursor: pointer;
       white-space: nowrap;
       touch-action: manipulation;
@@ -128,9 +116,7 @@
 
     .hud-strip {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 5px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
@@ -143,11 +129,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 4px 7px;
-      border-radius: 10px;
+      padding: 6px 9px;
+      border-radius: 12px;
       background: rgba(18, 33, 25, 0.92);
       border: 1px solid rgba(255, 255, 255, 0.09);
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 800;
       min-width: 0;
     }
@@ -161,11 +147,11 @@
     .stage-wrap {
       position: relative;
       flex: 1;
-      min-height: 240px;
-      border-radius: 14px;
+      min-height: 280px;
+      border-radius: 18px;
       overflow: hidden;
-      border: 1.5px solid rgba(250, 204, 21, 0.28);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+      border: 1.5px solid rgba(250, 204, 21, 0.26);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.58);
       background: #0d1d15;
       touch-action: none;
     }
@@ -180,22 +166,21 @@
 
     .event-banner {
       position: absolute;
-      top: 8px;
+      top: 10px;
       left: 50%;
       transform: translateX(-50%) translateY(-10px);
       background: rgba(10, 18, 14, 0.94);
       border: 1px solid rgba(250, 204, 21, 0.7);
       color: #fde047;
-      padding: 5px 12px;
+      padding: 6px 14px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       opacity: 0;
       pointer-events: none;
       transition: all 0.25s ease;
       white-space: nowrap;
       z-index: 4;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
     }
 
     .event-banner.show {
@@ -205,16 +190,16 @@
 
     .clean-restore {
       position: absolute;
-      bottom: 8px;
-      left: 8px;
+      bottom: 10px;
+      left: 10px;
       z-index: 5;
       display: none;
       background: rgba(10, 18, 14, 0.82);
       border: 1px solid rgba(250, 204, 21, 0.35);
       color: #fde047;
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 800;
-      padding: 4px 9px;
+      padding: 5px 10px;
       border-radius: 999px;
       cursor: pointer;
     }
@@ -228,11 +213,11 @@
   <div class="app-shell">
     <div class="top-bar" id="topBar">
       <div class="timer-pill" id="timerPill">05:00</div>
-      <div class="title-pill" id="roundTitle">جولة #1</div>
+      <div class="title-pill" id="roundTitle">تحدي الدول #1</div>
       <div class="actions">
         <button class="btn primary" id="startBtn" onclick="toggleStart()">▶ ابدأ</button>
         <button class="btn reset" id="resetBtn" onclick="resetRound()">🔄 إعادة</button>
-        <button class="btn" id="eventBtn" onclick="triggerRandomEvent()">⚡ حدث</button>
+        <button class="btn" id="eventBtn" onclick="triggerRandomEvent()">⚡ حماس</button>
         <button class="btn" id="cleanBtn" onclick="toggleCleanMode()">بث نظيف</button>
       </div>
     </div>
@@ -263,21 +248,17 @@
     const eventBanner = document.getElementById("eventBanner");
 
     const ROUND_SECONDS = 5 * 60;
-    const STORAGE_KEY = "arab_race_12_v1";
+    const STORAGE_KEY = "arab_race_safe_8_v1";
 
     const rawCountries = [
-      { id: "EG", name: "مصر", flag: "🇪🇬", gift: "Love Egypt", file: "I love egypt.jpg", color: "#ef4444" },
-      { id: "SA", name: "السعودية", flag: "🇸🇦", gift: "Love KSA", file: "Love ksa.jpg", color: "#22c55e" },
-      { id: "AE", name: "الإمارات", flag: "🇦🇪", gift: "Love UAE", file: "I love UAE.jpg", color: "#fb7185" },
-      { id: "QA", name: "قطر", flag: "🇶🇦", gift: "Ice Cream", file: "Ice cream .jpg", color: "#e879f9" },
-      { id: "KW", name: "الكويت", flag: "🇰🇼", gift: "Rose", file: "Rose.jpg", color: "#34d399" },
-      { id: "OM", name: "عُمان", flag: "🇴🇲", gift: "Love You", file: "I love you so much .jpg", color: "#f59e0b" },
-      { id: "IQ", name: "العراق", flag: "🇮🇶", gift: "Heart", file: "Heart.jpg", color: "#60a5fa" },
-      { id: "LY", name: "ليبيا", flag: "🇱🇾", gift: "Wink", file: "Wink Wink.jpg", color: "#38bdf8" },
-      { id: "BH", name: "البحرين", flag: "🇧🇭", gift: "TikTok", file: "Tiktok.jpg", color: "#facc15" },
-      { id: "JO", name: "الأردن", flag: "🇯🇴", gift: "Heart Me", file: "Heart me.jpg", color: "#fb923c" },
-      { id: "DZ", name: "الجزائر", flag: "🇩🇿", gift: "GG", file: "GG.jpg", color: "#10b981" },
-      { id: "MA", name: "المغرب", flag: "🇲🇦", gift: "Pop", file: "Pop.jpg", color: "#c084fc" }
+      { id: "EG", name: "مصر", flag: "🇪🇬", color: "#ef4444" },
+      { id: "SA", name: "السعودية", flag: "🇸🇦", color: "#22c55e" },
+      { id: "AE", name: "الإمارات", flag: "🇦🇪", color: "#fb7185" },
+      { id: "QA", name: "قطر", flag: "🇶🇦", color: "#e879f9" },
+      { id: "KW", name: "الكويت", flag: "🇰🇼", color: "#34d399" },
+      { id: "OM", name: "عُمان", flag: "🇴🇲", color: "#f59e0b" },
+      { id: "IQ", name: "العراق", flag: "🇮🇶", color: "#60a5fa" },
+      { id: "LY", name: "ليبيا", flag: "🇱🇾", color: "#38bdf8" }
     ];
 
     function loadWins() {
@@ -293,18 +274,12 @@
     }
 
     const savedWins = loadWins();
-    const images = {};
-    rawCountries.forEach(c => {
-      const img = new Image();
-      img.src = encodeURIComponent(c.file);
-      images[c.id] = img;
-    });
 
     const countries = rawCountries.map(c => ({
       ...c,
       score: 0,
       wins: savedWins[c.id] || 0,
-      x: 112,
+      x: 105,
       y: 0,
       boost: 0,
       pulse: 0,
@@ -316,8 +291,6 @@
     let roundNum = 1;
     let timeLeft = ROUND_SECONDS;
     let trackScroll = 0;
-    let multiplier = 1;
-    let multiplierUntil = 0;
     let floatingTexts = [];
     let hitboxes = [];
     let bannerTimer = null;
@@ -344,23 +317,14 @@
     window.resetRound = function() {
       isRunning = false;
       timeLeft = ROUND_SECONDS;
-      multiplier = 1;
-      multiplierUntil = 0;
       floatingTexts = [];
       roundNum += 1;
-      roundTitle.textContent = `جولة #${roundNum}`;
+      roundTitle.textContent = `تحدي الدول #${roundNum}`;
       timerPill.textContent = formatTime(timeLeft);
-      timerPill.classList.remove("live", "urgent");
+      timerPill.classList.remove("live");
       startBtn.textContent = "▶ ابدأ";
-
-      countries.forEach(c => {
-        c.score = 0;
-        c.x = 112;
-        c.boost = 0;
-        c.pulse = 0;
-      });
-
-      showBanner(`🔄 بدء جولة #${roundNum} — 05:00`);
+      countries.forEach(c => { c.score = 0; c.x = 105; c.boost = 0; c.pulse = 0; });
+      showBanner(`🔄 بدء التحدي #${roundNum} — 05:00`);
     };
 
     window.toggleCleanMode = function() {
@@ -373,23 +337,9 @@
     };
 
     window.triggerRandomEvent = function() {
-      const events = [
-        { label: "⚡ مضاعف x2 لمدة 15 ثانية!", type: "mult" },
-        { label: "🔥 اندفاع جماعي للأواخر!", type: "boostLast" },
-        { label: "✨ بوست سريع للمتصدر!", type: "glowTop" }
-      ];
-      const pick = events[Math.floor(Math.random() * events.length)];
-      if (pick.type === "mult") {
-        multiplier = 2;
-        multiplierUntil = Date.now() + 15000;
-      } else if (pick.type === "boostLast") {
-        const lastTwo = [...countries].sort((a, b) => a.score - b.score).slice(0, 2);
-        lastTwo.forEach(c => { c.boost += 30; c.pulse = 1.4; });
-      } else {
-        const top = [...countries].sort((a, b) => b.score - a.score)[0];
-        if (top) { top.boost += 22; top.pulse = 1.8; }
-      }
-      showBanner(pick.label);
+      const lastTwo = [...countries].sort((a, b) => a.score - b.score).slice(0, 2);
+      lastTwo.forEach(c => { c.boost += 24; c.pulse = 1.4; });
+      showBanner("⚡ دفعة حماس للأواخر!");
     };
 
     function resizeCanvas() {
@@ -400,24 +350,21 @@
       ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
     }
 
-    function triggerGift(country, pts = 1) {
+    function triggerScore(country, pts = 1) {
       if (!isRunning) {
         isRunning = true;
         startBtn.textContent = "⏸ إيقاف";
         timerPill.classList.add("live");
       }
-      const activeMult = Date.now() < multiplierUntil ? multiplier : 1;
-      const gained = pts * activeMult;
-      country.score += gained;
-      country.boost = Math.min(34, country.boost + (pts >= 50 ? 28 : 12));
-      country.pulse = pts >= 50 ? 1.8 : 1.15;
-
+      country.score += pts;
+      country.boost = Math.min(34, country.boost + (pts > 1 ? 24 : 12));
+      country.pulse = pts > 1 ? 1.6 : 1.1;
       floatingTexts.push({
         x: country.x,
-        y: country.y - 14,
-        text: pts >= 50 ? `💣 +${gained}` : `+${gained}`,
+        y: country.y - 18,
+        text: `+${pts}`,
         alpha: 1,
-        color: pts >= 50 ? "#fb923c" : "#fde047"
+        color: "#fde047"
       });
     }
 
@@ -427,15 +374,12 @@
       const px = e.clientX - rect.left;
       const py = e.clientY - rect.top;
 
-      const bombHit = hitboxes.find(h => px >= h.x && px <= h.x + h.w && py >= h.y && py <= h.y + h.h);
-      if (bombHit) {
-        triggerGift(bombHit.country, 50);
-        return;
-      }
+      const boostHit = hitboxes.find(h => px >= h.x && px <= h.x + h.w && py >= h.y && py <= h.y + h.h);
+      if (boostHit) return triggerScore(boostHit.country, 5);
 
       const laneH = rect.height / countries.length;
       const idx = Math.floor(py / laneH);
-      if (countries[idx]) triggerGift(countries[idx], 1);
+      if (countries[idx]) triggerScore(countries[idx], 1);
     }, { passive: false });
 
     document.addEventListener("dblclick", (e) => e.preventDefault(), { passive: false });
@@ -456,17 +400,15 @@
       if (!isRunning || timeLeft <= 0) return;
       timeLeft--;
       timerPill.textContent = formatTime(timeLeft);
-      timerPill.classList.toggle("urgent", timeLeft <= 30 && timeLeft > 0);
-
       if (timeLeft === 0) {
         isRunning = false;
-        timerPill.classList.remove("live", "urgent");
+        timerPill.classList.remove("live");
         startBtn.textContent = "▶ ابدأ";
         const sorted = [...countries].sort((a, b) => b.score - a.score);
         if (sorted[0] && sorted[0].score > 0) {
           sorted[0].wins++;
           saveWins();
-          showBanner(`🏆 بطل الجولة: ${sorted[0].flag} ${sorted[0].name}`);
+          showBanner(`🏆 متصدر التحدي: ${sorted[0].flag} ${sorted[0].name}`);
         }
       }
     }, 1000);
@@ -481,47 +423,40 @@
         });
     }
 
-    function drawHorseWithLights(c, cy, rank, timeNow, laneH) {
+    function drawHorse(c, cy, rank, timeNow, laneH) {
       const w = canvas.getBoundingClientRect().width || 360;
-      const hx = Math.max(106, Math.min(w - 130, c.x));
-      const hy = cy + Math.sin(c.phase) * 1.5;
+      const hx = Math.max(105, Math.min(w - 152, c.x));
+      const hy = cy + Math.sin(c.phase) * 2.2;
       c.y = hy;
 
       if (rank === 1 || c.pulse > 0.2) {
-        const pulseR = 14 + Math.sin(timeNow * 0.012) * 2.5;
+        const pulseR = 18 + Math.sin(timeNow * 0.012) * 3;
         const grad = ctx.createRadialGradient(hx, hy, 2, hx, hy, pulseR);
         grad.addColorStop(0, rank === 1 ? "rgba(250, 204, 21, 0.45)" : `${c.color}77`);
         grad.addColorStop(1, "rgba(0,0,0,0)");
-        ctx.save();
         ctx.fillStyle = grad;
         ctx.beginPath();
         ctx.arc(hx, hy, pulseR, 0, Math.PI * 2);
         ctx.fill();
-        ctx.restore();
       }
 
       const scale = 1 + c.pulse * 0.12;
-      const fontSize = Math.max(17, Math.min(24, Math.floor(laneH * 0.66)));
-
+      const fontSize = Math.max(20, Math.min(28, Math.floor(laneH * 0.56)));
       ctx.save();
       ctx.globalAlpha = 1;
       ctx.direction = "ltr";
       ctx.translate(hx, hy);
       ctx.scale(scale, scale);
-
       ctx.font = `${fontSize}px sans-serif`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText("🐎", 0, 0);
-
-      ctx.font = "10px sans-serif";
-      ctx.fillText(c.flag, -12, -5.5);
-
+      ctx.font = "12px sans-serif";
+      ctx.fillText(c.flag, -14, -7);
       if (rank === 1) {
-        ctx.font = "10px sans-serif";
-        ctx.fillText("👑", 0, -fontSize * 0.56);
+        ctx.font = "12px sans-serif";
+        ctx.fillText("👑", 0, -fontSize * 0.58);
       }
-
       ctx.restore();
     }
 
@@ -530,8 +465,7 @@
       const h = canvas.getBoundingClientRect().height;
       if (!w || !h) return requestAnimationFrame(draw);
 
-      if (Date.now() >= multiplierUntil) multiplier = 1;
-      if (isRunning) trackScroll = (trackScroll + 3.4) % 52;
+      if (isRunning) trackScroll = (trackScroll + 3.6) % 56;
 
       ctx.clearRect(0, 0, w, h);
       hitboxes = [];
@@ -539,15 +473,6 @@
       const laneH = h / countries.length;
       const maxScore = Math.max(1, ...countries.map(c => c.score));
       const rankedIds = [...countries].sort((a, b) => b.score - a.score).map(c => c.id);
-
-      ctx.save();
-      ctx.strokeStyle = "rgba(250, 204, 21, 0.25)";
-      ctx.setLineDash([4, 4]);
-      ctx.beginPath();
-      ctx.moveTo(w - 124, 0);
-      ctx.lineTo(w - 124, h);
-      ctx.stroke();
-      ctx.restore();
 
       countries.forEach((c, i) => {
         const y = i * laneH;
@@ -557,15 +482,14 @@
         ctx.fillStyle = i % 2 === 0 ? "#13291e" : "#0e1e16";
         ctx.fillRect(0, y, w, laneH);
 
-        const progress = Math.min(1, c.score / maxScore);
         if (c.score > 0) {
           ctx.fillStyle = rank === 1 ? "rgba(250, 204, 21, 0.14)" : `${c.color}22`;
-          ctx.fillRect(0, y, (w - 122) * progress, laneH);
+          ctx.fillRect(0, y, (w - 144) * (c.score / maxScore), laneH);
         }
 
         ctx.fillStyle = "rgba(255,255,255,0.045)";
-        for (let gx = -trackScroll; gx < w; gx += 52) {
-          ctx.fillRect(gx, y + laneH - 2.5, 22, 1.5);
+        for (let gx = -trackScroll; gx < w; gx += 56) {
+          ctx.fillRect(gx, y + laneH - 4, 24, 2);
         }
 
         ctx.strokeStyle = rank === 1 ? "rgba(250, 204, 21, 0.35)" : "rgba(255,255,255,0.08)";
@@ -574,83 +498,79 @@
         ctx.lineTo(w, y + laneH);
         ctx.stroke();
 
-        const boxSize = Math.min(30, Math.max(20, laneH - 6));
-        const cardX = 8;
+        // بادج علم الدولة
+        const boxSize = Math.min(36, laneH - 12);
+        const cardX = 10;
         const cardY = cy - boxSize / 2;
-
-        ctx.fillStyle = "rgba(255,255,255,0.96)";
+        ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
+        ctx.strokeStyle = "rgba(255,255,255,0.16)";
+        ctx.lineWidth = 1.2;
         ctx.beginPath();
-        ctx.roundRect(cardX, cardY, boxSize, boxSize, 8);
+        ctx.roundRect(cardX, cardY, boxSize, boxSize, 10);
         ctx.fill();
+        ctx.stroke();
 
-        const img = images[c.id];
-        if (img && img.complete && img.naturalWidth > 0) {
-          ctx.save();
-          ctx.beginPath();
-          ctx.roundRect(cardX + 1.5, cardY + 1.5, boxSize - 3, boxSize - 3, 6.5);
-          ctx.clip();
-          ctx.drawImage(img, cardX + 1.5, cardY + 1.5, boxSize - 3, boxSize - 3);
-          ctx.restore();
-        }
-
-        const x50W = 32;
-        const x50H = Math.min(20, Math.max(15, laneH - 8));
-        const x50X = cardX + boxSize + 5;
-        const x50Y = cy - x50H / 2;
-        ctx.fillStyle = "rgba(220, 38, 38, 0.94)";
-        ctx.beginPath();
-        ctx.roundRect(x50X, x50Y, x50W, x50H, 6);
-        ctx.fill();
-        ctx.fillStyle = "#fef08a";
-        ctx.font = "900 9.5px system-ui, sans-serif";
+        ctx.font = "19px sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText("X50", x50X + x50W / 2, cy + 0.5);
-        hitboxes.push({ x: x50X, y: x50Y, w: x50W, h: x50H, country: c });
+        ctx.fillText(c.flag, cardX + boxSize / 2, cy + 0.5);
 
-        const minX = 108;
-        const maxX = Math.max(minX + 32, w - 138);
+        // زر بوست يدوي للمذيع (مش هدايا)
+        const bW = 42;
+        const bH = Math.min(26, laneH - 18);
+        const bX = cardX + boxSize + 6;
+        const bY = cy - bH / 2;
+        ctx.fillStyle = "rgba(30, 41, 59, 0.92)";
+        ctx.strokeStyle = "rgba(250, 204, 21, 0.35)";
+        ctx.beginPath();
+        ctx.roundRect(bX, bY, bW, bH, 8);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#fde047";
+        ctx.font = "900 10px system-ui, sans-serif";
+        ctx.fillText("بوست", bX + bW / 2, cy + 0.5);
+        hitboxes.push({ x: bX, y: bY, w: bW, h: bH, country: c });
+
+        const minX = 105;
+        const maxX = Math.max(minX + 40, w - 162);
         const target = minX + (c.score / maxScore) * (maxX - minX) + c.boost;
         c.x += (target - c.x) * 0.085;
         c.boost *= 0.93;
         c.pulse = Math.max(0, c.pulse - 0.05);
         c.phase += isRunning ? (0.28 + c.boost * 0.015) : 0.09;
 
-        drawHorseWithLights(c, cy, rank, timeNow, laneH);
+        drawHorse(c, cy, rank, timeNow, laneH);
 
-        const badgeW = 114;
-        const badgeH = Math.min(26, Math.max(18, laneH - 6));
-        const badgeX = w - badgeW - 8;
+        const badgeW = 132;
+        const badgeH = Math.min(34, laneH - 14);
+        const badgeX = w - badgeW - 10;
         const badgeY = cy - badgeH / 2;
-
         ctx.fillStyle = rank === 1 ? "rgba(180, 83, 9, 0.72)" : "rgba(15, 23, 42, 0.82)";
         ctx.strokeStyle = rank === 1 ? "#facc15" : "rgba(255,255,255,0.16)";
-        ctx.lineWidth = rank === 1 ? 1.6 : 1.1;
+        ctx.lineWidth = rank === 1 ? 1.8 : 1.2;
         ctx.beginPath();
-        ctx.roundRect(badgeX, badgeY, badgeW, badgeH, 8);
+        ctx.roundRect(badgeX, badgeY, badgeW, badgeH, 10);
         ctx.fill();
         ctx.stroke();
 
         ctx.fillStyle = "#f8fafc";
-        ctx.font = "900 11px system-ui, sans-serif";
+        ctx.font = "900 13px system-ui, sans-serif";
         ctx.textAlign = "right";
-        ctx.fillText(`${c.flag} ${c.name}`, badgeX + badgeW - 7, cy);
-
+        ctx.fillText(`${c.flag} ${c.name}`, badgeX + badgeW - 10, cy);
         ctx.fillStyle = "#fde047";
-        ctx.font = "900 11px system-ui, sans-serif";
         ctx.textAlign = "left";
-        ctx.fillText(`${c.score}`, badgeX + 7, cy);
+        ctx.fillText(`${c.score}`, badgeX + 10, cy);
       });
 
       for (let i = floatingTexts.length - 1; i >= 0; i--) {
         const ft = floatingTexts[i];
-        ft.y -= 1.0;
+        ft.y -= 1.1;
         ft.alpha -= 0.025;
         if (ft.alpha <= 0) { floatingTexts.splice(i, 1); continue; }
         ctx.save();
         ctx.globalAlpha = ft.alpha;
         ctx.fillStyle = ft.color;
-        ctx.font = "900 11.5px system-ui, sans-serif";
+        ctx.font = "900 13px system-ui, sans-serif";
         ctx.textAlign = "center";
         ctx.fillText(ft.text, ft.x, ft.y);
         ctx.restore();
