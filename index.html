@@ -4,8 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#08100c" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <title>تحدي دعم الدول</title>
   <style>
     * {
@@ -207,6 +205,122 @@
     .clean-restore.show {
       display: block;
     }
+
+    /* لوحة المذيع السرية */
+    .host-drawer {
+      position: absolute;
+      inset: 12px;
+      z-index: 10;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(9, 17, 13, 0.97);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      overflow-y: auto;
+      touch-action: pan-y;
+    }
+
+    .host-drawer.open {
+      display: flex;
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 900;
+      font-size: 13px;
+      color: #fde047;
+    }
+
+    .host-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .host-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 9px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .host-item span:last-child {
+      color: #94a3b8;
+      font-size: 10.5px;
+    }
+
+    /* عجلة التحديات */
+    .wheel-modal {
+      position: absolute;
+      inset: 12px;
+      z-index: 11;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(9, 17, 13, 0.97);
+      border: 1px solid rgba(250, 204, 21, 0.5);
+    }
+
+    .wheel-modal.open {
+      display: flex;
+    }
+
+    .wheel-disc {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      border: 4px solid #facc15;
+      background: conic-gradient(
+        #16a34a 0deg 60deg,
+        #0284c7 60deg 120deg,
+        #d97706 120deg 180deg,
+        #dc2626 180deg 240deg,
+        #7c3aed 240deg 300deg,
+        #0d9488 300deg 360deg
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 2.2s cubic-bezier(0.18, 0.88, 0.32, 1);
+      box-shadow: 0 0 28px rgba(250, 204, 21, 0.25);
+    }
+
+    .wheel-core {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: #0b1410;
+      border: 2px solid #fde047;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .wheel-result {
+      font-size: 13px;
+      font-weight: 900;
+      color: #fde047;
+      text-align: center;
+      min-height: 20px;
+    }
+
+    .wheel-actions {
+      display: flex;
+      gap: 8px;
+    }
   </style>
 </head>
 <body>
@@ -217,7 +331,8 @@
       <div class="actions">
         <button class="btn primary" id="startBtn" onclick="toggleStart()">▶ ابدأ</button>
         <button class="btn reset" id="resetBtn" onclick="resetRound()">🔄 إعادة</button>
-        <button class="btn" id="eventBtn" onclick="triggerRandomEvent()">⚡ حماس</button>
+        <button class="btn" onclick="openWheel()">🎡 عجلة</button>
+        <button class="btn" onclick="openHostDrawer()">📋 مرجع</button>
         <button class="btn" id="cleanBtn" onclick="toggleCleanMode()">بث نظيف</button>
       </div>
     </div>
@@ -232,6 +347,27 @@
       <div class="event-banner" id="eventBanner"></div>
       <button class="clean-restore" id="cleanRestore" onclick="toggleCleanMode()">إظهار الشريط</button>
       <canvas id="raceCanvas"></canvas>
+
+      <!-- لوحة المذيع السرية -->
+      <div class="host-drawer" id="hostDrawer">
+        <div class="drawer-head">
+          <span>📋 مرجع المذيع (غير ظاهر في البث النظيف)</span>
+          <button class="btn" onclick="closeHostDrawer()">✕ إغلاق</button>
+        </div>
+        <div class="host-grid" id="hostGrid"></div>
+      </div>
+
+      <!-- عجلة التحديات -->
+      <div class="wheel-modal" id="wheelModal">
+        <div class="wheel-disc" id="wheelDisc">
+          <div class="wheel-core">🎡</div>
+        </div>
+        <div class="wheel-result" id="wheelResult">لف العجلة لاختيار تحدي الجولة</div>
+        <div class="wheel-actions">
+          <button class="btn primary" onclick="spinWheel()">▶ لف العجلة</button>
+          <button class="btn" onclick="closeWheel()">إغلاق</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -246,19 +382,33 @@
     const cleanBtn = document.getElementById("cleanBtn");
     const cleanRestore = document.getElementById("cleanRestore");
     const eventBanner = document.getElementById("eventBanner");
+    const hostDrawer = document.getElementById("hostDrawer");
+    const hostGrid = document.getElementById("hostGrid");
+    const wheelModal = document.getElementById("wheelModal");
+    const wheelDisc = document.getElementById("wheelDisc");
+    const wheelResult = document.getElementById("wheelResult");
 
     const ROUND_SECONDS = 5 * 60;
-    const STORAGE_KEY = "arab_race_safe_8_v1";
+    const STORAGE_KEY = "arab_race_safe_8_v2";
 
     const rawCountries = [
-      { id: "EG", name: "مصر", flag: "🇪🇬", color: "#ef4444" },
-      { id: "SA", name: "السعودية", flag: "🇸🇦", color: "#22c55e" },
-      { id: "AE", name: "الإمارات", flag: "🇦🇪", color: "#fb7185" },
-      { id: "QA", name: "قطر", flag: "🇶🇦", color: "#e879f9" },
-      { id: "KW", name: "الكويت", flag: "🇰🇼", color: "#34d399" },
-      { id: "OM", name: "عُمان", flag: "🇴🇲", color: "#f59e0b" },
-      { id: "IQ", name: "العراق", flag: "🇮🇶", color: "#60a5fa" },
-      { id: "LY", name: "ليبيا", flag: "🇱🇾", color: "#38bdf8" }
+      { id: "EG", name: "مصر", flag: "🇪🇬", hint: "Love Egypt", color: "#ef4444" },
+      { id: "SA", name: "السعودية", flag: "🇸🇦", hint: "Love KSA", color: "#22c55e" },
+      { id: "AE", name: "الإمارات", flag: "🇦🇪", hint: "Love UAE", color: "#fb7185" },
+      { id: "QA", name: "قطر", flag: "🇶🇦", hint: "Ice Cream", color: "#e879f9" },
+      { id: "KW", name: "الكويت", flag: "🇰🇼", hint: "Rose", color: "#34d399" },
+      { id: "OM", name: "عُمان", flag: "🇴🇲", hint: "Love You", color: "#f59e0b" },
+      { id: "IQ", name: "العراق", flag: "🇮🇶", hint: "Heart", color: "#60a5fa" },
+      { id: "LY", name: "ليبيا", flag: "🇱🇾", hint: "Wink", color: "#38bdf8" }
+    ];
+
+    const challenges = [
+      { label: "جولة الخليج 🏜️", boostIds: ["SA", "AE", "QA", "KW", "OM"] },
+      { label: "جولة شمال أفريقيا 🌍", boostIds: ["EG", "LY"] },
+      { label: "أسرع انطلاقة ⚡", boostIds: ["EG", "SA", "AE", "QA", "KW", "OM", "IQ", "LY"] },
+      { label: "دعم الأواخر 🔥", boostIds: "last2" },
+      { label: "تحدي الشات 💬", boostIds: [] },
+      { label: "الختام الذهبي 👑", boostIds: "top1" }
     ];
 
     function loadWins() {
@@ -274,7 +424,6 @@
     }
 
     const savedWins = loadWins();
-
     const countries = rawCountries.map(c => ({
       ...c,
       score: 0,
@@ -286,11 +435,17 @@
       phase: Math.random() * Math.PI * 2
     }));
 
+    hostGrid.innerHTML = countries
+      .map(c => `<div class="host-item"><span>${c.flag} ${c.name}</span><span>${c.hint}</span></div>`)
+      .join("");
+
     let isRunning = false;
     let isClean = false;
     let roundNum = 1;
     let timeLeft = ROUND_SECONDS;
     let trackScroll = 0;
+    let wheelAngle = 0;
+    let spinning = false;
     let floatingTexts = [];
     let hitboxes = [];
     let bannerTimer = null;
@@ -305,7 +460,7 @@
       eventBanner.textContent = msg;
       eventBanner.classList.add("show");
       clearTimeout(bannerTimer);
-      bannerTimer = setTimeout(() => eventBanner.classList.remove("show"), 2400);
+      bannerTimer = setTimeout(() => eventBanner.classList.remove("show"), 2600);
     }
 
     window.toggleStart = function() {
@@ -333,13 +488,54 @@
       hudStrip.classList.toggle("hidden", isClean);
       cleanBtn.classList.toggle("active-clean", isClean);
       cleanRestore.classList.toggle("show", isClean);
+      if (isClean) {
+        closeHostDrawer();
+        closeWheel();
+      }
       setTimeout(resizeCanvas, 50);
     };
 
-    window.triggerRandomEvent = function() {
-      const lastTwo = [...countries].sort((a, b) => a.score - b.score).slice(0, 2);
-      lastTwo.forEach(c => { c.boost += 24; c.pulse = 1.4; });
-      showBanner("⚡ دفعة حماس للأواخر!");
+    window.openHostDrawer = function() {
+      closeWheel();
+      hostDrawer.classList.add("open");
+    };
+    window.closeHostDrawer = function() {
+      hostDrawer.classList.remove("open");
+    };
+
+    window.openWheel = function() {
+      closeHostDrawer();
+      wheelModal.classList.add("open");
+    };
+    window.closeWheel = function() {
+      wheelModal.classList.remove("open");
+    };
+
+    window.spinWheel = function() {
+      if (spinning) return;
+      spinning = true;
+      const idx = Math.floor(Math.random() * challenges.length);
+      const picked = challenges[idx];
+      const extra = 360 * 4 + (360 - idx * 60 - 30);
+      wheelAngle += extra;
+      wheelDisc.style.transform = `rotate(${wheelAngle}deg)`;
+      wheelResult.textContent = "جاري اختيار التحدي...";
+
+      setTimeout(() => {
+        spinning = false;
+        wheelResult.textContent = `النتيجة: ${picked.label}`;
+        roundTitle.textContent = picked.label;
+
+        if (picked.boostIds === "last2") {
+          [...countries].sort((a, b) => a.score - b.score).slice(0, 2).forEach(c => { c.boost += 22; c.pulse = 1.4; });
+        } else if (picked.boostIds === "top1") {
+          const top = [...countries].sort((a, b) => b.score - a.score)[0];
+          if (top) { top.boost += 20; top.pulse = 1.6; }
+        } else if (Array.isArray(picked.boostIds)) {
+          countries.filter(c => picked.boostIds.includes(c.id)).forEach(c => { c.boost += 16; c.pulse = 1.2; });
+        }
+        showBanner(`🎡 ${picked.label}`);
+      }, 2250);
     };
 
     function resizeCanvas() {
@@ -357,8 +553,8 @@
         timerPill.classList.add("live");
       }
       country.score += pts;
-      country.boost = Math.min(34, country.boost + (pts > 1 ? 24 : 12));
-      country.pulse = pts > 1 ? 1.6 : 1.1;
+      country.boost = Math.min(34, country.boost + (pts > 1 ? 22 : 12));
+      country.pulse = pts > 1 ? 1.5 : 1.1;
       floatingTexts.push({
         x: country.x,
         y: country.y - 18,
@@ -381,6 +577,20 @@
       const idx = Math.floor(py / laneH);
       if (countries[idx]) triggerScore(countries[idx], 1);
     }, { passive: false });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key >= "1" && e.key <= "8") {
+        const c = countries[Number(e.key) - 1];
+        if (c) triggerScore(c, 1);
+      } else if (e.code === "Space") {
+        e.preventDefault();
+        toggleStart();
+      } else if (e.key.toLowerCase() === "r") {
+        resetRound();
+      } else if (e.key.toLowerCase() === "h") {
+        toggleCleanMode();
+      }
+    });
 
     document.addEventListener("dblclick", (e) => e.preventDefault(), { passive: false });
     document.addEventListener("gesturestart", (e) => e.preventDefault(), { passive: false });
@@ -498,7 +708,6 @@
         ctx.lineTo(w, y + laneH);
         ctx.stroke();
 
-        // بادج علم الدولة
         const boxSize = Math.min(36, laneH - 12);
         const cardX = 10;
         const cardY = cy - boxSize / 2;
@@ -515,7 +724,6 @@
         ctx.textBaseline = "middle";
         ctx.fillText(c.flag, cardX + boxSize / 2, cy + 0.5);
 
-        // زر بوست يدوي للمذيع (مش هدايا)
         const bW = 42;
         const bH = Math.min(26, laneH - 18);
         const bX = cardX + boxSize + 6;
